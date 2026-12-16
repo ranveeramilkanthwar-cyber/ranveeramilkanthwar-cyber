@@ -28,7 +28,6 @@
   <rect width="1200" height="260" rx="20" fill="url(#grid)"/>
   <rect x="1.5" y="1.5" width="1197" height="257" rx="19" stroke="url(#titleGrad)" stroke-opacity="0.55" stroke-width="2"/>
 
-  <!-- Floating cyber orbs -->
   <circle cx="130" cy="60" r="90" fill="#00f5d4" fill-opacity="0.08">
     <animate attributeName="cy" values="60;80;60" dur="7s" repeatCount="indefinite"/>
   </circle>
@@ -36,7 +35,6 @@
     <animate attributeName="cy" values="180;155;180" dur="8s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Animated bottom neon wave -->
   <path d="M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z" fill="url(#waveGrad)">
     <animate attributeName="d" dur="9s" repeatCount="indefinite"
       values="M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z;
@@ -44,7 +42,6 @@
               M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z"/>
   </path>
 
-  <!-- Top pill -->
   <g transform="translate(460, 32)">
     <rect width="280" height="28" rx="14" fill="#0b1026" stroke="#00f5d4" stroke-opacity="0.55"/>
     <circle cx="18" cy="14" r="4" fill="#00f5d4">
@@ -53,20 +50,17 @@
     <text x="148" y="18.5" fill="#a5f3fc" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">CREATIVE DEV · AI · 3D · IOT</text>
   </g>
 
-  <!-- Main Heading -->
   <text x="600" y="122" fill="url(#titleGrad)" filter="url(#glow)" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="900" text-anchor="middle" letter-spacing="-1">
     HEY, I'M RANVEER ⚡
   </text>
 
-  <!-- Subtitle -->
   <text x="600" y="160" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
     Engineering playful AI apps, WebGL 3D games, and real hardware builds from zero to launch.
   </text>
 
-  <!-- Highlight chips -->
   <g transform="translate(275, 184)" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">
     <rect x="0" y="0" width="145" height="30" rx="15" fill="#0f172a" stroke="#00f5d4" stroke-opacity="0.6"/>
-    <text x="72" y="19" fill="#67e8f9" text-anchor="middle">🚀 62 Public Repos</text>
+    <text x="72" y="19" fill="#67e8f9" text-anchor="middle">🚀 61 Public Repos</text>
 
     <rect x="165" y="0" width="160" height="30" rx="15" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.6"/>
     <text x="245" y="19" fill="#d8b4fe" text-anchor="middle">🤖 AI + Computer Vision</text>

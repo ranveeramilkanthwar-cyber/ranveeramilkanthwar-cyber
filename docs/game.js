@@ -426,15 +426,13 @@ ui.soundBtn.addEventListener("click", () => {
   ui.soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
 });
 
-ui.loadUserBtn.addEventListener("click", async () => {
-  const user = ui.userInput.value.trim();
-  if (!user) return;
-  ui.lastBrickInfo.textContent = `Loading live contributions for ${user}...`;
+async function loadLiveUser(user, silent = false) {
+  if (!user) return false;
+  if (!silent) ui.lastBrickInfo.textContent = `Loading live contributions for ${user}...`;
   try {
     const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`);
     const data = await res.json();
     if (!data.contributions) throw new Error("User not found");
-    // Convert API days into 7-day weeks structure
     const levelMap = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
     const weeks = [];
     for (let i = 0; i < data.contributions.length; i += 7) {
@@ -450,12 +448,22 @@ ui.loadUserBtn.addEventListener("click", async () => {
       totalContributions: data.total?.lastYear ?? data.contributions.reduce((s, d) => s + d.count, 0),
       weeks
     };
-    buildGridFromCalendar(calendarData);
-    resetBallOnPaddle();
-    ui.lastBrickInfo.textContent = `Loaded live GitHub grid for ${user}! Press Launch Ball to play.`;
+    if (!silent || gameState !== "playing") {
+      buildGridFromCalendar(calendarData);
+      resetBallOnPaddle();
+    }
+    if (!silent) {
+      ui.lastBrickInfo.textContent = `Loaded live GitHub grid for ${user}! Press Launch Ball to play.`;
+    }
+    return true;
   } catch (err) {
-    ui.lastBrickInfo.textContent = `Could not load ${user} (${err.message}).`;
+    if (!silent) ui.lastBrickInfo.textContent = `Could not load ${user} (${err.message}).`;
+    return false;
   }
+}
+
+ui.loadUserBtn.addEventListener("click", () => {
+  loadLiveUser(ui.userInput.value.trim(), false);
 });
 
 (async function init() {
@@ -465,7 +473,8 @@ ui.loadUserBtn.addEventListener("click", async () => {
     buildGridFromCalendar(calendarData);
     resetBallOnPaddle();
   } catch (err) {
-    ui.lastBrickInfo.textContent = `Failed to load calendar-data.json: ${err.message}`;
+    ui.lastBrickInfo.textContent = `Failed to load fallback calendar: ${err.message}`;
   }
   requestAnimationFrame(loop);
+  await loadLiveUser(ui.userInput.value.trim(), true);
 })();

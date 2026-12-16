@@ -1,15 +1,81 @@
 import json
-import math
+import os
+import subprocess
+import urllib.request
 from pathlib import Path
 
+USERNAME = os.environ.get("GITHUB_ACTOR", "ranveeramilkanthwar-cyber")
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 DOCS = ROOT / "docs"
+README_PATH = ROOT / "README.md"
 ASSETS.mkdir(parents=True, exist_ok=True)
 DOCS.mkdir(parents=True, exist_ok=True)
 
 
-def compute_stats(cal: dict) -> dict:
+def github_graphql(query: str, variables: dict) -> dict:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": query, "variables": variables}).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "profile-updater",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    out = subprocess.check_output(
+        ["gh", "api", "graphql", "-f", f"query={query}", "-F", f"login={variables['login']}"],
+        text=True,
+        encoding="utf-8",
+    )
+    return json.loads(out)
+
+
+def fetch_live_github_data(login: str) -> tuple[dict, list[dict]]:
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: {field: CREATED_AT, direction: DESC}) {
+          totalCount
+          nodes {
+            name
+            description
+            url
+            homepageUrl
+            createdAt
+            pushedAt
+            isFork
+            primaryLanguage { name }
+          }
+        }
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+                date
+                color
+                contributionLevel
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    res = github_graphql(query, {"login": login})["data"]["user"]
+    cal = res["contributionsCollection"]["contributionCalendar"]
+    repos = res["repositories"]["nodes"]
+    total_repos = res["repositories"]["totalCount"]
+    return cal, repos, total_repos
+
+
+def compute_stats(cal: dict, repos: list[dict], total_repos: int) -> dict:
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     best = max(days, key=lambda d: d["contributionCount"])
     longest = cur = 0
@@ -28,17 +94,37 @@ def compute_stats(cal: dict) -> dict:
             curr_streak += 1
         else:
             break
+
+    lang_map: dict[str, int] = {}
+    for r in repos:
+        if r.get("primaryLanguage") and r["primaryLanguage"].get("name"):
+            lang = r["primaryLanguage"]["name"]
+            lang_map[lang] = lang_map.get(lang, 0) + 1
+    lang_counts = sorted(lang_map.items(), key=lambda x: x[1], reverse=True)
+
+    non_profile_repos = [r for r in repos if r["name"].lower() != login_lower(USERNAME) and not r.get("isFork")]
+    newest = non_profile_repos[0] if non_profile_repos else {"name": USERNAME, "createdAt": ""}
+
     return {
         "total": cal["totalContributions"],
         "active_days": sum(1 for d in days if d["contributionCount"] > 0),
         "longest_streak": longest,
         "current_streak": curr_streak,
         "best_day": best,
+        "repo_count": total_repos,
+        "lang_counts": lang_counts,
+        "newest_repo": newest,
+        "non_profile_repos": non_profile_repos,
     }
 
 
-def write_hero_svg() -> None:
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" fill="none">
+def login_lower(name: str) -> str:
+    return name.lower()
+
+
+def write_hero_svg(stats: dict) -> None:
+    repo_count = stats["repo_count"]
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" fill="none">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#060714"/>
@@ -68,7 +154,6 @@ def write_hero_svg() -> None:
   <rect width="1200" height="260" rx="20" fill="url(#grid)"/>
   <rect x="1.5" y="1.5" width="1197" height="257" rx="19" stroke="url(#titleGrad)" stroke-opacity="0.55" stroke-width="2"/>
 
-  <!-- Floating cyber orbs -->
   <circle cx="130" cy="60" r="90" fill="#00f5d4" fill-opacity="0.08">
     <animate attributeName="cy" values="60;80;60" dur="7s" repeatCount="indefinite"/>
   </circle>
@@ -76,7 +161,6 @@ def write_hero_svg() -> None:
     <animate attributeName="cy" values="180;155;180" dur="8s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Animated bottom neon wave -->
   <path d="M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z" fill="url(#waveGrad)">
     <animate attributeName="d" dur="9s" repeatCount="indefinite"
       values="M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z;
@@ -84,7 +168,6 @@ def write_hero_svg() -> None:
               M0,210 C220,175 420,245 640,205 C860,165 1040,235 1200,198 L1200,260 L0,260 Z"/>
   </path>
 
-  <!-- Top pill -->
   <g transform="translate(460, 32)">
     <rect width="280" height="28" rx="14" fill="#0b1026" stroke="#00f5d4" stroke-opacity="0.55"/>
     <circle cx="18" cy="14" r="4" fill="#00f5d4">
@@ -93,20 +176,17 @@ def write_hero_svg() -> None:
     <text x="148" y="18.5" fill="#a5f3fc" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">CREATIVE DEV · AI · 3D · IOT</text>
   </g>
 
-  <!-- Main Heading -->
   <text x="600" y="122" fill="url(#titleGrad)" filter="url(#glow)" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="900" text-anchor="middle" letter-spacing="-1">
     HEY, I'M RANVEER ⚡
   </text>
 
-  <!-- Subtitle -->
   <text x="600" y="160" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
     Engineering playful AI apps, WebGL 3D games, and real hardware builds from zero to launch.
   </text>
 
-  <!-- Highlight chips -->
   <g transform="translate(275, 184)" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">
     <rect x="0" y="0" width="145" height="30" rx="15" fill="#0f172a" stroke="#00f5d4" stroke-opacity="0.6"/>
-    <text x="72" y="19" fill="#67e8f9" text-anchor="middle">🚀 62 Public Repos</text>
+    <text x="72" y="19" fill="#67e8f9" text-anchor="middle">🚀 {repo_count} Public Repos</text>
 
     <rect x="165" y="0" width="160" height="30" rx="15" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.6"/>
     <text x="245" y="19" fill="#d8b4fe" text-anchor="middle">🤖 AI + Computer Vision</text>
@@ -122,13 +202,19 @@ def write_hero_svg() -> None:
     (ASSETS / "hero-banner.svg").write_text(svg, encoding="utf-8")
 
 
-def write_stats_svg(stats: dict, repo_count: int, lang_counts: list) -> None:
+def write_stats_svg(stats: dict) -> None:
     total = stats["total"]
     cur = stats["current_streak"]
     longest = stats["longest_streak"]
     best_cnt = stats["best_day"]["contributionCount"]
     best_date = stats["best_day"]["date"]
     active = stats["active_days"]
+    repo_count = stats["repo_count"]
+    lang_counts = stats["lang_counts"]
+    newest = stats["newest_repo"]
+    newest_name = newest["name"]
+    newest_date = newest["createdAt"][:10]
+    newest_label = f"{newest_name[:22]} ({newest_date})"
 
     lang_palette = {
         "JavaScript": "#ffbe0b",
@@ -139,14 +225,15 @@ def write_stats_svg(stats: dict, repo_count: int, lang_counts: list) -> None:
         "C++": "#ec4899",
         "Kotlin": "#10b981",
     }
-    total_lang = sum(c for _, c in lang_counts) or 1
+    top_langs = lang_counts[:6]
+    total_lang = sum(c for _, c in top_langs) or 1
     bar_segments = []
     legend_items = []
     x_cursor = 0
     bar_w = 240
-    for idx, (name, cnt) in enumerate(lang_counts[:6]):
+    for idx, (name, cnt) in enumerate(top_langs):
         w = max(8, round(bar_w * (cnt / total_lang)))
-        if idx == min(5, len(lang_counts) - 1):
+        if idx == len(top_langs) - 1:
             w = max(8, bar_w - x_cursor)
         col = lang_palette.get(name, "#94a3b8")
         bar_segments.append(f'<rect x="{x_cursor}" y="0" width="{w}" height="10" fill="{col}"/>')
@@ -171,17 +258,15 @@ def write_stats_svg(stats: dict, repo_count: int, lang_counts: list) -> None:
     <clipPath id="barClip"><rect x="0" y="0" width="240" height="10" rx="5"/></clipPath>
   </defs>
 
-  <!-- Card 1: Total Contributions -->
   <g transform="translate(0, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#00f5d4" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#67e8f9" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
     <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">{total}</text>
     <text x="22" y="128" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="13">{active} active days · Peak: {best_cnt} on {best_date}</text>
     <rect x="22" y="150" width="240" height="24" rx="8" fill="#0f172a" stroke="#1e293b"/>
-    <text x="142" y="166" fill="#00f5d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🔥 Live Contribution Engine Active</text>
+    <text x="142" y="166" fill="#00f5d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🔥 Auto-Synced Contribution Engine</text>
   </g>
 
-  <!-- Card 2: Streak Arcade -->
   <g transform="translate(305, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#ff2a85" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#f9a8d4" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">STREAK TELEMETRY</text>
@@ -190,12 +275,11 @@ def write_stats_svg(stats: dict, repo_count: int, lang_counts: list) -> None:
       <animateTransform attributeName="transform" type="rotate" from="0 76 96" to="360 76 96" dur="8s" repeatCount="indefinite"/>
     </circle>
     <text x="76" y="103" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="24" font-weight="900" text-anchor="middle">{cur}d</text>
-    <text x="135" y="84" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Current Streak: {cur} day</text>
+    <text x="135" y="84" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Current Streak: {cur} day{"s" if cur != 1 else ""}</text>
     <text x="135" y="108" fill="#fde047" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Longest Streak: {longest} days</text>
-    <text x="22" y="164" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Latest: arduino-traffic-light (2026-12-16)</text>
+    <text x="22" y="164" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Latest: {newest_label}</text>
   </g>
 
-  <!-- Card 3: Public Repos -->
   <g transform="translate(610, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">SHIPPED PROJECTS</text>
@@ -203,10 +287,9 @@ def write_stats_svg(stats: dict, repo_count: int, lang_counts: list) -> None:
     <text x="102" y="88" fill="#a855f7" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="800">PUBLIC REPOS</text>
     <text x="22" y="128" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Web Apps · 3D Games · AI · Hardware</text>
     <rect x="22" y="150" width="240" height="24" rx="8" fill="#0f172a" stroke="#1e293b"/>
-    <text x="142" y="166" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✨ Newest Shown First On Profile</text>
+    <text x="142" y="166" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✨ Newest Shown First Automatically</text>
   </g>
 
-  <!-- Card 4: Languages -->
   <g transform="translate(915, 0)" font-family="Segoe UI, system-ui, sans-serif">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#ffbe0b" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#fde047" font-size="12" font-weight="800" letter-spacing="1">TOP LANGUAGES</text>
@@ -242,7 +325,6 @@ def write_brick_breaker_svg(cal: dict) -> None:
         "FOURTH_QUARTILE": "#ff2a85",
     }
 
-    # Build brick rectangles from real GitHub contribution calendar
     bricks = []
     for wi, week in enumerate(weeks):
         for di, day in enumerate(week["contributionDays"]):
@@ -253,18 +335,11 @@ def write_brick_breaker_svg(cal: dict) -> None:
             lvl = day["contributionLevel"]
             cnt = day["contributionCount"]
             bricks.append({
-                "id": f"b_{wi}_{di}",
-                "x": bx,
-                "y": by,
-                "w": cell_w,
-                "h": cell_h,
+                "x": bx, "y": by, "w": cell_w, "h": cell_h,
                 "color": level_colors.get(lvl, "#00f5d4"),
-                "active": cnt > 0,
-                "hits": 0,
-                "hit_t": None,
+                "active": cnt > 0, "hit_t": None,
             })
 
-    # Simulate real Brick Breaker ball + slider physics over 18s (360 steps @ 0.05s)
     dur = 18.0
     dt = 0.05
     steps = int(dur / dt)
@@ -286,11 +361,9 @@ def write_brick_breaker_svg(cal: dict) -> None:
         ball_ys.append(f"{by:.1f}")
         px = max(min_x, min(max_x - paddle_w, bx - paddle_w / 2.0))
         pad_xs.append(f"{px:.1f}")
-
         if s == steps:
             break
 
-        # Advance physics in 5 substeps per frame for clean collision
         sub = 5
         sdt = dt / sub
         for _ in range(sub):
@@ -308,11 +381,9 @@ def write_brick_breaker_svg(cal: dict) -> None:
             elif by + ball_r >= paddle_y and vy > 0:
                 by = paddle_y - ball_r
                 vy = -abs(vy)
-                # Slightly vary angle for lively bounces
                 vx += ((s % 5) - 2) * 14.0
                 vx = max(-420.0, min(420.0, vx))
 
-            # Check brick collisions on active unhit bricks
             for b in bricks:
                 if not b["active"] or b["hit_t"] is not None:
                     continue
@@ -382,19 +453,16 @@ def write_brick_breaker_svg(cal: dict) -> None:
     </filter>
   </defs>
 
-  <!-- Outer Arcade Frame -->
   <rect width="1200" height="370" rx="18" fill="url(#arenaBg)"/>
   <rect x="1.5" y="1.5" width="1197" height="367" rx="17" stroke="url(#paddleGrad)" stroke-opacity="0.6" stroke-width="2"/>
 
-  <!-- Header Bar -->
   <text x="34" y="38" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800">
     🧱 CONTRIBUTION BRICK BREAKER · {cal["totalContributions"]} DAILY COMMIT BRICKS
   </text>
   <text x="34" y="56" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
-    Live animation generated from Ranveer's real 53-week GitHub streak graph · Ball &amp; slider auto-play
+    Auto-synced from Ranveer's real 53-week GitHub streak graph · Ball &amp; slider auto-play
   </text>
 
-  <!-- TOP-RIGHT CORNER PLAYABLE BUTTON -->
   <g transform="translate(946, 16)" filter="url(#neonGlow)">
     <rect width="224" height="38" rx="19" fill="#0d1638" stroke="url(#paddleGrad)" stroke-width="2"/>
     <circle cx="24" cy="19" r="9" fill="#ff2a85"/>
@@ -405,20 +473,13 @@ def write_brick_breaker_svg(cal: dict) -> None:
     <animate attributeName="opacity" values="1;0.82;1" dur="2s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Arena Border -->
   <rect x="34" y="64" width="1132" height="284" rx="12" fill="#070a1b" stroke="#1e293b" stroke-width="1.5"/>
+  <g>{''.join(brick_svg)}</g>
 
-  <!-- Contribution Graph Bricks -->
-  <g>
-    {''.join(brick_svg)}
-  </g>
-
-  <!-- Animated Slider / Paddle -->
   <rect y="328" width="132" height="12" rx="6" fill="url(#paddleGrad)" filter="url(#neonGlow)">
     <animate attributeName="x" values="{pad_x_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Animated Plasma Ball -->
   <circle r="13" fill="url(#ballGrad)" opacity="0.55">
     <animate attributeName="cx" values="{ball_x_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
     <animate attributeName="cy" values="{ball_y_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
@@ -428,7 +489,6 @@ def write_brick_breaker_svg(cal: dict) -> None:
     <animate attributeName="cy" values="{ball_y_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Bottom Legend -->
   <g transform="translate(36, 354)" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8">
     <text x="0" y="9">Less</text>
     <rect x="32" y="0" width="12" height="10" rx="2" fill="#141a35" stroke="#1d264d"/>
@@ -442,7 +502,6 @@ def write_brick_breaker_svg(cal: dict) -> None:
 </svg>
 """
     (ASSETS / "contribution-brick-breaker.svg").write_text(svg, encoding="utf-8")
-    print(f"Brick Breaker SVG generated: {len(bricks)} cells, {len(hit_events)} brick hits in {dur}s loop.")
 
 
 def write_footer_svg() -> None:
@@ -462,30 +521,157 @@ def write_footer_svg() -> None:
               M0,44 C260,12 460,78 720,38 C930,6 1080,58 1200,32 L1200,110 L0,110 Z"/>
   </path>
   <text x="600" y="70" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
-    Built with ⚡ curiosity, neon pixels, and clean commits · Thanks for dropping by!
+    Built with ⚡ curiosity, neon pixels, and auto-synced commits · Thanks for dropping by!
   </text>
 </svg>
 """
     (ASSETS / "footer-wave.svg").write_text(svg, encoding="utf-8")
 
 
+def build_newest_repos_table(stats: dict) -> str:
+    medals = ["🥇", "🥈", "🥉"]
+    rows = []
+    for idx, r in enumerate(stats["non_profile_repos"][:12]):
+        rank = medals[idx] if idx < 3 else f"`{idx + 1}`"
+        name = r["name"]
+        url = r["url"]
+        lang = r["primaryLanguage"]["name"] if r.get("primaryLanguage") else "Code"
+        desc = (r.get("description") or "Built & shipped on GitHub").replace("|", "-").strip()
+        if len(desc) > 95:
+            desc = desc[:92].rstrip() + "..."
+        created = r["createdAt"][:10]
+        live = f" · [Live]({r['homepageUrl']})" if r.get("homepageUrl") else ""
+        badge = " 🔥" if idx == 0 else ""
+        prefix = "**NEWEST!** " if idx == 0 else ""
+        rows.append(f"| {rank} | **[`{name}`]({url})**{badge}{live} | `{lang}` | {prefix}{desc} | `{created}` |")
+
+    header = (
+        "<!-- NEWEST-REPOS:START -->\n"
+        "<div align=\"center\">\n\n"
+        "| # | Repository | Stack | Highlights | Launched |\n"
+        "| :-: | :--- | :--- | :--- | :-: |\n"
+        + "\n".join(rows)
+        + "\n\n</div>\n"
+        "<!-- NEWEST-REPOS:END -->"
+    )
+    return header
+
+
+def update_readme(stats: dict) -> None:
+    repo_count = stats["repo_count"]
+    table_block = build_newest_repos_table(stats)
+    readme = f"""<div align="center">
+  <a href="https://ranveer-portfolio-mocha.vercel.app">
+    <img src="assets/hero-banner.svg" alt="Hey, I'm Ranveer — Creative Developer, AI & 3D Game Engineer" width="100%" />
+  </a>
+</div>
+
+<br />
+
+<div align="center">
+  <a href="https://ranveer-portfolio-mocha.vercel.app">
+    <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-070918?style=for-the-badge&logo=vercel&logoColor=00f5d4&labelColor=0f172a" alt="Portfolio" />
+  </a>
+  <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
+    <img src="https://img.shields.io/badge/🧱_Play_Brick_Breaker-Live_Arcade-070918?style=for-the-badge&logo=gamepad&logoColor=ff2a85&labelColor=0f172a" alt="Play Brick Breaker" />
+  </a>
+  <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/">
+    <img src="https://img.shields.io/badge/📊_SheetFlow_Pro-Live_App-070918?style=for-the-badge&logo=githubpages&logoColor=a855f7&labelColor=0f172a" alt="SheetFlow Pro" />
+  </a>
+  <a href="https://3d-battel.vercel.app">
+    <img src="https://img.shields.io/badge/⚔️_3D_Battel-Play_Now-070918?style=for-the-badge&logo=three.js&logoColor=ffbe0b&labelColor=0f172a" alt="3D Battel" />
+  </a>
+  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created">
+    <img src="https://img.shields.io/badge/🚀_All_Repos-{repo_count}_Projects-070918?style=for-the-badge&logo=github&logoColor=00f5d4&labelColor=0f172a" alt="All Repositories" />
+  </a>
+  <a href="mailto:ranveeramilkanthwar@gmail.com">
+    <img src="https://img.shields.io/badge/✉️_Email-Connect-070918?style=for-the-badge&logo=gmail&logoColor=ff2a85&labelColor=0f172a" alt="Email" />
+  </a>
+</div>
+
+<br />
+
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&pause=1000&color=00F5D4&center=true&vCenter=true&width=720&lines=Building+AI+%2B+Computer+Vision+apps+that+feel+like+magic;Crafting+WebGL+3D+worlds+%26+browser+arcade+games;Engineering+Arduino+%26+IIoT+hardware+with+live+dashboards;Shipping+fast%2C+funky%2C+and+end-to-end+from+zero+to+launch" alt="Typing Animation" />
+</div>
+
+---
+
+### 🧱 Daily Streak Contribution Brick Breaker
+
+<p align="right">
+  <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
+    <img src="https://img.shields.io/badge/▶_CLICK_TO_PLAY_BRICK_BREAKER-INTERACTIVE_GAME-ff2a85?style=for-the-badge&labelColor=0b1026" alt="Play Interactive Brick Breaker" />
+  </a>
+</p>
+
+<div align="center">
+  <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/" title="Click top-right PLAY GAME button or anywhere on the graph to play Brick Breaker!">
+    <img src="assets/contribution-brick-breaker.svg" alt="GitHub Contribution Brick Breaker — Click top-right PLAY GAME button to launch playable arcade!" width="100%" />
+  </a>
+</div>
+
+> **Live Auto-Sync Arcade:** Every commit updates my daily streak brick grid and playable game automatically. **Click the top-right `PLAY GAME` button (or anywhere on the graph)** to control the neon slider yourself with mouse, touch, or arrow keys!
+
+---
+
+### 📊 Telemetry & Daily Streak Deck
+
+<div align="center">
+  <img src="assets/stats-streak-card.svg" alt="Ranveer GitHub Stats and Daily Streak Telemetry" width="100%" />
+</div>
+
+---
+
+### 🚀 Fresh Off The Forge — Newest Repositories (Latest First)
+
+> Automatically sorted **newest → oldest** so my latest build always sits right at the top.
+
+{table_block}
+
+<p align="right">
+  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created"><b>Browse all {repo_count} repositories (newest first) →</b></a>
+</p>
+
+---
+
+### ⚡ Tech Stack & Creative Arsenal
+
+<div align="center">
+  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories">
+    <img src="https://skillicons.dev/icons?i=js,ts,python,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,nodejs,express,arduino,git,github,linux,figma&perline=10" alt="Tech Stack Icons" />
+  </a>
+</div>
+
+<br />
+
+<div align="center">
+  <a href="https://ranveer-portfolio-mocha.vercel.app"><b>🌐 Portfolio</b></a> ·
+  <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/"><b>🕹️ Play Brick Breaker</b></a> ·
+  <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/"><b>📊 SheetFlow Pro</b></a> ·
+  <a href="https://3d-battel.vercel.app"><b>⚔️ 3D Battel</b></a> ·
+  <a href="mailto:ranveeramilkanthwar@gmail.com"><b>✉️ Email Me</b></a>
+</div>
+
+<br />
+
+<div align="center">
+  <img src="assets/footer-wave.svg" alt="Footer Wave" width="100%" />
+</div>
+"""
+    README_PATH.write_text(readme, encoding="utf-8")
+
+
 def main() -> None:
-    cal_path = DOCS / "calendar-data.json"
-    cal = json.loads(cal_path.read_text(encoding="utf-8"))
-    stats = compute_stats(cal)
-    lang_counts = [
-        ("JavaScript", 20),
-        ("HTML", 19),
-        ("Python", 6),
-        ("TypeScript", 5),
-        ("CSS", 4),
-        ("C++", 2),
-        ("Kotlin", 1),
-    ]
-    write_hero_svg()
-    write_stats_svg(stats, 62, lang_counts)
+    cal, repos, total_repos = fetch_live_github_data(USERNAME)
+    (DOCS / "calendar-data.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
+    stats = compute_stats(cal, repos, total_repos)
+    write_hero_svg(stats)
+    write_stats_svg(stats)
     write_brick_breaker_svg(cal)
     write_footer_svg()
+    update_readme(stats)
+    print(f"Profile synced: {total_repos} repos, {stats['total']} contributions, newest={stats['newest_repo']['name']}")
 
 
 if __name__ == "__main__":

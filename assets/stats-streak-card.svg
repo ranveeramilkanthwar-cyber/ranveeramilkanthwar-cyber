@@ -11,17 +11,15 @@
     <clipPath id="barClip"><rect x="0" y="0" width="240" height="10" rx="5"/></clipPath>
   </defs>
 
-  <!-- Card 1: Total Contributions -->
   <g transform="translate(0, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#00f5d4" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#67e8f9" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">844</text>
+    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">854</text>
     <text x="22" y="128" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="13">49 active days · Peak: 84 on 2026-10-08</text>
     <rect x="22" y="150" width="240" height="24" rx="8" fill="#0f172a" stroke="#1e293b"/>
-    <text x="142" y="166" fill="#00f5d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🔥 Live Contribution Engine Active</text>
+    <text x="142" y="166" fill="#00f5d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🔥 Auto-Synced Contribution Engine</text>
   </g>
 
-  <!-- Card 2: Streak Arcade -->
   <g transform="translate(305, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#ff2a85" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#f9a8d4" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">STREAK TELEMETRY</text>
@@ -32,30 +30,28 @@
     <text x="76" y="103" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="24" font-weight="900" text-anchor="middle">1d</text>
     <text x="135" y="84" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Current Streak: 1 day</text>
     <text x="135" y="108" fill="#fde047" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Longest Streak: 8 days</text>
-    <text x="22" y="164" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Latest: arduino-traffic-light (2026-12-16)</text>
+    <text x="22" y="164" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Latest: arduino-traffic-light (2026-12-16)</text>
   </g>
 
-  <!-- Card 3: Public Repos -->
   <g transform="translate(610, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">SHIPPED PROJECTS</text>
-    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">62</text>
+    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">61</text>
     <text x="102" y="88" fill="#a855f7" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="800">PUBLIC REPOS</text>
     <text x="22" y="128" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Web Apps · 3D Games · AI · Hardware</text>
     <rect x="22" y="150" width="240" height="24" rx="8" fill="#0f172a" stroke="#1e293b"/>
-    <text x="142" y="166" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✨ Newest Shown First On Profile</text>
+    <text x="142" y="166" fill="#d8b4fe" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✨ Newest Shown First Automatically</text>
   </g>
 
-  <!-- Card 4: Languages -->
   <g transform="translate(915, 0)" font-family="Segoe UI, system-ui, sans-serif">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#ffbe0b" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#fde047" font-size="12" font-weight="800" letter-spacing="1">TOP LANGUAGES</text>
     <g transform="translate(22, 54)" clip-path="url(#barClip)">
-      <rect x="0" y="0" width="84" height="10" fill="#ffbe0b"/><rect x="84" y="0" width="80" height="10" fill="#ff5964"/><rect x="164" y="0" width="25" height="10" fill="#00f5d4"/><rect x="189" y="0" width="21" height="10" fill="#3b82f6"/><rect x="210" y="0" width="17" height="10" fill="#a855f7"/><rect x="227" y="0" width="13" height="10" fill="#ec4899"/>
+      <rect x="0" y="0" width="86" height="10" fill="#ffbe0b"/><rect x="86" y="0" width="77" height="10" fill="#ff5964"/><rect x="163" y="0" width="30" height="10" fill="#00f5d4"/><rect x="193" y="0" width="21" height="10" fill="#3b82f6"/><rect x="214" y="0" width="17" height="10" fill="#a855f7"/><rect x="231" y="0" width="9" height="10" fill="#ec4899"/>
     </g>
     <g transform="translate(22, 86)">
-      <circle cx="5" cy="6" r="4.5" fill="#ffbe0b"/><text x="15" y="10" fill="#cbd5e1" font-size="11.5" font-weight="600">JavaScript (20)</text><circle cx="130" cy="6" r="4.5" fill="#ff5964"/><text x="140" y="10" fill="#cbd5e1" font-size="11.5" font-weight="600">HTML (19)</text><circle cx="5" cy="26" r="4.5" fill="#00f5d4"/><text x="15" y="30" fill="#cbd5e1" font-size="11.5" font-weight="600">Python (6)</text><circle cx="130" cy="26" r="4.5" fill="#3b82f6"/><text x="140" y="30" fill="#cbd5e1" font-size="11.5" font-weight="600">TypeScript (5)</text><circle cx="5" cy="46" r="4.5" fill="#a855f7"/><text x="15" y="50" fill="#cbd5e1" font-size="11.5" font-weight="600">CSS (4)</text><circle cx="130" cy="46" r="4.5" fill="#ec4899"/><text x="140" y="50" fill="#cbd5e1" font-size="11.5" font-weight="600">C++ (2)</text>
+      <circle cx="5" cy="6" r="4.5" fill="#ffbe0b"/><text x="15" y="10" fill="#cbd5e1" font-size="11.5" font-weight="600">JavaScript (20)</text><circle cx="130" cy="6" r="4.5" fill="#ff5964"/><text x="140" y="10" fill="#cbd5e1" font-size="11.5" font-weight="600">HTML (18)</text><circle cx="5" cy="26" r="4.5" fill="#00f5d4"/><text x="15" y="30" fill="#cbd5e1" font-size="11.5" font-weight="600">Python (7)</text><circle cx="130" cy="26" r="4.5" fill="#3b82f6"/><text x="140" y="30" fill="#cbd5e1" font-size="11.5" font-weight="600">TypeScript (5)</text><circle cx="5" cy="46" r="4.5" fill="#a855f7"/><text x="15" y="50" fill="#cbd5e1" font-size="11.5" font-weight="600">CSS (4)</text><circle cx="130" cy="46" r="4.5" fill="#ec4899"/><text x="140" y="50" fill="#cbd5e1" font-size="11.5" font-weight="600">C++ (2)</text>
     </g>
-    <text x="22" y="168" fill="#94a3b8" font-size="11.5">Across 62 public GitHub repositories</text>
+    <text x="22" y="168" fill="#94a3b8" font-size="11.5">Across 61 public GitHub repositories</text>
   </g>
 </svg>
