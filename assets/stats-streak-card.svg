@@ -14,7 +14,7 @@
   <g transform="translate(0, 0)">
     <rect width="285" height="195" rx="16" fill="url(#cardBg)" stroke="#00f5d4" stroke-opacity="0.45" stroke-width="1.5"/>
     <text x="22" y="34" fill="#67e8f9" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">854</text>
+    <text x="22" y="95" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="48" font-weight="900">856</text>
     <text x="22" y="128" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="13">49 active days · Peak: 84 on 2026-10-08</text>
     <rect x="22" y="150" width="240" height="24" rx="8" fill="#0f172a" stroke="#1e293b"/>
     <text x="142" y="166" fill="#00f5d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🔥 Auto-Synced Contribution Engine</text>
