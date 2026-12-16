@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Traffic Light Controller — Live Simulator & Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <span class="badge">ATmega328P · 9600 Baud · Pins D8 / D10 / D12</span>
+        <h1>Arduino Traffic Light Controller</h1>
+        <p class="subtitle">Real-time 5-phase traffic signal simulator, pin state inspector, and Web Serial telemetry monitor.</p>
+      </div>
+      <div class="controls">
+        <button id="toggleBtn" class="btn primary">Pause Simulation</button>
+        <button id="stepBtn" class="btn">Next Phase</button>
+        <button id="resetBtn" class="btn">Reset</button>
+        <button id="serialBtn" class="btn accent">Connect Arduino (USB)</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card signal-card">
+        <div class="card-head">
+          <h2>Signal Head Preview</h2>
+          <span id="phaseBadge" class="phase-pill red">State: RED</span>
+        </div>
+        <div class="signal-stage">
+          <div class="traffic-housing" aria-label="Traffic Light Signal">
+            <div class="lamp-slot">
+              <div id="lampRed" class="lamp red active"></div>
+              <span class="pin-tag">D8 · RED</span>
+            </div>
+            <div class="lamp-slot">
+              <div id="lampYellow" class="lamp yellow"></div>
+              <span class="pin-tag">D10 · YELLOW</span>
+            </div>
+            <div class="lamp-slot">
+              <div id="lampGreen" class="lamp green"></div>
+              <span class="pin-tag">D12 · GREEN</span>
+            </div>
+          </div>
+
+          <div class="telemetry-panel">
+            <div class="stat-row">
+              <div class="stat-box">
+                <span class="stat-label">Active Phase</span>
+                <strong id="phaseName">1. Red Stop</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Phase Remaining</span>
+                <strong id="phaseTimer">3.0 s</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Full Cycle</span>
+                <strong>11.5 s</strong>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Phase Progress</span>
+                <span id="progressPct">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="gpio-table">
+              <h3>Digital Pin Output States</h3>
+              <div class="gpio-row"><span>Pin 8 (Red LED + 220&Omega;)</span><code id="pin8State" class="high">HIGH (5V)</code></div>
+              <div class="gpio-row"><span>Pin 10 (Yellow LED + 220&Omega;)</span><code id="pin10State" class="low">LOW (0V)</code></div>
+              <div class="gpio-row"><span>Pin 12 (Green LED + 220&Omega;)</span><code id="pin12State" class="low">LOW (0V)</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card sequence-card">
+        <div class="card-head">
+          <h2>5-Phase Cycle Schedule</h2>
+          <span class="badge">Zero Dark-Gap Transition</span>
+        </div>
+        <ol id="phaseList" class="phase-list">
+          <li data-phase="0" class="active"><span><strong>1. RED</strong> — Traffic Stop</span><span>3.0 s</span></li>
+          <li data-phase="1"><span><strong>2. RED + YELLOW</strong> — Prepare to Go</span><span>1.0 s</span></li>
+          <li data-phase="2"><span><strong>3. GREEN</strong> — Traffic Go</span><span>3.0 s</span></li>
+          <li data-phase="3"><span><strong>4. GREEN BLINK</strong> — 3&times; Warning Flash</span><span>3.0 s</span></li>
+          <li data-phase="4"><span><strong>5. YELLOW</strong> — Clear Intersection</span><span>1.5 s</span></li>
+        </ol>
+
+        <div class="serial-box">
+          <div class="card-head">
+            <h3>Serial Monitor (9600 baud)</h3>
+            <span id="serialMode" class="badge">Simulated Output</span>
+          </div>
+          <pre id="serialLog" class="serial-log"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

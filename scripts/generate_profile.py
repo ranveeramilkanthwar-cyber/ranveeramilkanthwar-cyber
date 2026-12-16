@@ -123,7 +123,7 @@ def compute_stats(cal: dict, repos: list[dict], total_repos: int) -> dict:
 
 def write_hero_svg(stats: dict) -> None:
     repo_count = stats["repo_count"]
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="100%" height="265" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="1200" height="265" preserveAspectRatio="xMidYMid meet" fill="none">
   <defs>
     <linearGradient id="lightMesh" x1="0" y1="0" x2="1200" y2="265" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e8fbfa"/>
@@ -200,7 +200,7 @@ def write_bunny_assistant_svg(stats: dict) -> None:
     # Original Standing Fluffy Rabbit inspired by Ranveer's installow/native/bunny_overlay.py!
     repo_count = stats["repo_count"]
     newest = stats["newest_repo"]["name"]
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="100%" height="360" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="540" height="360" preserveAspectRatio="xMidYMid meet" fill="none">
   <defs>
     <linearGradient id="bBg" x1="0" y1="0" x2="540" y2="360" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e8fbfa"/>
@@ -301,9 +301,9 @@ def write_bunny_assistant_svg(stats: dict) -> None:
     <text x="20" y="170" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Talks &amp; chats in 36 languages</text>
     <text x="20" y="192" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Strict Ranveer-only facts</text>
 
-    <!-- Animated Chat Bubble Preview -->
+    <!-- Animated Chat Status Pill -->
     <rect x="20" y="208" width="260" height="32" rx="12" fill="#e8fbfa" stroke="#99f6e4"/>
-    <text x="32" y="228" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700">Hi! Ask me in EN, हिन्दी, मराठी, 日本語...</text>
+    <text x="32" y="228" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700">36 Languages · Cute Girl Voice · Facts</text>
 
     <!-- CTA Pill -->
     <rect x="20" y="250" width="260" height="34" rx="17" fill="url(#ctaGrad)"/>
@@ -357,7 +357,7 @@ def write_stats_svg(stats: dict) -> None:
             f'<text x="{lx + 15}" y="{ly + 10}" fill="#334155" font-size="11.5" font-weight="700">{name} ({cnt})</text>'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="100%" height="205" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="1200" height="205" preserveAspectRatio="xMidYMid meet" fill="none">
   <defs>
     <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8fbfa"/><stop offset="100%" stop-color="#cffafe"/></linearGradient>
     <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff1f2"/><stop offset="100%" stop-color="#ffe4e6"/></linearGradient>
@@ -455,13 +455,13 @@ def write_brick_breaker_svg(cal: dict) -> None:
         for idx, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri"))
     )
 
-    # Exact GitHub green/teal intensity palette on Creamy Cyan grid
+    # Multi-color commit intensity palette on Creamy Cyan grid
     level_colors = {
         "NONE": "#dcf7f5",
-        "FIRST_QUARTILE": "#5eead4",
-        "SECOND_QUARTILE": "#2dd4bf",
-        "THIRD_QUARTILE": "#0d9488",
-        "FOURTH_QUARTILE": "#115e59",
+        "FIRST_QUARTILE": "#38bdf8",
+        "SECOND_QUARTILE": "#10b981",
+        "THIRD_QUARTILE": "#8b5cf6",
+        "FOURTH_QUARTILE": "#f43f5e",
     }
 
     bricks = []
@@ -548,26 +548,26 @@ def write_brick_breaker_svg(cal: dict) -> None:
         if not b["active"]:
             brick_svg.append(
                 f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
-                f'fill="#daf5f2" stroke="#9ee5de" stroke-width="1"/>'
+                f'fill="#daf5f2" stroke="#99f6e4" stroke-width="1"/>'
             )
         elif b["hit_t"] is None:
             brick_svg.append(
                 f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
-                f'fill="{b["color"]}" stroke="#99f6e4" stroke-width="1"/>'
+                f'fill="{b["color"]}" stroke="#ffffff" stroke-width="1"/>'
             )
         else:
             ht = max(0.02, min(0.95, b["hit_t"] / dur))
             t_flash = min(0.97, ht + 0.015)
             brick_svg.append(
                 f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
-                f'fill="{b["color"]}" stroke="#99f6e4" stroke-width="1">'
+                f'fill="{b["color"]}" stroke="#ffffff" stroke-width="1">'
                 f'<animate attributeName="opacity" values="0.98;0.98;1;0.18;0.18;0.98" '
                 f'keyTimes="0;{ht:.4f};{t_flash:.4f};{min(0.985, t_flash+0.01):.4f};0.99;1" '
                 f'dur="{dur:.0f}s" repeatCount="indefinite"/>'
                 f'</rect>'
             )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="100%" height="385" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="1200" height="385" preserveAspectRatio="xMidYMid meet" fill="none">
   <defs>
     <linearGradient id="creamyCyan" x1="0" y1="0" x2="1200" y2="385" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e3fbf9"/>
@@ -598,7 +598,7 @@ def write_brick_breaker_svg(cal: dict) -> None:
     🧱 Daily Streak Brick Breaker · {cal["totalContributions"]} Commit Bricks
   </text>
   <text x="34" y="57" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">
-    Exact GitHub 53-week streak graph · Creamy Cyan visible grid · Auto-synced via Python
+    Multi-color commit intensity palette on Creamy Cyan visible grid · Auto-synced via Python
   </text>
 
   <!-- TOP-RIGHT CORNER PLAY BUTTON -->
@@ -638,11 +638,11 @@ def write_brick_breaker_svg(cal: dict) -> None:
   <!-- Bottom Legend -->
   <g transform="translate(38, 365)" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e">
     <text x="0" y="9">Less</text>
-    <rect x="32" y="0" width="12" height="10" rx="3" fill="#daf5f2" stroke="#9ee5de"/>
-    <rect x="48" y="0" width="12" height="10" rx="3" fill="#5eead4"/>
-    <rect x="64" y="0" width="12" height="10" rx="3" fill="#2dd4bf"/>
-    <rect x="80" y="0" width="12" height="10" rx="3" fill="#0d9488"/>
-    <rect x="96" y="0" width="12" height="10" rx="3" fill="#115e59"/>
+    <rect x="32" y="0" width="12" height="10" rx="3" fill="#dcf7f5" stroke="#99f6e4"/>
+    <rect x="48" y="0" width="12" height="10" rx="3" fill="#38bdf8"/>
+    <rect x="64" y="0" width="12" height="10" rx="3" fill="#10b981"/>
+    <rect x="80" y="0" width="12" height="10" rx="3" fill="#8b5cf6"/>
+    <rect x="96" y="0" width="12" height="10" rx="3" fill="#f43f5e"/>
     <text x="115" y="9">More commits</text>
     <text x="1124" y="9" text-anchor="end" fill="#4f46e5" font-weight="800">My Streak + 3,000 Easy/Medium/Hard &amp; Random Levels ↗</text>
   </g>
@@ -652,7 +652,7 @@ def write_brick_breaker_svg(cal: dict) -> None:
 
 
 def write_footer_svg() -> None:
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="100%" height="110" fill="none">
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" preserveAspectRatio="xMidYMid meet" fill="none">
   <defs>
     <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="110" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e8fbfa"/>
@@ -730,8 +730,8 @@ def update_readme(stats: dict) -> None:
   <a href="https://ranveer-portfolio-mocha.vercel.app/?chat=1">
     <img src="https://img.shields.io/badge/🐰_Bunny_AI-36_Languages-6366f1?style=for-the-badge&labelColor=eef2ff" alt="Bunny AI 36 Languages" />
   </a>
-  <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/">
-    <img src="https://img.shields.io/badge/📊_SheetFlow_Pro-Live_App-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=f0f9ff" alt="SheetFlow Pro" />
+  <a href="https://ranveeramilkanthwar-cyber.github.io/kinetic-drop-camera-game/">
+    <img src="https://img.shields.io/badge/🎮_Kinetic_Drop-Live_App-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=f0f9ff" alt="Kinetic Drop Live App" />
   </a>
   <a href="https://3d-battel.vercel.app">
     <img src="https://img.shields.io/badge/⚔️_3D_Battel-Play_3D-10b981?style=for-the-badge&logo=three.js&logoColor=white&labelColor=ecfdf5" alt="3D Battel" />

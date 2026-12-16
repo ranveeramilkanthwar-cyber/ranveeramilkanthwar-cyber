@@ -24,10 +24,10 @@ const ui = {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const STREAK_COLORS = {
-  FIRST_QUARTILE: "#5eead4",
-  SECOND_QUARTILE: "#2dd4bf",
-  THIRD_QUARTILE: "#0d9488",
-  FOURTH_QUARTILE: "#115e59"
+  FIRST_QUARTILE: "#38bdf8",   // Sky Cyan (Low commits)
+  SECOND_QUARTILE: "#10b981",  // Emerald Mint (Medium commits)
+  THIRD_QUARTILE: "#8b5cf6",   // Electric Violet (High commits)
+  FOURTH_QUARTILE: "#f43f5e"   // Vibrant Coral Rose (Peak commits)
 };
 
 let soundOn = true;
@@ -548,10 +548,17 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-canvas.addEventListener("mousemove", (e) => {
+canvas.addEventListener("pointermove", (e) => {
   const rect = canvas.getBoundingClientRect();
   paddle.x = ((e.clientX - rect.left) * canvas.width) / rect.width - paddle.w / 2;
 });
+
+canvas.addEventListener("touchstart", (e) => {
+  if (e.touches && e.touches[0]) {
+    const rect = canvas.getBoundingClientRect();
+    paddle.x = ((e.touches[0].clientX - rect.left) * canvas.width) / rect.width - paddle.w / 2;
+  }
+}, { passive: true });
 
 canvas.addEventListener("touchmove", (e) => {
   e.preventDefault();

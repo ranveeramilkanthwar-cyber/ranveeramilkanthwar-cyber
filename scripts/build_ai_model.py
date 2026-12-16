@@ -6,18 +6,20 @@ from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "ranveeramilkanthwar-cyber")
 ROOT = Path(__file__).resolve().parent.parent
-OUT_FILES = [
-    ROOT / "docs" / "knowledge_model.json",
-]
+OUT_FILES = []
+if (ROOT / "docs" / "index.html").exists():
+    OUT_FILES.append(ROOT / "docs" / "knowledge_model.json")
+if (ROOT / "src" / "data").exists():
+    OUT_FILES.append(ROOT / "src" / "data" / "knowledge_model.json")
 PORTFOLIO_DATA = Path("M:/RanveerPortfolio/src/data/knowledge_model.json")
-if PORTFOLIO_DATA.parent.exists():
+if PORTFOLIO_DATA.parent.exists() and PORTFOLIO_DATA not in OUT_FILES:
     OUT_FILES.append(PORTFOLIO_DATA)
 
 LANGUAGES_36 = [
     {"code": "en", "bcp47": "en-IN", "name": "English", "native": "English",
-     "greeting": "Hi there! I'm Ranveer's Bunny assistant! Ask me anything about Ranveer, his 60+ GitHub projects, AI apps, 3D games, or Arduino hardware.",
-     "refusal": "Aww, sorry! I'm Ranveer's personal Bunny assistant — I only answer questions about Ranveer, his GitHub repositories, tech skills, and projects (not general world topics). Try asking about his newest repo or AI builds!",
-     "placeholder": "Ask about Ranveer, his repos, AI or Arduino projects..."},
+     "greeting": "Hi! I'm Ranveer's Bunny assistant. I answer questions specifically about Ranveer Amilkanthwar and his projects.",
+     "refusal": "Sorry, I only answer specific questions about Ranveer, his GitHub repositories, skills, and projects — not general world topics.",
+     "placeholder": "Type a question about Ranveer or a project..."},
     {"code": "hi", "bcp47": "hi-IN", "name": "Hindi", "native": "हिन्दी",
      "greeting": "नमस्ते! मैं रणवीर का बनी असिस्टेंट हूँ! मुझसे रणवीर, उनके 60+ GitHub प्रोजेक्ट्स, AI ऐप्स, 3D गेम्स या Arduino हार्डवेयर के बारे में कुछ भी पूछें।",
      "refusal": "माफ़ कीजिए! मैं सिर्फ रणवीर, उनके GitHub प्रोजेक्ट्स, स्किल्स और काम से जुड़े सवालों के जवाब देता हूँ — दुनिया भर की सामान्य जानकारी नहीं।",
@@ -307,6 +309,39 @@ def build_knowledge_model() -> dict:
 
     lang_counts: dict[str, int] = {}
     repo_records = []
+    # Map known verified bundled interactive dashboards and live GitHub Pages URLs
+    BUNDLED_DASHBOARDS = {
+        "arduino-traffic-light": "dashboards/arduino-traffic-light/index.html",
+        "installow-bunny-guard": "dashboards/installow-bunny-guard/index.html",
+        "invisible-meeting-cam": "dashboards/invisible-meeting-cam/index.html",
+        "passkeys": "dashboards/passkeys/index.html",
+    }
+    PREVIEWS_DIR = ROOT / "docs" / "previews"
+    PORTFOLIO_PREVIEWS = Path("M:/RanveerPortfolio/public/previews")
+
+    # Query REST repos once to inspect has_pages accurately (zero per-repo calls!)
+    pages_enabled = set()
+    try:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            req = urllib.request.Request(
+                f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner",
+                headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "ranveer-ai-model-builder"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                rest_repos = json.loads(resp.read().decode("utf-8"))
+        else:
+            raw_rest = subprocess.check_output(["gh", "api", f"users/{USERNAME}/repos?per_page=100&type=owner"], text=True, encoding="utf-8")
+            rest_repos = json.loads(raw_rest)
+        for rr in rest_repos:
+            if rr.get("has_pages"):
+                pages_enabled.add(rr["name"])
+    except Exception:
+        pass
+
+    # Filter out 404 or placeholder links while preferring verified live deployments
+    KNOWN_404_PAGES = {"sheetflow-pro", "ai-portfolio-hub", "CyberRun-Game", "Word-image"}
+
     for r in user["repositories"]["nodes"]:
         if r.get("isFork"):
             continue
@@ -324,10 +359,24 @@ def build_knowledge_model() -> dict:
             *[t.lower() for t in topics],
             *fact.get("keywords", []),
         })
+        hp = (r.get("homepageUrl") or "").strip()
+        if hp and any(bad in hp for bad in KNOWN_404_PAGES):
+            hp = ""
+        if not hp and name in pages_enabled and name not in KNOWN_404_PAGES:
+            hp = f"https://{USERNAME}.github.io/{name}/"
+        if name == USERNAME:
+            hp = f"https://{USERNAME}.github.io/{USERNAME}/"
+
+        dash_url = BUNDLED_DASHBOARDS.get(name, "")
+        has_preview_img = (PREVIEWS_DIR / f"{name}.png").exists() or (PORTFOLIO_PREVIEWS / f"{name}.png").exists()
+        preview_img = f"previews/{name}.png" if has_preview_img else ""
+
         repo_records.append({
             "name": name,
             "url": r["url"],
-            "homepage": r.get("homepageUrl") or ("https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/" if name == USERNAME else ""),
+            "homepage": hp,
+            "dashboardUrl": dash_url,
+            "previewImage": preview_img,
             "language": lang,
             "createdAt": r["createdAt"][:10],
             "pushedAt": r["pushedAt"][:10],

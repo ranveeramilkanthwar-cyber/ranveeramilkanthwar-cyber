@@ -40,6 +40,32 @@
     return model.languages.find((l) => l.code === els.langSelect.value) || model.languages[0];
   }
 
+  let cachedVoices = [];
+  const FEMALE_VOICE_HINTS = /female|woman|girl|zira|heera|neerja|swara|aria|jenny|sonia|samantha|victoria|karen|moira|tessa|kalpana|lekha|kyoko|haruka|yuna|xiaoxiao|huihui|alice|amelie|katja|monica|paulina|elsa|laura|helena|sabina|hedda|luciana|milena|yelena|lada|daria/i;
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickCuteGirlVoice(bcp47) {
+    if (!cachedVoices.length) loadVoices();
+    const targetPrefix = (bcp47 || "en-IN").split("-")[0].toLowerCase();
+    const langVoices = cachedVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(targetPrefix));
+    const exactLangFemale = langVoices.find((v) => FEMALE_VOICE_HINTS.test(v.name) && !/male\b/i.test(v.name));
+    if (exactLangFemale) return exactLangFemale;
+    if (langVoices.length) {
+      const nonMale = langVoices.find((v) => !/\bmale\b|david|mark|george|ravi|hemant|prabhat|madhur|daniel|alex|fred|diego|jorge|thomas|hans|pavel/i.test(v.name));
+      return nonMale || langVoices[0];
+    }
+    const anyFemale = cachedVoices.find((v) => FEMALE_VOICE_HINTS.test(v.name));
+    return anyFemale || null;
+  }
+
   function speakText(text) {
     if (!voiceOn || !("speechSynthesis" in window)) return;
     try {
@@ -47,11 +73,14 @@
       const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       const utter = new SpeechSynthesisUtterance(plain);
       const langObj = currentLangObj();
-      utter.lang = langObj.bcp47 || "en-IN";
-      utter.rate = 1.04;
-      utter.pitch = 1.15;
-      utter.onstart = () => setMood("talk", "🗣️ Talking...");
-      utter.onend = () => setMood("idle", "✨ Ready to Chat");
+      const targetLang = langObj.bcp47 || "en-IN";
+      utter.lang = targetLang;
+      const picked = pickCuteGirlVoice(targetLang);
+      if (picked) utter.voice = picked;
+      utter.rate = 0.96;
+      utter.pitch = 1.28;
+      utter.onstart = () => setMood("talk", "🗣️ Speaking...");
+      utter.onend = () => setMood("idle", "✨ Ready");
       window.speechSynthesis.speak(utter);
     } catch {}
   }
@@ -80,8 +109,8 @@
       return {
         kind: "smalltalk",
         mood: "happy",
-        label: "😊 Feeling Great!",
-        reply: `I'm hopping with energy! Ready to tell you all about ${model.owner.name}, his ${model.stats.totalRepos} GitHub repos, or his ${model.stats.totalContributions} contributions!`,
+        label: "😊 Doing Lovely!",
+        reply: `I'm doing great! Ready to give you specific answers about ${model.owner.name} and his ${model.stats.totalRepos} GitHub repositories.`,
       };
     }
     if (/(thank|thanks|thx|shukriya|dhanyavad|arigato|gracias)/.test(s)) {
@@ -89,7 +118,7 @@
         kind: "smalltalk",
         mood: "happy",
         label: "💖 You're Welcome!",
-        reply: `You're super welcome! Ask me anytime about Ranveer's AI apps, 3D games, or Arduino builds.`,
+        reply: `You're welcome! Happy to help with anything about Ranveer or his projects.`,
       };
     }
     if (/(bye|goodbye|see ya|cya)/.test(s)) {
@@ -97,7 +126,7 @@
         kind: "smalltalk",
         mood: "wave",
         label: "👋 Bye Bye!",
-        reply: `Bye for now! Don't forget to smash some bricks in Ranveer's Contribution Brick Breaker!`,
+        reply: `Goodbye! Have a lovely day!`,
       };
     }
     return null;
@@ -189,7 +218,7 @@
     }
 
     // 4. General questions about Ranveer, skills, contact, stats, portfolio
-    if (/(ranveer|who is|about you|who are you|your creator|skills|tech|stack|contact|email|portfolio|india|streak|contributions|repos|projects|work)/.test(q)) {
+    if (/(ranv[ei]+r|रणवीर|रणबीर|रनवीर|प्रोजेक्ट|प्रकल्प|कौशल्य|who is|about you|who are you|your creator|skills|tech|stack|contact|email|portfolio|india|streak|contributions|repos|projects|work)/.test(q)) {
       if (/(contact|email|hire|reach)/.test(q)) {
         return {
           mood: "happy",
@@ -280,19 +309,20 @@
     els.modalGithubLink.href = repo.url;
     els.modalGithubLink.textContent = `${repo.name} ↗`;
 
-    const hasLive = Boolean(repo.homepage);
-    if (hasLive) {
-      els.modalLiveLink.href = repo.homepage;
+    const interactiveSrc = repo.dashboardUrl || repo.homepage || "";
+    if (interactiveSrc) {
+      els.modalLiveLink.href = interactiveSrc;
       els.modalLiveLink.classList.remove("hidden");
-      els.modalBody.innerHTML = `<iframe src="${repo.homepage}" title="${repo.name} Live Preview" loading="lazy"></iframe>`;
+      els.modalBody.innerHTML = `<iframe src="${interactiveSrc}" title="${repo.name} Interactive Preview" loading="lazy"></iframe>`;
     } else {
       els.modalLiveLink.classList.add("hidden");
-      els.modalBody.innerHTML = `<pre id="modalReadme">Loading live README from GitHub...</pre>`;
+      const shot = repo.previewImage ? `<img src="${repo.previewImage}" alt="${repo.name} preview" class="preview-shot" />` : "";
+      els.modalBody.innerHTML = `${shot}<pre id="modalReadme">Loading repository README from GitHub...</pre>`;
       fetch(`https://raw.githubusercontent.com/ranveeramilkanthwar-cyber/${repo.name}/main/README.md`)
         .then((r) => (r.ok ? r.text() : fetch(`https://raw.githubusercontent.com/ranveeramilkanthwar-cyber/${repo.name}/master/README.md`).then((r2) => (r2.ok ? r2.text() : ""))))
         .then((txt) => {
           const pre = document.getElementById("modalReadme");
-          if (pre) pre.textContent = txt ? txt.slice(0, 2800) : `${repo.highlights}\n\nOpen repository on GitHub: ${repo.url}`;
+          if (pre) pre.textContent = txt ? txt.slice(0, 2800) : `${repo.highlights}\n\nRepository: ${repo.url}`;
         })
         .catch(() => {});
     }
@@ -301,16 +331,21 @@
 
   function renderReposList() {
     els.repoList.innerHTML = "";
-    model.repos.slice(0, 14).forEach((repo) => {
+    model.repos.slice(0, 16).forEach((repo) => {
       const card = document.createElement("div");
       card.className = "repo-mini-card";
+      const thumb = repo.previewImage
+        ? `<img src="${repo.previewImage}" alt="${repo.name}" class="repo-mini-thumb" loading="lazy" />`
+        : "";
+      const hasInteractive = Boolean(repo.dashboardUrl || repo.homepage);
       card.innerHTML = `
-        <div>
+        ${thumb}
+        <div class="repo-mini-info">
           <h4><a href="${repo.url}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none">${repo.name} ↗</a></h4>
-          <p>${repo.language} · ${repo.createdAt} · ${repo.highlights.slice(0, 72)}...</p>
+          <p>${repo.language} · ${repo.createdAt} · ${repo.highlights.slice(0, 74)}</p>
         </div>
         <div class="repo-actions">
-          <button type="button" class="btn soft preview-btn">🔍 Preview</button>
+          <button type="button" class="btn soft preview-btn">${hasInteractive ? "▶ Use App" : "🔍 Preview"}</button>
         </div>
       `;
       card.querySelector(".preview-btn").addEventListener("click", () => openPreviewPopup(repo));
@@ -323,10 +358,6 @@
     const val = els.chatInput.value;
     els.chatInput.value = "";
     handleQuery(val);
-  });
-
-  document.querySelectorAll(".chip-btn").forEach((btn) => {
-    btn.addEventListener("click", () => handleQuery(btn.dataset.q));
   });
 
   els.voiceToggleBtn.addEventListener("click", () => {
