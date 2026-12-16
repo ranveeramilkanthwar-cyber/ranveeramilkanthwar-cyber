@@ -119,19 +119,26 @@
       };
     }
 
-    // 2. Match specific repository by name or keywords
+    // 2. Match specific repository by name or non-stopword tokens
+    const STOPWORDS = new Set(["the", "and", "for", "with", "from", "that", "this", "what", "who", "won", "how", "can", "are", "you", "his", "her", "new", "try", "app", "web", "pro"]);
+    const hasWord = (text, w) => {
+      if (!w || w.length < 3 || STOPWORDS.has(w)) return false;
+      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`\\b${esc}\\b`, "i").test(text);
+    };
+
     let bestRepo = null;
     let bestScore = 0;
     for (const r of model.repos) {
       let score = 0;
       const rName = r.name.toLowerCase();
-      if (q.includes(rName)) score += 12;
+      if (q.includes(rName) && rName.length >= 4) score += 12;
       const parts = rName.split(/[-_.]/);
       for (const p of parts) {
-        if (p.length >= 3 && q.includes(p)) score += 3;
+        if (hasWord(q, p)) score += 3;
       }
       for (const kw of r.keywords || []) {
-        if (kw.length >= 3 && q.includes(kw)) score += 2;
+        if (hasWord(q, kw)) score += 2;
       }
       if (score > bestScore) {
         bestScore = score;
@@ -139,7 +146,7 @@
       }
     }
 
-    if (bestRepo && bestScore >= 3) {
+    if (bestRepo && bestScore >= 5) {
       const livePart = bestRepo.homepage ? ` · <a href="${bestRepo.homepage}" target="_blank">Live Demo ↗</a>` : "";
       return {
         mood: "talk",
