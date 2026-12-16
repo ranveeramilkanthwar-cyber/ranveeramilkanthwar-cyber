@@ -1,0 +1,1576 @@
+{
+  "version": "2.0",
+  "owner": {
+    "name": "Ranveer Amilkanthwar",
+    "username": "ranveeramilkanthwar-cyber",
+    "location": "India",
+    "email": "ranveeramilkanthwar@gmail.com",
+    "githubUrl": "https://github.com/ranveeramilkanthwar-cyber",
+    "portfolioUrl": "https://ranveer-portfolio-mocha.vercel.app",
+    "brickBreakerUrl": "https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/",
+    "bio": "Ranveer Amilkanthwar is a Creative Developer & UI Engineer from India building AI & computer-vision tools, Three.js 3D browser games, full-stack React/Next.js apps, mobile Kotlin apps, and Arduino/IIoT hardware with live web telemetry dashboards.",
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C++",
+      "Kotlin",
+      "HTML/CSS",
+      "React",
+      "Next.js",
+      "Three.js",
+      "Tailwind CSS",
+      "Vite",
+      "Node.js",
+      "Arduino Uno (ATmega328P)",
+      "Web Serial API",
+      "OpenVINO",
+      "DirectML",
+      "MediaPipe"
+    ]
+  },
+  "stats": {
+    "totalRepos": 61,
+    "totalContributions": 860,
+    "activeDays": 49,
+    "currentStreak": 1,
+    "longestStreak": 8,
+    "peakDay": {
+      "contributionCount": 84,
+      "date": "2026-10-08",
+      "contributionLevel": "FOURTH_QUARTILE"
+    },
+    "newestRepo": "arduino-traffic-light",
+    "topLanguages": [
+      {
+        "name": "JavaScript",
+        "count": 20
+      },
+      {
+        "name": "HTML",
+        "count": 18
+      },
+      {
+        "name": "Python",
+        "count": 7
+      },
+      {
+        "name": "TypeScript",
+        "count": 4
+      },
+      {
+        "name": "CSS",
+        "count": 4
+      },
+      {
+        "name": "C++",
+        "count": 2
+      },
+      {
+        "name": "Kotlin",
+        "count": 1
+      }
+    ]
+  },
+  "languages": [
+    {
+      "code": "en",
+      "bcp47": "en-IN",
+      "name": "English",
+      "native": "English",
+      "greeting": "Hi there! I'm Ranveer's Bunny assistant! Ask me anything about Ranveer, his 60+ GitHub projects, AI apps, 3D games, or Arduino hardware.",
+      "refusal": "Aww, sorry! I'm Ranveer's personal Bunny assistant — I only answer questions about Ranveer, his GitHub repositories, tech skills, and projects (not general world topics). Try asking about his newest repo or AI builds!",
+      "placeholder": "Ask about Ranveer, his repos, AI or Arduino projects..."
+    },
+    {
+      "code": "hi",
+      "bcp47": "hi-IN",
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "greeting": "नमस्ते! मैं रणवीर का बनी असिस्टेंट हूँ! मुझसे रणवीर, उनके 60+ GitHub प्रोजेक्ट्स, AI ऐप्स, 3D गेम्स या Arduino हार्डवेयर के बारे में कुछ भी पूछें।",
+      "refusal": "माफ़ कीजिए! मैं सिर्फ रणवीर, उनके GitHub प्रोजेक्ट्स, स्किल्स और काम से जुड़े सवालों के जवाब देता हूँ — दुनिया भर की सामान्य जानकारी नहीं।",
+      "placeholder": "रणवीर या उनके प्रोजेक्ट्स के बारे में पूछें..."
+    },
+    {
+      "code": "mr",
+      "bcp47": "mr-IN",
+      "name": "Marathi",
+      "native": "मराठी",
+      "greeting": "नमस्कार! मी रणवीरचा बनी असिस्टंट आहे! रणवीर, त्याचे 60+ GitHub प्रोजेक्ट्स, AI अ‍ॅप्स, 3D गेम्स किंवा Arduino प्रोजेक्ट्सबद्दल काहीही विचारा.",
+      "refusal": "माफ करा! मी फक्त रणवीर, त्याचे GitHub प्रोजेक्ट्स आणि तांत्रिक कामाबद्दल माहिती देतो — इतर सामान्य जगाची माहिती नाही.",
+      "placeholder": "रणवीर किंवा त्याच्या प्रोजेक्ट्सबद्दल विचारा..."
+    },
+    {
+      "code": "es",
+      "bcp47": "es-ES",
+      "name": "Spanish",
+      "native": "Español",
+      "greeting": "¡Hola! Soy el conejito asistente de Ranveer. Pregúntame sobre Ranveer, sus más de 60 repositorios en GitHub, apps de IA, juegos 3D o proyectos Arduino.",
+      "refusal": "¡Lo siento! Solo respondo preguntas sobre Ranveer, sus proyectos de GitHub y su trabajo técnico, no información general del mundo.",
+      "placeholder": "Pregunta sobre Ranveer o sus proyectos..."
+    },
+    {
+      "code": "fr",
+      "bcp47": "fr-FR",
+      "name": "French",
+      "native": "Français",
+      "greeting": "Bonjour ! Je suis le lapin assistant de Ranveer. Posez-moi vos questions sur Ranveer, ses 60+ dépôts GitHub, ses apps IA, jeux 3D ou projets Arduino.",
+      "refusal": "Désolé ! Je réponds uniquement aux questions concernant Ranveer, ses dépôts GitHub et ses projets techniques.",
+      "placeholder": "Posez une question sur Ranveer ou ses projets..."
+    },
+    {
+      "code": "de",
+      "bcp47": "de-DE",
+      "name": "German",
+      "native": "Deutsch",
+      "greeting": "Hallo! Ich bin Ranveers Hasen-Assistent. Frag mich alles über Ranveer, seine über 60 GitHub-Repos, KI-Apps, 3D-Spiele oder Arduino-Hardware.",
+      "refusal": "Tut mir leid! Ich beantworte nur Fragen über Ranveer, seine GitHub-Projekte und seine Arbeit.",
+      "placeholder": "Frag etwas über Ranveer oder seine Projekte..."
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja-JP",
+      "name": "Japanese",
+      "native": "日本語",
+      "greeting": "こんにちは！ランヴィールのうさぎアシスタントです。ランヴィールや60以上のGitHubリポジトリ、AIアプリ、3Dゲーム、Arduino作品について何でも聞いてください！",
+      "refusal": "ごめんなさい！私はランヴィールと彼のGitHubプロジェクトに関する質問にのみお答えします。",
+      "placeholder": "ランヴィールやプロジェクトについて質問..."
+    },
+    {
+      "code": "ko",
+      "bcp47": "ko-KR",
+      "name": "Korean",
+      "native": "한국어",
+      "greeting": "안녕하세요! 랜비르의 토끼 어시스턴트입니다. 랜비르와 60개 이상의 GitHub 프로젝트, AI 앱, 3D 게임, 아두이노에 대해 무엇이든 물어보세요!",
+      "refusal": "죄송해요! 저는 랜비르와 그의 GitHub 프로젝트에 관한 질문에만 답변할 수 있어요.",
+      "placeholder": "랜비르 또는 프로젝트에 대해 질문하세요..."
+    },
+    {
+      "code": "zh-CN",
+      "bcp47": "zh-CN",
+      "name": "Chinese (Simplified)",
+      "native": "简体中文",
+      "greeting": "你好！我是 Ranveer 的兔子助手！你可以问我任何关于 Ranveer、他的 60 多个 GitHub 项目、AI 应用、3D 游戏或 Arduino 硬件的问题。",
+      "refusal": "抱歉！我只回答与 Ranveer 本人及其 GitHub 项目相关的问题，不回答一般世界知识。",
+      "placeholder": "询问关于 Ranveer 或他的项目..."
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar-SA",
+      "name": "Arabic",
+      "native": "العربية",
+      "greeting": "مرحباً! أنا الأرنب المساعد لرانفير. اسألني أي شيء عن رانفير ومشاريعه على GitHub وتطبيقات الذكاء الاصطناعي وألعاب 3D ومشاريع Arduino.",
+      "refusal": "عذراً! أجيب فقط عن الأسئلة المتعلقة برانفير ومشاريعه على GitHub وليس عن المعلومات العامة.",
+      "placeholder": "اسأل عن رانفير أو مشاريعه..."
+    },
+    {
+      "code": "pt",
+      "bcp47": "pt-BR",
+      "name": "Portuguese",
+      "native": "Português",
+      "greeting": "Olá! Sou o coelhinho assistente do Ranveer. Pergunte sobre o Ranveer, seus mais de 60 repositórios no GitHub, apps de IA, jogos 3D ou Arduino.",
+      "refusal": "Desculpe! Só respondo perguntas sobre o Ranveer, seus repositórios e projetos.",
+      "placeholder": "Pergunte sobre Ranveer ou seus projetos..."
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru-RU",
+      "name": "Russian",
+      "native": "Русский",
+      "greeting": "Привет! Я кролик-ассистент Ранвира. Спрашивайте меня о Ранвире, его 60+ проектах на GitHub, ИИ-приложениях, 3D-играх и Arduino.",
+      "refusal": "Извините! Я отвечаю только на вопросы о Ранвире, его репозиториях и проектах.",
+      "placeholder": "Спросите о Ранвире или его проектах..."
+    },
+    {
+      "code": "it",
+      "bcp47": "it-IT",
+      "name": "Italian",
+      "native": "Italiano",
+      "greeting": "Ciao! Sono il coniglietto assistente di Ranveer. Chiedimi tutto su Ranveer, i suoi oltre 60 repo GitHub, app AI, giochi 3D o progetti Arduino.",
+      "refusal": "Scusa! Rispondo solo a domande su Ranveer, i suoi repository GitHub e i suoi progetti.",
+      "placeholder": "Chiedi di Ranveer o dei suoi progetti..."
+    },
+    {
+      "code": "nl",
+      "bcp47": "nl-NL",
+      "name": "Dutch",
+      "native": "Nederlands",
+      "greeting": "Hoi! Ik ben Ranveers konijn-assistent. Vraag me alles over Ranveer, zijn 60+ GitHub-projecten, AI-apps, 3D-games of Arduino.",
+      "refusal": "Sorry! Ik beantwoord alleen vragen over Ranveer en zijn GitHub-projecten.",
+      "placeholder": "Vraag over Ranveer of zijn projecten..."
+    },
+    {
+      "code": "tr",
+      "bcp47": "tr-TR",
+      "name": "Turkish",
+      "native": "Türkçe",
+      "greeting": "Merhaba! Ben Ranveer'in tavşan asistanıyım. Bana Ranveer, 60+ GitHub projesi, yapay zeka uygulamaları, 3D oyunlar veya Arduino hakkında her şeyi sorabilirsin.",
+      "refusal": "Üzgünüm! Sadece Ranveer ve GitHub projeleri hakkındaki soruları yanıtlıyorum.",
+      "placeholder": "Ranveer veya projeleri hakkında sor..."
+    },
+    {
+      "code": "pl",
+      "bcp47": "pl-PL",
+      "name": "Polish",
+      "native": "Polski",
+      "greeting": "Cześć! Jestem króliczkiem-asystentem Ranveera. Zapytaj mnie o Ranveera, jego ponad 60 projektów GitHub, aplikacje AI, gry 3D lub Arduino.",
+      "refusal": "Przepraszam! Odpowiadam wyłącznie na pytania dotyczące Ranveera i jego projektów.",
+      "placeholder": "Zapytaj o Ranveera lub jego projekty..."
+    },
+    {
+      "code": "id",
+      "bcp47": "id-ID",
+      "name": "Indonesian",
+      "native": "Bahasa Indonesia",
+      "greeting": "Halo! Aku kelinci asisten Ranveer. Tanyakan apa saja tentang Ranveer, 60+ proyek GitHub-nya, aplikasi AI, game 3D, atau Arduino.",
+      "refusal": "Maaf! Aku hanya menjawab pertanyaan seputar Ranveer dan proyek GitHub miliknya.",
+      "placeholder": "Tanya tentang Ranveer atau proyeknya..."
+    },
+    {
+      "code": "vi",
+      "bcp47": "vi-VN",
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "greeting": "Xin chào! Mình là thỏ trợ lý của Ranveer. Hãy hỏi mình về Ranveer, hơn 60 dự án GitHub, ứng dụng AI, game 3D hoặc Arduino nhé!",
+      "refusal": "Xin lỗi! Mình chỉ trả lời các câu hỏi liên quan đến Ranveer và các dự án của anh ấy.",
+      "placeholder": "Hỏi về Ranveer hoặc các dự án..."
+    },
+    {
+      "code": "th",
+      "bcp47": "th-TH",
+      "name": "Thai",
+      "native": "ไทย",
+      "greeting": "สวัสดี! ฉันคือกระต่ายผู้ช่วยของ Ranveer ถามฉันได้เลยเกี่ยวกับ Ranveer โปรเจกต์ GitHub กว่า 60 โปรเจกต์ AI เกม 3D หรือ Arduino!",
+      "refusal": "ขอโทษนะ! ฉันตอบได้เฉพาะคำถามที่เกี่ยวกับ Ranveer และโปรเจกต์ของเขาเท่านั้น",
+      "placeholder": "ถามเกี่ยวกับ Ranveer หรือโปรเจกต์..."
+    },
+    {
+      "code": "bn",
+      "bcp47": "bn-IN",
+      "name": "Bengali",
+      "native": "বাংলা",
+      "greeting": "নমস্কার! আমি রণবীরের বানি অ্যাসিস্ট্যান্ট! রণবীর, তাঁর ৬০+ GitHub প্রজেক্ট, AI অ্যাপ বা Arduino সম্পর্কে যা খুশি জিজ্ঞাসা করুন।",
+      "refusal": "দুঃখিত! আমি শুধুমাত্র রণবীর এবং তাঁর GitHub প্রজেক্ট সম্পর্কিত প্রশ্নের উত্তর দিই।",
+      "placeholder": "রণবীর বা তাঁর প্রজেক্ট সম্পর্কে জিজ্ঞাসা করুন..."
+    },
+    {
+      "code": "ta",
+      "bcp47": "ta-IN",
+      "name": "Tamil",
+      "native": "தமிழ்",
+      "greeting": "வணக்கம்! நான் ரன்வீரின் முயல் உதவியாளர்! ரன்வீர் மற்றும் அவரது 60+ GitHub திட்டங்கள், AI, 3D கேம்கள் பற்றி கேளுங்கள்.",
+      "refusal": "மன்னிக்கவும்! நான் ரன்வீர் மற்றும் அவரது GitHub திட்டங்களைப் பற்றிய கேள்விகளுக்கு மட்டுமே பதிலளிப்பேன்.",
+      "placeholder": "ரன்வீர் அல்லது அவரது திட்டங்களைப் பற்றி கேளுங்கள்..."
+    },
+    {
+      "code": "te",
+      "bcp47": "te-IN",
+      "name": "Telugu",
+      "native": "తెలుగు",
+      "greeting": "నమస్కారం! నేను రణ్‌వీర్ బన్నీ అసిస్టెంట్‌ను! రణ్‌వీర్ మరియు ఆయన 60+ GitHub ప్రాజెక్టులు, AI, 3D గేమ్‌ల గురించి అడగండి.",
+      "refusal": "క్షమించండి! నేను రణ్‌వీర్ మరియు ఆయన GitHub ప్రాజెక్టుల గురించి మాత్రమే సమాధానం ఇస్తాను.",
+      "placeholder": "రణ్‌వీర్ లేదా ప్రాజెక్టుల గురించి అడగండి..."
+    },
+    {
+      "code": "gu",
+      "bcp47": "gu-IN",
+      "name": "Gujarati",
+      "native": "ગુજરાતી",
+      "greeting": "નમસ્તે! હું રણવીરનો બની આસિસ્ટન્ટ છું! રણવીર અને તેમના 60+ GitHub પ્રોજેક્ટ્સ, AI અને Arduino વિશે કંઈપણ પૂછો.",
+      "refusal": "માફ કરશો! હું ફક્ત રણવીર અને તેમના GitHub પ્રોજેક્ટ્સ વિશેના પ્રશ્નોના જ જવાબ આપું છું.",
+      "placeholder": "રણવીર અથવા પ્રોજેક્ટ્સ વિશે પૂછો..."
+    },
+    {
+      "code": "kn",
+      "bcp47": "kn-IN",
+      "name": "Kannada",
+      "native": "ಕನ್ನಡ",
+      "greeting": "ನಮಸ್ಕಾರ! ನಾನು ರಣವೀರ್ ಅವರ ಬನ್ನಿ ಅಸಿಸ್ಟೆಂಟ್! ರಣವೀರ್ ಮತ್ತು ಅವರ 60+ GitHub ಪ್ರಾಜೆಕ್ಟ್‌ಗಳ ಬಗ್ಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ.",
+      "refusal": "ಕ್ಷಮಿಸಿ! ನಾನು ರಣವೀರ್ ಮತ್ತು ಅವರ GitHub ಪ್ರಾಜೆಕ್ಟ್‌ಗಳ ಬಗ್ಗೆ ಮಾತ್ರ ಉತ್ತರಿಸುತ್ತೇನೆ.",
+      "placeholder": "ರಣವೀರ್ ಅಥವಾ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳ ಬಗ್ಗೆ ಕೇಳಿ..."
+    },
+    {
+      "code": "ml",
+      "bcp47": "ml-IN",
+      "name": "Malayalam",
+      "native": "മലയാളം",
+      "greeting": "നമസ്കാരം! ഞാൻ രൺവീറിന്റെ ബണ്ണി അസിസ്റ്റന്റാണ്! രൺവീറിനെയും അദ്ദേഹത്തിന്റെ 60+ GitHub പ്രോജക്ടുകളെയും കുറിച്ച് ചോദിക്കൂ.",
+      "refusal": "ക്ഷമിക്കണം! ഞാൻ രൺവീറിനെയും അദ്ദേഹത്തിന്റെ പ്രോജക്ടുകളെയും കുറിച്ചുള്ള ചോദ്യങ്ങൾക്ക് മാത്രമേ മറുപടി നൽകൂ.",
+      "placeholder": "രൺവീറിനെക്കുറിച്ചോ പ്രോജക്ടുകളെക്കുറിച്ചോ ചോദിക്കൂ..."
+    },
+    {
+      "code": "pa",
+      "bcp47": "pa-IN",
+      "name": "Punjabi",
+      "native": "ਪੰਜਾਬੀ",
+      "greeting": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਰਣਵੀਰ ਦਾ ਬਨੀ ਅਸਿਸਟੈਂਟ ਹਾਂ! ਰਣਵੀਰ ਅਤੇ ਉਹਨਾਂ ਦੇ 60+ GitHub ਪ੍ਰੋਜੈਕਟਾਂ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ।",
+      "refusal": "ਮਾਫ਼ ਕਰਨਾ! ਮੈਂ ਸਿਰਫ਼ ਰਣਵੀਰ ਅਤੇ ਉਹਨਾਂ ਦੇ GitHub ਪ੍ਰੋਜੈਕਟਾਂ ਬਾਰੇ ਹੀ ਜਵਾਬ ਦਿੰਦਾ ਹਾਂ।",
+      "placeholder": "ਰਣਵੀਰ ਜਾਂ ਪ੍ਰੋਜੈਕਟਾਂ ਬਾਰੇ ਪੁੱਛੋ..."
+    },
+    {
+      "code": "ur",
+      "bcp47": "ur-PK",
+      "name": "Urdu",
+      "native": "اردو",
+      "greeting": "السلام علیکم! میں رنویر کا بنی اسسٹنٹ ہوں! رنویر، ان کے 60+ GitHub پروجیکٹس، AI اور Arduino کے بارے میں کچھ بھی پوچھیں۔",
+      "refusal": "معذرت! میں صرف رنویر اور ان کے GitHub پروجیکٹس سے متعلق سوالات کا جواب دیتا ہوں۔",
+      "placeholder": "رنویر یا ان کے پروجیکٹس کے بارے میں پوچھیں..."
+    },
+    {
+      "code": "sv",
+      "bcp47": "sv-SE",
+      "name": "Swedish",
+      "native": "Svenska",
+      "greeting": "Hej! Jag är Ranveers kaninassistent. Fråga mig vad som helst om Ranveer, hans 60+ GitHub-repos, AI-appar, 3D-spel eller Arduino.",
+      "refusal": "Förlåt! Jag svarar bara på frågor om Ranveer och hans GitHub-projekt.",
+      "placeholder": "Fråga om Ranveer eller hans projekt..."
+    },
+    {
+      "code": "no",
+      "bcp47": "nb-NO",
+      "name": "Norwegian",
+      "native": "Norsk",
+      "greeting": "Hei! Jeg er Ranveers kaninassistent. Spør meg om Ranveer, hans 60+ GitHub-prosjekter, AI-apper, 3D-spill eller Arduino.",
+      "refusal": "Beklager! Jeg svarer bare på spørsmål om Ranveer og hans GitHub-prosjekter.",
+      "placeholder": "Spør om Ranveer eller prosjektene hans..."
+    },
+    {
+      "code": "da",
+      "bcp47": "da-DK",
+      "name": "Danish",
+      "native": "Dansk",
+      "greeting": "Hej! Jeg er Ranveers kaninassistent. Spørg mig om Ranveer, hans 60+ GitHub-projekter, AI-apps, 3D-spil eller Arduino.",
+      "refusal": "Beklager! Jeg svarer kun på spørgsmål om Ranveer og hans GitHub-projekter.",
+      "placeholder": "Spørg om Ranveer eller hans projekter..."
+    },
+    {
+      "code": "fi",
+      "bcp47": "fi-FI",
+      "name": "Finnish",
+      "native": "Suomi",
+      "greeting": "Hei! Olen Ranveerin pupuassistentti. Kysy minulta mitä vain Ranveerista, hänen yli 60 GitHub-projektistaan, AI-sovelluksista tai Arduinosta!",
+      "refusal": "Anteeksi! Vastaan vain Ranveeriin ja hänen GitHub-projekteihinsa liittyviin kysymyksiin.",
+      "placeholder": "Kysy Ranveerista tai projekteista..."
+    },
+    {
+      "code": "el",
+      "bcp47": "el-GR",
+      "name": "Greek",
+      "native": "Ελληνικά",
+      "greeting": "Γεια σου! Είμαι το κουνελάκι βοηθός του Ranveer. Ρώτησέ με ό,τι θέλεις για τον Ranveer και τα 60+ έργα του στο GitHub!",
+      "refusal": "Συγγνώμη! Απαντώ μόνο σε ερωτήσεις που αφορούν τον Ranveer και τα έργα του στο GitHub.",
+      "placeholder": "Ρώτησε για τον Ranveer ή τα έργα του..."
+    },
+    {
+      "code": "he",
+      "bcp47": "he-IL",
+      "name": "Hebrew",
+      "native": "עברית",
+      "greeting": "שלום! אני הארנב העוזר של Ranveer. שאל אותי כל דבר על Ranveer, הפרויקטים שלו ב-GitHub, אפליקציות AI, משחקי תלת-ממד ו-Arduino!",
+      "refusal": "סליחה! אני עונה רק על שאלות הקשורות ל-Ranveer ולפרויקטים שלו ב-GitHub.",
+      "placeholder": "שאל על Ranveer או הפרויקטים שלו..."
+    },
+    {
+      "code": "cs",
+      "bcp47": "cs-CZ",
+      "name": "Czech",
+      "native": "Čeština",
+      "greeting": "Ahoj! Jsem Ranveerův králičí asistent. Zeptej se mě na Ranveera, jeho více než 60 projektů na GitHubu, AI aplikace, 3D hry nebo Arduino.",
+      "refusal": "Promiň! Odpovídám pouze na otázky týkající se Ranveera a jeho projektů na GitHubu.",
+      "placeholder": "Zeptej se na Ranveera nebo jeho projekty..."
+    },
+    {
+      "code": "ro",
+      "bcp47": "ro-RO",
+      "name": "Romanian",
+      "native": "Română",
+      "greeting": "Salut! Sunt iepurașul asistent al lui Ranveer. Întreabă-mă orice despre Ranveer, cele peste 60 de proiecte GitHub, aplicații AI, jocuri 3D sau Arduino.",
+      "refusal": "Îmi pare rău! Răspund doar la întrebări legate de Ranveer și proiectele lui de pe GitHub.",
+      "placeholder": "Întreabă despre Ranveer sau proiecte..."
+    },
+    {
+      "code": "uk",
+      "bcp47": "uk-UA",
+      "name": "Ukrainian",
+      "native": "Українська",
+      "greeting": "Привіт! Я кролик-помічник Ранвіра. Запитуйте мене про Ранвіра, його понад 60 проєктів на GitHub, ШІ-застосунки, 3D-ігри або Arduino!",
+      "refusal": "Вибачте! Я відповідаю лише на запитання про Ранвіра та його проєкти на GitHub.",
+      "placeholder": "Запитайте про Ранвіра або його проєкти..."
+    }
+  ],
+  "repos": [
+    {
+      "name": "arduino-traffic-light",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light",
+      "homepage": "",
+      "language": "C++",
+      "createdAt": "2026-12-16",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "description": "Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing, Web Serial telemetry dashboard, wiring schematics, and hardware documentation",
+      "highlights": "5-phase ATmega328P Arduino Uno controller (Pins D8 Red, D10 Yellow, D12 Green with 220-330 ohm resistors), zero dark-gap transitions, 11.5s cycle, 9600 baud Web Serial telemetry dashboard, wiring schematic, and timing waveform.",
+      "topics": [],
+      "keywords": [
+        "latest",
+        "arduino",
+        "c++",
+        "wiring",
+        "signal",
+        "d12",
+        "serial",
+        "d8",
+        "newest",
+        "light",
+        "uno",
+        "traffic",
+        "led",
+        "d10"
+      ]
+    },
+    {
+      "name": "installow-bunny-guard",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard",
+      "homepage": "",
+      "language": "Kotlin",
+      "createdAt": "2026-12-07",
+      "pushedAt": "2026-12-07",
+      "stars": 0,
+      "description": "Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts counter, and break companion for Chrome, Windows desktop, and Android APK",
+      "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
+      "topics": [],
+      "keywords": [
+        "instagram",
+        "guardian",
+        "kotlin",
+        "chrome",
+        "extension",
+        "android",
+        "installow",
+        "bunny",
+        "break",
+        "guard",
+        "mascot"
+      ]
+    },
+    {
+      "name": "invisible-meeting-cam",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/invisible-meeting-cam",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-12-07",
+      "pushedAt": "2026-12-07",
+      "stars": 0,
+      "description": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Meet, Teams, and Windows Camera",
+      "highlights": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Google Meet, Microsoft Teams, and Windows Camera.",
+      "topics": [],
+      "keywords": [
+        "invisible",
+        "meeting",
+        "virtual",
+        "directml",
+        "zoom",
+        "javascript",
+        "meet",
+        "vanish",
+        "teams",
+        "cam",
+        "pinch",
+        "camera"
+      ]
+    },
+    {
+      "name": "air-mouse",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/air-mouse",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-12-06",
+      "pushedAt": "2026-12-06",
+      "stars": 0,
+      "description": "Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics, and OpenVINO GPU acceleration",
+      "highlights": "Real-time webcam Air Mouse with two-hand whole-palm gestures, 120 Hz spring physics cursor smoothing, and Intel OpenVINO GPU acceleration.",
+      "topics": [],
+      "keywords": [
+        "python",
+        "mouse",
+        "gesture",
+        "palm",
+        "hand",
+        "air",
+        "cursor",
+        "webcam",
+        "openvino",
+        "120hz"
+      ]
+    },
+    {
+      "name": "kinetic-drop-camera-game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/kinetic-drop-camera-game",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-12-05",
+      "pushedAt": "2026-12-07",
+      "stars": 0,
+      "description": "Real-time webcam pinch-line physics arcade game using MediaPipe HandLandmarker",
+      "highlights": "Real-time webcam pinch-line physics arcade game built with JavaScript and MediaPipe HandLandmarker.",
+      "topics": [],
+      "keywords": [
+        "arcade",
+        "game",
+        "javascript",
+        "handlandmarker",
+        "drop",
+        "mediapipe",
+        "pinch",
+        "kinetic",
+        "camera"
+      ]
+    },
+    {
+      "name": "smart-night-light-iiot",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/smart-night-light-iiot",
+      "homepage": "",
+      "language": "C++",
+      "createdAt": "2026-12-03",
+      "pushedAt": "2026-12-03",
+      "stars": 0,
+      "description": "Modular Arduino Uno Smart Night Light (3-leg LDR + HC-SR501 PIR + Safe 3V Dual LEDs without resistors)",
+      "highlights": "Modular Arduino Uno Smart Night Light using a 3-leg LDR light sensor, HC-SR501 PIR motion sensor, and safe 3V dual LEDs without external resistors.",
+      "topics": [],
+      "keywords": [
+        "sensor",
+        "arduino",
+        "c++",
+        "iiot",
+        "ldr",
+        "night",
+        "pir",
+        "motion",
+        "light",
+        "smart",
+        "hc-sr501"
+      ]
+    },
+    {
+      "name": "Route-share-",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Route-share-",
+      "homepage": "",
+      "language": "Web",
+      "createdAt": "2026-12-03",
+      "pushedAt": "2026-12-03",
+      "stars": 0,
+      "description": "Route-share- built with Web.",
+      "highlights": "Route-share- built with Web.",
+      "topics": [],
+      "keywords": [
+        "web",
+        "share",
+        "route"
+      ]
+    },
+    {
+      "name": "passkeys",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/passkeys",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-12-01",
+      "pushedAt": "2026-12-01",
+      "stars": 0,
+      "description": "Offline Fast AI USB Hardware Passkey Assistant & Mobile Vault Companion with 4-digit unique codes",
+      "highlights": "Offline fast AI USB hardware passkey assistant and mobile vault companion generating unique 4-digit security codes.",
+      "topics": [],
+      "keywords": [
+        "usb",
+        "hardware",
+        "auth",
+        "python",
+        "4-digit",
+        "vault",
+        "security",
+        "passkey",
+        "passkeys"
+      ]
+    },
+    {
+      "name": "cyber-hub-iot-person-tracker",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/cyber-hub-iot-person-tracker",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-11-29",
+      "pushedAt": "2026-12-09",
+      "stars": 0,
+      "description": "Cyber-Hub: 100% Offline AI Person Tracker, Autonomous Pan Servo & IoT Room Telemetry HUD",
+      "highlights": "100% offline AI person tracker with autonomous pan servo control and an IoT room telemetry HUD.",
+      "topics": [],
+      "keywords": [
+        "hud",
+        "hub",
+        "offline",
+        "python",
+        "tracker",
+        "iot",
+        "servo",
+        "person",
+        "cyber"
+      ]
+    },
+    {
+      "name": "india-km-guess-game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/india-km-guess-game",
+      "homepage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-11-27",
+      "pushedAt": "2026-11-27",
+      "stars": 0,
+      "description": "India Atlas - Minimalist Cartographic Distance Estimation & KM Guessing Game",
+      "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
+      "topics": [],
+      "keywords": [
+        "typescript",
+        "india",
+        "guess",
+        "game",
+        "quiz",
+        "km",
+        "map",
+        "distance",
+        "atlas"
+      ]
+    },
+    {
+      "name": "india-atlas-quiz",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/india-atlas-quiz",
+      "homepage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-11-25",
+      "pushedAt": "2026-11-25",
+      "stars": 0,
+      "description": "India Atlas - Minimalist Distance Cartography & KM Guessing Game with Leaflet Map and Physics",
+      "highlights": "India Atlas - Minimalist Distance Cartography & KM Guessing Game with Leaflet Map and Physics",
+      "topics": [],
+      "keywords": [
+        "typescript",
+        "atlas",
+        "quiz",
+        "india"
+      ]
+    },
+    {
+      "name": "NewNivaran",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/NewNivaran",
+      "homepage": "",
+      "language": "Web",
+      "createdAt": "2026-11-20",
+      "pushedAt": "2026-11-20",
+      "stars": 0,
+      "description": "The AI grievance officer that acts, not just waits. Speak or type in Marathi, Hindi or English or other language. Six agents understand the complaint, enforce policy, group duplicates, predict delays and take action, with a human in control wherever risk is high.",
+      "highlights": "6-agent AI civic grievance officer supporting Marathi, Hindi, English, and more — enforces policy, groups duplicates, predicts delays, and keeps humans in control.",
+      "topics": [],
+      "keywords": [
+        "nivaran",
+        "marathi",
+        "agents",
+        "civic",
+        "hindi",
+        "grievance",
+        "web",
+        "newnivaran"
+      ]
+    },
+    {
+      "name": "travel-suggest",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/travel-suggest",
+      "homepage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-11-10",
+      "pushedAt": "2026-11-10",
+      "stars": 0,
+      "description": "abot travel and its multi supplier optimisation",
+      "highlights": "abot travel and its multi supplier optimisation",
+      "topics": [],
+      "keywords": [
+        "suggest",
+        "travel",
+        "typescript"
+      ]
+    },
+    {
+      "name": "chechno.phone",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/chechno.phone",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-25",
+      "pushedAt": "2026-10-25",
+      "stars": 0,
+      "description": "chechno.phone built with HTML.",
+      "highlights": "chechno.phone built with HTML.",
+      "topics": [],
+      "keywords": [
+        "chechno",
+        "phone",
+        "html"
+      ]
+    },
+    {
+      "name": "wealthosco",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/wealthosco",
+      "homepage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-10-23",
+      "pushedAt": "2026-10-24",
+      "stars": 0,
+      "description": "wealthosco built with TypeScript.",
+      "highlights": "wealthosco built with TypeScript.",
+      "topics": [],
+      "keywords": [
+        "wealthosco",
+        "typescript"
+      ]
+    },
+    {
+      "name": "sheetflow-pro",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/sheetflow-pro",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/",
+      "language": "CSS",
+      "createdAt": "2026-10-22",
+      "pushedAt": "2026-10-22",
+      "stars": 0,
+      "description": "SheetFlow Pro — Production-Grade Offline-First Personal Finance Web & Mobile App with Spreadsheet Sync",
+      "highlights": "Production-grade offline-first personal finance web & mobile PWA with spreadsheet sync.",
+      "topics": [],
+      "keywords": [
+        "pwa",
+        "finance",
+        "spreadsheet",
+        "budget",
+        "sheetflow",
+        "pro",
+        "money",
+        "css"
+      ]
+    },
+    {
+      "name": "BOTOSI-6",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/BOTOSI-6",
+      "homepage": "",
+      "language": "Web",
+      "createdAt": "2026-10-10",
+      "pushedAt": "2026-10-10",
+      "stars": 0,
+      "description": "BOTOSI-6 built with Web.",
+      "highlights": "BOTOSI-6 built with Web.",
+      "topics": [],
+      "keywords": [
+        "web",
+        "botosi",
+        "6"
+      ]
+    },
+    {
+      "name": "3d-interactive-project",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/3d-interactive-project",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-09",
+      "pushedAt": "2026-10-09",
+      "stars": 0,
+      "description": "3d-interactive-project built with JavaScript.",
+      "highlights": "3d-interactive-project built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "project",
+        "interactive",
+        "javascript",
+        "3d"
+      ]
+    },
+    {
+      "name": "RanveerPortfolio",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/RanveerPortfolio",
+      "homepage": "https://ranveer-portfolio-mocha.vercel.app",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "description": "Ranveer's live Glassmorphism & Claymorphism developer portfolio deployed on Vercel with auto-synced GitHub projects, embedded interactive dashboards, small popup app previews, and the 36-language Bunny AI assistant.",
+      "highlights": "Ranveer's live Glassmorphism & Claymorphism developer portfolio deployed on Vercel with auto-synced GitHub projects, embedded interactive dashboards, small popup app previews, and the 36-language Bunny AI assistant.",
+      "topics": [],
+      "keywords": [
+        "site",
+        "javascript",
+        "website",
+        "portfolio",
+        "vercel",
+        "ranveerportfolio"
+      ]
+    },
+    {
+      "name": "ranveeramilkanthwar-cyber",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/ranveeramilkanthwar-cyber",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/",
+      "language": "Python",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "description": "Ranveer's GitHub profile repository with Python-generated creamy-cyan Contribution Brick Breaker SVG, auto-sync GitHub Actions, and interactive GitHub Pages profile arcade.",
+      "highlights": "Ranveer's GitHub profile repository with Python-generated creamy-cyan Contribution Brick Breaker SVG, auto-sync GitHub Actions, and interactive GitHub Pages profile arcade.",
+      "topics": [],
+      "keywords": [
+        "brick",
+        "python",
+        "game",
+        "breaker",
+        "github",
+        "profile",
+        "readme",
+        "cyber",
+        "streak",
+        "ranveeramilkanthwar"
+      ]
+    },
+    {
+      "name": "CyberRun-Game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun-Game",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-10-08",
+      "stars": 0,
+      "description": "CyberRun 3D - Fall Guys Style 3D Physics Obstacle Course Game",
+      "highlights": "Fall Guys-style 3D physics obstacle course browser game built with Three.js & Cannon physics.",
+      "topics": [],
+      "keywords": [
+        "fall guys",
+        "game",
+        "javascript",
+        "3d",
+        "obstacle",
+        "cyberrun",
+        "three.js"
+      ]
+    },
+    {
+      "name": "CyberRun3D-Contributions",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun3D-Contributions",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-10-08",
+      "stars": 0,
+      "description": "CyberRun3D-Contributions built with JavaScript.",
+      "highlights": "CyberRun3D-Contributions built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "contributions",
+        "cyberrun3d",
+        "javascript"
+      ]
+    },
+    {
+      "name": "CyberRun3D-Final",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun3D-Final",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-10-08",
+      "stars": 0,
+      "description": "CyberRun3D-Final built with JavaScript.",
+      "highlights": "CyberRun3D-Final built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "cyberrun3d",
+        "javascript",
+        "final"
+      ]
+    },
+    {
+      "name": "CyberRun3D",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun3D",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-10-08",
+      "stars": 0,
+      "description": "CyberRun3D built with JavaScript.",
+      "highlights": "CyberRun3D built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "cyberrun3d",
+        "javascript"
+      ]
+    },
+    {
+      "name": "Foody-5",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Foody-5",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-10-07",
+      "pushedAt": "2026-10-07",
+      "stars": 0,
+      "description": "Foody - Indian Food Label Analyzer AI (FSSAI compliance, ingredients safety, nutrition, OCR)",
+      "highlights": "Foody - Indian Food Label Analyzer AI (FSSAI compliance, ingredients safety, nutrition, OCR)",
+      "topics": [],
+      "keywords": [
+        "5",
+        "python",
+        "foody"
+      ]
+    },
+    {
+      "name": "synapse",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/synapse",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🧬 Neural Network Visualizer — SVG D3 graph, FastAPI inference API",
+      "highlights": "🧬 Neural Network Visualizer — SVG D3 graph, FastAPI inference API",
+      "topics": [],
+      "keywords": [
+        "synapse",
+        "html"
+      ]
+    },
+    {
+      "name": "epoch",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/epoch",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "⏳ Time Machine Agency — 4.5B years of history, GSAP, Express.js",
+      "highlights": "⏳ Time Machine Agency — 4.5B years of history, GSAP, Express.js",
+      "topics": [],
+      "keywords": [
+        "epoch",
+        "html"
+      ]
+    },
+    {
+      "name": "frequency",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/frequency",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🎸 Synth Music Visualizer — WebAudio API, Canvas FFT, Express.js",
+      "highlights": "🎸 Synth Music Visualizer — WebAudio API, Canvas FFT, Express.js",
+      "topics": [],
+      "keywords": [
+        "frequency",
+        "html"
+      ]
+    },
+    {
+      "name": "cartographia",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/cartographia",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🗺️ Ancient Map Explorer — Parchment canvas, D3.js, Express.js REST API",
+      "highlights": "🗺️ Ancient Map Explorer — Parchment canvas, D3.js, Express.js REST API",
+      "topics": [],
+      "keywords": [
+        "html",
+        "cartographia"
+      ]
+    },
+    {
+      "name": "morphic",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/morphic",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🔮 Liquid Crystal Product Showcase — CSS morphing, FastAPI, Vue3+Three.js",
+      "highlights": "🔮 Liquid Crystal Product Showcase — CSS morphing, FastAPI, Vue3+Three.js",
+      "topics": [],
+      "keywords": [
+        "morphic",
+        "html"
+      ]
+    },
+    {
+      "name": "directors-cut",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/directors-cut",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🎬 Cinematic Film Platform — Film grain FX, GSAP animations, Express.js API",
+      "highlights": "🎬 Cinematic Film Platform — Film grain FX, GSAP animations, Express.js API",
+      "topics": [],
+      "keywords": [
+        "directors",
+        "cut",
+        "html"
+      ]
+    },
+    {
+      "name": "the-forest",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/the-forest",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "🌿 Living Ecosystem Website — Canvas animations, WebSocket, Node.js/Express",
+      "highlights": "🌿 Living Ecosystem Website — Canvas animations, WebSocket, Node.js/Express",
+      "topics": [],
+      "keywords": [
+        "forest",
+        "the",
+        "html"
+      ]
+    },
+    {
+      "name": "insurance",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/insurance",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-10-05",
+      "pushedAt": "2026-10-05",
+      "stars": 0,
+      "description": "insurance built with HTML.",
+      "highlights": "insurance built with HTML.",
+      "topics": [],
+      "keywords": [
+        "insurance",
+        "html"
+      ]
+    },
+    {
+      "name": "local-bestfriend-ai",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/local-bestfriend-ai",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-10-04",
+      "pushedAt": "2026-10-04",
+      "stars": 0,
+      "description": "100% Private, Local Multilingual AI Best Friend Companion with English Cognitive Brain, Vector RAG & 3D Interactive Café UI",
+      "highlights": "100% Private, Local Multilingual AI Best Friend Companion with English Cognitive Brain, Vector RAG & 3D Interactive Café UI",
+      "topics": [],
+      "keywords": [
+        "local",
+        "python",
+        "ai",
+        "bestfriend"
+      ]
+    },
+    {
+      "name": "3d-battel-game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/3d-battel-game",
+      "homepage": "https://3d-battel.vercel.app",
+      "language": "JavaScript",
+      "createdAt": "2026-10-02",
+      "pushedAt": "2026-10-02",
+      "stars": 0,
+      "description": "Live 3D browser battle game hosted on Vercel using Three.js.",
+      "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
+      "topics": [],
+      "keywords": [
+        "battle",
+        "game",
+        "javascript",
+        "3d",
+        "battel",
+        "vercel",
+        "arena"
+      ]
+    },
+    {
+      "name": "hitashi-assistant",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/hitashi-assistant",
+      "homepage": "",
+      "language": "Python",
+      "createdAt": "2026-10-01",
+      "pushedAt": "2026-10-01",
+      "stars": 0,
+      "description": "hitashi-assistant built with Python.",
+      "highlights": "hitashi-assistant built with Python.",
+      "topics": [],
+      "keywords": [
+        "hitashi",
+        "python",
+        "assistant"
+      ]
+    },
+    {
+      "name": "canteen-menu",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/canteen-menu",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-30",
+      "pushedAt": "2026-09-30",
+      "stars": 0,
+      "description": "canteen-menu built with JavaScript.",
+      "highlights": "canteen-menu built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "javascript",
+        "menu",
+        "canteen"
+      ]
+    },
+    {
+      "name": "ai-portfolio-hub",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/ai-portfolio-hub",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-07",
+      "pushedAt": "2026-09-07",
+      "stars": 0,
+      "description": "AI Portfolio Hub with 4 multimodal projects",
+      "highlights": "AI Portfolio Hub with 4 multimodal projects",
+      "topics": [],
+      "keywords": [
+        "portfolio",
+        "ai",
+        "javascript",
+        "hub"
+      ]
+    },
+    {
+      "name": "multimodal-conversational-hub",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/multimodal-conversational-hub",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-07",
+      "pushedAt": "2026-09-07",
+      "stars": 0,
+      "description": "Unified AI chat with text, voice and sketch input modes. Rich expandable response cards with syntax-highlighted code and diagrams.",
+      "highlights": "Unified AI chat with text, voice and sketch input modes. Rich expandable response cards with syntax-highlighted code and diagrams.",
+      "topics": [
+        "ai",
+        "chatbot",
+        "conversational-ui",
+        "dark-theme",
+        "javascript",
+        "multimodal",
+        "sketch",
+        "voice-recognition"
+      ],
+      "keywords": [
+        "multimodal",
+        "hub",
+        "voice-recognition",
+        "chatbot",
+        "conversational",
+        "javascript",
+        "dark-theme",
+        "conversational-ui",
+        "sketch",
+        "ai"
+      ]
+    },
+    {
+      "name": "ai-design-buddy",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/ai-design-buddy",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-07",
+      "pushedAt": "2026-09-07",
+      "stars": 0,
+      "description": "Co-creative AI design assistant with canvas editor, draggable AI widget, 4 style presets (Glass/Neu/Brut/Gradient) and live CSS output.",
+      "highlights": "Co-creative AI design assistant with canvas editor, draggable AI widget, 4 style presets (Glass/Neu/Brut/Gradient) and live CSS output.",
+      "topics": [
+        "ai",
+        "canvas",
+        "css-generator",
+        "dark-theme",
+        "design-system",
+        "design-tools",
+        "glassmorphism",
+        "javascript"
+      ],
+      "keywords": [
+        "design-system",
+        "javascript",
+        "design-tools",
+        "design",
+        "buddy",
+        "glassmorphism",
+        "css-generator",
+        "dark-theme",
+        "ai",
+        "canvas"
+      ]
+    },
+    {
+      "name": "emotion-responsive-theme",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/emotion-responsive-theme",
+      "homepage": "",
+      "language": "CSS",
+      "createdAt": "2026-09-07",
+      "pushedAt": "2026-09-07",
+      "stars": 0,
+      "description": "Real-time emotion detection UI that morphs colors, gradients and themes based on facial expressions via webcam using face-api.js.",
+      "highlights": "Real-time emotion detection UI that morphs colors, gradients and themes based on facial expressions via webcam using face-api.js.",
+      "topics": [
+        "ai",
+        "css-variables",
+        "dark-theme",
+        "emotion-detection",
+        "face-api",
+        "javascript",
+        "real-time",
+        "ux"
+      ],
+      "keywords": [
+        "theme",
+        "responsive",
+        "javascript",
+        "face-api",
+        "emotion-detection",
+        "real-time",
+        "ux",
+        "css-variables",
+        "dark-theme",
+        "emotion",
+        "css",
+        "ai"
+      ]
+    },
+    {
+      "name": "ai-storytelling-canvas",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/ai-storytelling-canvas",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-07",
+      "pushedAt": "2026-09-07",
+      "stars": 0,
+      "description": "AI-driven adaptive storytelling canvas - scene visualization, particle engine, voice narration, ambient sound. Glassmorphic dark UI.",
+      "highlights": "AI-driven adaptive storytelling canvas - scene visualization, particle engine, voice narration, ambient sound. Glassmorphic dark UI.",
+      "topics": [
+        "ai",
+        "canvas",
+        "dark-theme",
+        "glassmorphism",
+        "javascript",
+        "particle-system",
+        "storytelling",
+        "web-audio-api"
+      ],
+      "keywords": [
+        "particle-system",
+        "web-audio-api",
+        "javascript",
+        "storytelling",
+        "glassmorphism",
+        "dark-theme",
+        "ai",
+        "canvas"
+      ]
+    },
+    {
+      "name": "tech-showcase",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/tech-showcase",
+      "homepage": "",
+      "language": "CSS",
+      "createdAt": "2026-09-06",
+      "pushedAt": "2026-09-06",
+      "stars": 0,
+      "description": "tech-showcase built with CSS.",
+      "highlights": "tech-showcase built with CSS.",
+      "topics": [],
+      "keywords": [
+        "css",
+        "tech",
+        "showcase"
+      ]
+    },
+    {
+      "name": "arrows-puzzle",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/arrows-puzzle",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-06",
+      "pushedAt": "2026-09-06",
+      "stars": 0,
+      "description": "arrows-puzzle built with JavaScript.",
+      "highlights": "arrows-puzzle built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "puzzle",
+        "arrows",
+        "javascript"
+      ]
+    },
+    {
+      "name": "modelforge",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/modelforge",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-09-06",
+      "pushedAt": "2026-09-06",
+      "stars": 0,
+      "description": "modelforge built with JavaScript.",
+      "highlights": "modelforge built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "modelforge",
+        "javascript"
+      ]
+    },
+    {
+      "name": "Wonderland",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Wonderland",
+      "homepage": "",
+      "language": "CSS",
+      "createdAt": "2026-09-05",
+      "pushedAt": "2026-09-06",
+      "stars": 0,
+      "description": "Wonderland built with CSS.",
+      "highlights": "Wonderland built with CSS.",
+      "topics": [],
+      "keywords": [
+        "css",
+        "wonderland"
+      ]
+    },
+    {
+      "name": "mobile-antigravity-pc",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/mobile-antigravity-pc",
+      "homepage": "",
+      "language": "Web",
+      "createdAt": "2026-05-30",
+      "pushedAt": "2026-05-30",
+      "stars": 0,
+      "description": "mobile-antigravity-pc built with Web.",
+      "highlights": "mobile-antigravity-pc built with Web.",
+      "topics": [],
+      "keywords": [
+        "mobile",
+        "pc",
+        "web",
+        "antigravity"
+      ]
+    },
+    {
+      "name": "Study-1",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Study-1",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-04-29",
+      "pushedAt": "2026-04-29",
+      "stars": 0,
+      "description": "Study-1 built with HTML.",
+      "highlights": "Study-1 built with HTML.",
+      "topics": [],
+      "keywords": [
+        "html",
+        "study",
+        "1"
+      ]
+    },
+    {
+      "name": "Trio1-ai",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Trio1-ai",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-04-03",
+      "pushedAt": "2026-04-03",
+      "stars": 0,
+      "description": "Trio1-ai built with JavaScript.",
+      "highlights": "Trio1-ai built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "ai",
+        "javascript",
+        "trio1"
+      ]
+    },
+    {
+      "name": "Trio-ai",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Trio-ai",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-04-03",
+      "pushedAt": "2026-04-03",
+      "stars": 0,
+      "description": "Trio ai",
+      "highlights": "Trio ai",
+      "topics": [],
+      "keywords": [
+        "javascript",
+        "ai",
+        "trio"
+      ]
+    },
+    {
+      "name": "Certi",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Certi",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-03-13",
+      "pushedAt": "2026-03-13",
+      "stars": 0,
+      "description": "Certi built with HTML.",
+      "highlights": "Certi built with HTML.",
+      "topics": [],
+      "keywords": [
+        "certi",
+        "html"
+      ]
+    },
+    {
+      "name": "try",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/try",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-02-28",
+      "pushedAt": "2026-02-28",
+      "stars": 0,
+      "description": "try built with JavaScript.",
+      "highlights": "try built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "javascript",
+        "try"
+      ]
+    },
+    {
+      "name": "Slot-system-",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Slot-system-",
+      "homepage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-02-26",
+      "pushedAt": "2026-02-26",
+      "stars": 0,
+      "description": "Slot-system- built with JavaScript.",
+      "highlights": "Slot-system- built with JavaScript.",
+      "topics": [],
+      "keywords": [
+        "javascript",
+        "system",
+        "slot"
+      ]
+    },
+    {
+      "name": "Cng-and-ev-system-",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Cng-and-ev-system-",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-26",
+      "pushedAt": "2026-02-26",
+      "stars": 0,
+      "description": "Cng-and-ev-system- built with HTML.",
+      "highlights": "Cng-and-ev-system- built with HTML.",
+      "topics": [],
+      "keywords": [
+        "and",
+        "ev",
+        "cng",
+        "html",
+        "system"
+      ]
+    },
+    {
+      "name": "Portfolio-",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Portfolio-",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-16",
+      "pushedAt": "2026-03-14",
+      "stars": 0,
+      "description": "Portfolio- built with HTML.",
+      "highlights": "Portfolio- built with HTML.",
+      "topics": [],
+      "keywords": [
+        "portfolio",
+        "html"
+      ]
+    },
+    {
+      "name": "Text-inage",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Text-inage",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-16",
+      "pushedAt": "2026-02-16",
+      "stars": 0,
+      "description": "Text-inage built with HTML.",
+      "highlights": "Text-inage built with HTML.",
+      "topics": [],
+      "keywords": [
+        "text",
+        "inage",
+        "html"
+      ]
+    },
+    {
+      "name": "Pharama-guardian-ai",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Pharama-guardian-ai",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-10",
+      "pushedAt": "2026-02-10",
+      "stars": 0,
+      "description": "Pharama-guardian-ai built with HTML.",
+      "highlights": "Pharama-guardian-ai built with HTML.",
+      "topics": [],
+      "keywords": [
+        "html",
+        "pharama",
+        "guardian",
+        "ai"
+      ]
+    },
+    {
+      "name": "Sarva-Ai",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Sarva-Ai",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-09",
+      "pushedAt": "2026-02-09",
+      "stars": 0,
+      "description": "Sarva ai",
+      "highlights": "Sarva ai",
+      "topics": [],
+      "keywords": [
+        "sarva",
+        "ai",
+        "html"
+      ]
+    },
+    {
+      "name": "Qr-generator",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Qr-generator",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-08",
+      "pushedAt": "2026-02-08",
+      "stars": 0,
+      "description": "Qr-generator built with HTML.",
+      "highlights": "Qr-generator built with HTML.",
+      "topics": [],
+      "keywords": [
+        "html",
+        "generator",
+        "qr"
+      ]
+    },
+    {
+      "name": "Abhibeatu",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/Abhibeatu",
+      "homepage": "",
+      "language": "HTML",
+      "createdAt": "2026-02-08",
+      "pushedAt": "2026-02-09",
+      "stars": 0,
+      "description": "For bestu",
+      "highlights": "For bestu",
+      "topics": [],
+      "keywords": [
+        "abhibeatu",
+        "html"
+      ]
+    }
+  ]
+}

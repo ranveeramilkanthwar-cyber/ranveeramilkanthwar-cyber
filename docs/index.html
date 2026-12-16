@@ -3,55 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Contribution Brick Breaker — Ranveer Amilkanthwar</title>
+  <title>Ranveer Amilkanthwar — Interactive Profile, Bunny AI (36 Langs) &amp; Streak Brick Breaker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="shell">
-    <header class="hud-bar">
+    <!-- Top Glassmorphic Bar -->
+    <header class="top-bar">
       <div class="brand">
-        <a href="https://github.com/ranveeramilkanthwar-cyber" class="back-link">&larr; GitHub Profile</a>
-        <h1>🧱 Contribution Brick Breaker</h1>
-        <p class="sub">Smash <strong id="totalBricksLabel">49</strong> active commit days (<strong id="totalContribsLabel">844</strong> contributions) with your slider!</p>
+        <a href="https://github.com/ranveeramilkanthwar-cyber" class="back-link">&larr; Back to GitHub.com Profile</a>
+        <h1>✨ Ranveer Amilkanthwar — Interactive Profile Hub</h1>
+        <p class="sub">Creamy-Cyan Streak Brick Breaker (3,000+ Levels) · 36-Language Bunny AI · Live App Previews</p>
       </div>
-
-      <div class="stats-pills">
-        <div class="pill"><span>SCORE</span><strong id="scoreVal">0</strong></div>
-        <div class="pill"><span>COMBO</span><strong id="comboVal">1x</strong></div>
-        <div class="pill"><span>BRICKS</span><strong id="bricksLeftVal">0</strong></div>
-        <div class="pill"><span>LIVES</span><strong id="livesVal">3</strong></div>
-      </div>
-
-      <div class="actions">
-        <input id="userInput" type="text" value="ranveeramilkanthwar-cyber" aria-label="GitHub username" />
-        <button id="loadUserBtn" class="btn">Load User</button>
-        <button id="soundBtn" class="btn">🔊 Sound: ON</button>
-        <button id="restartBtn" class="btn primary">Restart</button>
+      <div class="top-links">
+        <a href="https://ranveer-portfolio-mocha.vercel.app" class="btn soft">🌐 Portfolio</a>
+        <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created" target="_blank" rel="noopener noreferrer" class="btn primary">All Repos ↗</a>
       </div>
     </header>
 
-    <main class="arena-wrap">
-      <canvas id="gameCanvas" width="1140" height="540"></canvas>
-      <div id="overlay" class="overlay">
-        <div class="overlay-card">
-          <span class="tag">CYBER ARCADE · REAL GITHUB STREAK GRID</span>
-          <h2 id="overlayTitle">Ready to Break Your Daily Streak Bricks?</h2>
-          <p id="overlayDesc">Move the neon slider with <strong>Mouse</strong>, <strong>Touch</strong>, or <strong>&larr; / &rarr; / A / D</strong> keys. Catch falling power-ups from high-commit days!</p>
-          <button id="startBtn" class="btn primary big">▶ Launch Ball (Space / Click)</button>
+    <!-- Creamy Cyan Brick Breaker Inline Right On Profile Screen -->
+    <section class="card cyan-card" id="streak-game">
+      <div class="game-header">
+        <div>
+          <span class="tag">EXACT GITHUB STREAK GRAPH · CREAMY CYAN</span>
+          <h2>🧱 Contribution Brick Breaker</h2>
+          <p class="sub">Starts on <strong>My Streak</strong> (<span id="totalBricksLabel">49</span> active days · <span id="totalContribsLabel">860</span> commits) · Progress auto-saved per player</p>
+        </div>
+        <div class="stats-pills">
+          <div class="pill"><span>MODE</span><strong id="modeVal">My Streak</strong></div>
+          <div class="pill"><span>LEVEL</span><strong id="levelVal">Live</strong></div>
+          <div class="pill"><span>SCORE</span><strong id="scoreVal">0</strong></div>
+          <div class="pill"><span>BEST</span><strong id="bestVal">0</strong></div>
+          <div class="pill"><span>LIVES</span><strong id="livesVal">3</strong></div>
         </div>
       </div>
-    </main>
 
-    <footer class="bottom-strip">
-      <div id="lastBrickInfo" class="brick-feed">Last Brick: Break any contribution brick to inspect its GitHub date &amp; commits!</div>
-      <div class="legend">
-        <span><i style="background:#38bdf8"></i> Low</span>
-        <span><i style="background:#34d399"></i> Medium</span>
-        <span><i style="background:#a78bfa"></i> High (2 hits)</span>
-        <span><i style="background:#fb7185"></i> Peak (2 hits + Power-up)</span>
+      <!-- Mode & 1000-Level Controls -->
+      <div class="controls-bar">
+        <div class="mode-group">
+          <button class="btn mode-btn active" data-mode="streak">My Streak</button>
+          <button class="btn mode-btn" data-mode="easy">Easy (1–1000)</button>
+          <button class="btn mode-btn" data-mode="medium">Medium (1–1000)</button>
+          <button class="btn mode-btn" data-mode="hard">Hard + Obstacles (1–1000)</button>
+          <button class="btn mode-btn" data-mode="random">🎲 Random Level</button>
+        </div>
+        <div class="level-controls">
+          <label class="mini-label">Player:
+            <input id="playerInput" type="text" value="guest" class="small-input" title="Remember your progress per player name" />
+          </label>
+          <label class="mini-label">Lv:
+            <input id="levelInput" type="number" min="1" max="1000" value="1" class="num-input" />
+          </label>
+          <button id="goLevelBtn" class="btn soft">Go</button>
+          <button id="soundBtn" class="btn soft">🔊 Sound</button>
+          <button id="restartBtn" class="btn primary">Restart</button>
+        </div>
       </div>
-    </footer>
+
+      <div class="arena-wrap">
+        <canvas id="gameCanvas" width="1140" height="440"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <span class="tag">PLAYABLE RIGHT HERE ON PROFILE SCREEN</span>
+            <h3 id="overlayTitle">Ready to Break Your Daily Streak Bricks?</h3>
+            <p id="overlayDesc">Move the slider with <strong>Mouse</strong>, <strong>Touch</strong>, or <strong>&larr; / &rarr; / A / D</strong>. Hard levels add moving &amp; solid obstacles! Your highest level is remembered automatically.</p>
+            <button id="startBtn" class="btn primary big">▶ Play Now (Space / Click)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <div id="lastBrickInfo" class="brick-feed">Playing My Streak · Break any brick to inspect its GitHub date &amp; commits!</div>
+        <div class="legend">
+          <span><i style="background:#daf5f2;border:1px solid #9ee5de"></i> 0</span>
+          <span><i style="background:#5eead4"></i> Low</span>
+          <span><i style="background:#2dd4bf"></i> Med</span>
+          <span><i style="background:#0d9488"></i> High (2 hits)</span>
+          <span><i style="background:#115e59"></i> Peak (3 hits / Power-up)</span>
+          <span><i style="background:#64748b"></i> Obstacle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Left-Center Standing Bunny AI Assistant + Right Quick Info/Projects -->
+    <section class="two-col" id="bunny-ai">
+      <!-- LEFT-CENTER STANDING BUNNY AI (36 LANGUAGES) -->
+      <div class="card bunny-panel">
+        <div class="panel-head">
+          <div>
+            <span class="tag">LEFT-CENTER STANDING BUNNY AI · 36 LANGUAGES</span>
+            <h2>🐰 Ask Ranveer&apos;s Bunny Assistant</h2>
+          </div>
+          <div class="lang-row">
+            <select id="langSelect" aria-label="Select language"></select>
+            <button id="voiceToggleBtn" class="btn soft" title="Speak answers aloud">🗣️ Talk: ON</button>
+          </div>
+        </div>
+
+        <div class="bunny-stage">
+          <!-- Articulated Standing Fluffy Bunny SVG (Installow Original Style) -->
+          <div class="bunny-wrap" id="bunnyStage" data-mood="wave">
+            <svg id="bunnySvg" viewBox="0 0 210 250" width="190" height="226" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="105" cy="236" rx="46" ry="10" fill="#e8c8d4" fill-opacity="0.8"/>
+              <g id="bunnyBodyGroup">
+                <!-- Tail -->
+                <circle cx="60" cy="186" r="14" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4"/>
+                <circle cx="68" cy="178" r="10" fill="#FFFAFC" stroke="#E686A9" stroke-width="1.8"/>
+                <!-- Standing Feet -->
+                <ellipse cx="85" cy="224" rx="18" ry="11" fill="#FFF3F8" stroke="#E686A9" stroke-width="2.4"/>
+                <ellipse cx="125" cy="224" rx="18" ry="11" fill="#FFF3F8" stroke="#E686A9" stroke-width="2.4"/>
+                <ellipse cx="85" cy="226" rx="8" ry="5" fill="#FFB4CF"/>
+                <ellipse cx="125" cy="226" rx="8" ry="5" fill="#FFB4CF"/>
+                <!-- Torso & Belly -->
+                <ellipse cx="105" cy="176" rx="40" ry="48" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+                <ellipse cx="105" cy="180" rx="25" ry="34" fill="#FFF3F8"/>
+                <!-- Left Paw -->
+                <ellipse id="leftPaw" cx="68" cy="172" rx="12" ry="18" transform="rotate(18 68 172)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4"/>
+                <!-- Right Gesture Paw -->
+                <ellipse id="rightPaw" cx="144" cy="160" rx="12" ry="19" transform="rotate(-20 144 160)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4"/>
+                <!-- Head & Ears -->
+                <g id="bunnyHeadGroup">
+                  <ellipse id="earLeft" cx="83" cy="52" rx="15" ry="42" transform="rotate(-10 83 52)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+                  <ellipse cx="83" cy="52" rx="8" ry="29" transform="rotate(-10 83 52)" fill="#FFB4CF"/>
+                  <ellipse id="earRight" cx="127" cy="52" rx="15" ry="42" transform="rotate(10 127 52)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+                  <ellipse cx="127" cy="52" rx="8" ry="29" transform="rotate(10 127 52)" fill="#FFB4CF"/>
+                  <ellipse cx="105" cy="112" rx="46" ry="38" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+                  <ellipse cx="78" cy="122" rx="9" ry="6" fill="#FF8FB8" fill-opacity="0.72"/>
+                  <ellipse cx="132" cy="122" rx="9" ry="6" fill="#FF8FB8" fill-opacity="0.72"/>
+                  <!-- Eyes -->
+                  <ellipse id="eyeL" cx="89" cy="109" rx="6" ry="7.5" fill="#38212E"/>
+                  <circle cx="87" cy="106" r="2.2" fill="#ffffff"/>
+                  <ellipse id="eyeR" cx="121" cy="109" rx="6" ry="7.5" fill="#38212E"/>
+                  <circle cx="119" cy="106" r="2.2" fill="#ffffff"/>
+                  <!-- Nose & Animated Mouth -->
+                  <ellipse cx="105" cy="118" rx="5.5" ry="4" fill="#FF6397"/>
+                  <path id="bunnyMouth" d="M98 125 Q102 130 105 125 Q108 130 112 125" stroke="#38212E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </g>
+              </g>
+            </svg>
+            <span id="moodBadge" class="mood-pill">✨ Waving Hello</span>
+          </div>
+
+          <div class="chat-box">
+            <div id="chatLog" class="chat-log"></div>
+            <div class="quick-chips">
+              <button class="chip-btn" data-q="Who is Ranveer?">About Ranveer</button>
+              <button class="chip-btn" data-q="What is his newest repo?">Newest Repo</button>
+              <button class="chip-btn" data-q="Tell me about arduino-traffic-light">Traffic Light</button>
+              <button class="chip-btn" data-q="Show his AI projects">AI Projects</button>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+              <input id="chatInput" type="text" placeholder="Ask about Ranveer or his projects..." autocomplete="off" />
+              <button id="micBtn" type="button" class="btn soft" title="Voice input">🎙️</button>
+              <button type="submit" class="btn primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: PROJECTS WITH SMALL POPUP APP PREVIEWS -->
+      <div class="card projects-panel">
+        <div class="panel-head">
+          <div>
+            <span class="tag">NEWEST REPOS FIRST · POPUP PREVIEWS</span>
+            <h2>🚀 Latest GitHub Projects</h2>
+          </div>
+          <a href="https://ranveer-portfolio-mocha.vercel.app/projects" class="btn soft">Full Portfolio ↗</a>
+        </div>
+        <div id="repoList" class="repo-mini-grid"></div>
+      </div>
+    </section>
   </div>
+
+  <!-- Small Popup Modal for Direct App / Dashboard Preview -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalMeta" class="tag">PROJECT PREVIEW</span>
+          <h3 id="modalTitle">Project</h3>
+        </div>
+        <div class="modal-actions">
+          <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn soft">Repo ↗</a>
+          <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn primary hidden">Open Fullscreen ↗</a>
+          <button id="modalCloseBtn" type="button" class="btn soft">✕ Close</button>
+        </div>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="bunny-ai.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

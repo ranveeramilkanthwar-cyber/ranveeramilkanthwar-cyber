@@ -2,9 +2,10 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 const ui = {
+  modeVal: document.getElementById("modeVal"),
+  levelVal: document.getElementById("levelVal"),
   score: document.getElementById("scoreVal"),
-  combo: document.getElementById("comboVal"),
-  bricksLeft: document.getElementById("bricksLeftVal"),
+  best: document.getElementById("bestVal"),
   lives: document.getElementById("livesVal"),
   totalBricks: document.getElementById("totalBricksLabel"),
   totalContribs: document.getElementById("totalContribsLabel"),
@@ -14,35 +15,79 @@ const ui = {
   startBtn: document.getElementById("startBtn"),
   restartBtn: document.getElementById("restartBtn"),
   soundBtn: document.getElementById("soundBtn"),
-  loadUserBtn: document.getElementById("loadUserBtn"),
-  userInput: document.getElementById("userInput"),
-  lastBrickInfo: document.getElementById("lastBrickInfo")
+  playerInput: document.getElementById("playerInput"),
+  levelInput: document.getElementById("levelInput"),
+  goLevelBtn: document.getElementById("goLevelBtn"),
+  lastBrickInfo: document.getElementById("lastBrickInfo"),
+  modeBtns: Array.from(document.querySelectorAll(".mode-btn"))
 };
 
-const LEVEL_COLORS = {
-  FIRST_QUARTILE: "#38bdf8",
-  SECOND_QUARTILE: "#34d399",
-  THIRD_QUARTILE: "#a78bfa",
-  FOURTH_QUARTILE: "#fb7185"
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const STREAK_COLORS = {
+  FIRST_QUARTILE: "#5eead4",
+  SECOND_QUARTILE: "#2dd4bf",
+  THIRD_QUARTILE: "#0d9488",
+  FOURTH_QUARTILE: "#115e59"
 };
 
 let soundOn = true;
 let audioCtx = null;
 let calendarData = null;
+let mode = "streak"; // streak | easy | medium | hard | random
+let currentLevel = 1;
 let bricks = [];
 let voidCells = [];
+let obstacles = [];
+let monthLabels = [];
 let balls = [];
 let particles = [];
 let powerUps = [];
-let paddle = { x: 495, y: 500, w: 150, h: 14, baseW: 150, speed: 9 };
+let paddle = { x: 495, y: 404, w: 150, h: 14, baseW: 150, speed: 10 };
 let keys = { left: false, right: false };
-let gameState = "ready"; // ready | playing | won | lost
+let gameState = "ready";
 let score = 0;
+let bestScore = 0;
 let combo = 1;
 let lives = 3;
 let wideTimer = 0;
 
-function playBeep(freq, dur = 0.06, type = "triangle") {
+function getPlayerKey() {
+  const name = (ui.playerInput.value || "guest").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") || "guest";
+  return `ranveer_bb_save_v2:${name}`;
+}
+
+function loadPlayerSave() {
+  try {
+    const raw = localStorage.getItem(getPlayerKey());
+    return raw ? JSON.parse(raw) : { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak" };
+  } catch {
+    return { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak" };
+  }
+}
+
+function writePlayerSave(patch = {}) {
+  const cur = loadPlayerSave();
+  const next = { ...cur, ...patch };
+  bestScore = Math.max(bestScore, next.bestScore || 0);
+  ui.best.textContent = bestScore;
+  try {
+    localStorage.setItem(getPlayerKey(), JSON.stringify(next));
+  } catch {}
+}
+
+// Deterministic seeded PRNG for 1,000 Easy, 1,000 Medium, 1,000 Hard levels
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function playBeep(freq, dur = 0.055, type = "triangle") {
   if (!soundOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -50,7 +95,7 @@ function playBeep(freq, dur = 0.06, type = "triangle") {
     const gain = audioCtx.createGain();
     osc.type = type;
     osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
@@ -59,44 +104,42 @@ function playBeep(freq, dur = 0.06, type = "triangle") {
   } catch {}
 }
 
-function resetBallOnPaddle() {
-  balls = [{
-    x: paddle.x + paddle.w / 2,
-    y: paddle.y - 9,
-    vx: 4.4 * (Math.random() > 0.5 ? 1 : -1),
-    vy: -5.2,
-    r: 8,
-    trail: []
-  }];
-}
-
-function buildGridFromCalendar(cal) {
+function buildStreakLevel(cal) {
   bricks = [];
   voidCells = [];
-  const weeks = (cal.weeks || []).slice(-53);
+  obstacles = [];
+  monthLabels = [];
+  const weeks = (cal?.weeks || []).slice(-53);
   const cols = weeks.length || 53;
-  const cw = 18;
-  const ch = 18;
+  const cw = 17.5;
+  const ch = 17;
   const gx = 3;
-  const gy = 4;
-  const totalW = cols * (cw + gx) - gx;
-  const startX = (canvas.width - totalW) / 2;
-  const startY = 34;
+  const gy = 3.5;
+  const startX = 72;
+  const startY = 44;
 
+  let lastM = -1;
   weeks.forEach((week, wi) => {
-    (week.contributionDays || []).slice(0, 7).forEach((day, di) => {
+    const days = week.contributionDays || [];
+    if (days[0]?.date) {
+      const m = new Date(days[0].date + "T00:00:00").getMonth();
+      if (m !== lastM) {
+        lastM = m;
+        const mx = startX + wi * (cw + gx);
+        if (!monthLabels.length || mx - monthLabels[monthLabels.length - 1].x >= 44) {
+          monthLabels.push({ x: mx, label: MONTHS[m] });
+        }
+      }
+    }
+    days.slice(0, 7).forEach((day, di) => {
       const x = startX + wi * (cw + gx);
       const y = startY + di * (ch + gy);
       if (day.contributionCount > 0) {
-        const strong = day.contributionLevel === "THIRD_QUARTILE" || day.contributionLevel === "FOURTH_QUARTILE";
+        const hp = day.contributionLevel === "FOURTH_QUARTILE" ? 3 : day.contributionLevel === "THIRD_QUARTILE" ? 2 : 1;
         bricks.push({
-          x, y, w: cw, h: ch,
-          hp: strong ? 2 : 1,
-          maxHp: strong ? 2 : 1,
-          color: LEVEL_COLORS[day.contributionLevel] || "#00f5d4",
-          date: day.date,
-          count: day.contributionCount,
-          level: day.contributionLevel
+          x, y, w: cw, h: ch, hp, maxHp: hp,
+          color: STREAK_COLORS[day.contributionLevel] || "#2dd4bf",
+          date: day.date, count: day.contributionCount, level: day.contributionLevel
         });
       } else {
         voidCells.push({ x, y, w: cw, h: ch });
@@ -105,21 +148,129 @@ function buildGridFromCalendar(cal) {
   });
 
   ui.totalBricks.textContent = bricks.length;
-  ui.totalContribs.textContent = cal.totalContributions ?? bricks.reduce((s, b) => s + b.count, 0);
-  updateHud();
+  ui.totalContribs.textContent = cal?.totalContributions ?? bricks.reduce((s, b) => s + b.count, 0);
+  ui.modeVal.textContent = "My Streak";
+  ui.levelVal.textContent = "Live";
+  paddle.baseW = 152;
 }
 
-function startNewGame() {
+function buildGeneratedLevel(diff, lv) {
+  bricks = [];
+  voidCells = [];
+  obstacles = [];
+  monthLabels = [];
+
+  const seed = diff === "random"
+    ? Math.floor(Math.random() * 9999999)
+    : (diff === "easy" ? 10000 : diff === "medium" ? 200000 : 500000) + lv * 97;
+  const rng = mulberry32(seed);
+
+  const cols = 22;
+  const rows = diff === "easy" ? 6 : diff === "medium" ? 7 : 8;
+  const cw = 42;
+  const ch = 18;
+  const gap = 5;
+  const startX = (canvas.width - (cols * (cw + gap) - gap)) / 2;
+  const startY = 38;
+  const palette = ["#5eead4", "#38bdf8", "#a78bfa", "#fb7185", "#fbbf24"];
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const pattern = (lv % 4 === 0 && (r + c) % 2 === 0) || rng() > (diff === "easy" ? 0.25 : 0.16);
+      if (!pattern) continue;
+      const maxHp = diff === "easy" ? 1 : diff === "medium" ? (rng() > 0.65 ? 2 : 1) : (rng() > 0.55 ? 3 : 2);
+      bricks.push({
+        x: startX + c * (cw + gap),
+        y: startY + r * (ch + gap),
+        w: cw, h: ch,
+        hp: maxHp, maxHp,
+        color: palette[(r + c + lv) % palette.length],
+        date: `${diff.toUpperCase()} #${lv}`,
+        count: maxHp * 10,
+        level: maxHp >= 3 ? "FOURTH_QUARTILE" : "SECOND_QUARTILE"
+      });
+    }
+  }
+
+  // Obstacles in Hard levels (1..1000) and occasional Random levels!
+  if (diff === "hard" || (diff === "random" && rng() > 0.4)) {
+    const obsCount = diff === "hard" ? Math.min(6, 2 + Math.floor((lv % 12) / 3)) : 2;
+    for (let i = 0; i < obsCount; i++) {
+      const w = 78;
+      const x = 110 + i * ((canvas.width - 260) / Math.max(1, obsCount - 1));
+      const y = 248 + (i % 2) * 34;
+      obstacles.push({
+        x: Math.min(canvas.width - 100, x),
+        y,
+        w,
+        h: 14,
+        vx: (i % 2 === 0 ? 1 : -1) * (1.2 + (lv % 5) * 0.25)
+      });
+    }
+  }
+
+  paddle.baseW = diff === "easy" ? 170 : diff === "medium" ? 145 : 120;
+  ui.modeVal.textContent = diff.toUpperCase();
+  ui.levelVal.textContent = diff === "random" ? "RNG" : `${lv}/1000`;
+}
+
+function selectMode(newMode, explicitLv = null) {
+  mode = newMode;
+  ui.modeBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+  const saved = loadPlayerSave();
+  bestScore = saved.bestScore || 0;
+  ui.best.textContent = bestScore;
+
+  if (mode === "streak") {
+    buildStreakLevel(calendarData);
+    ui.lastBrickInfo.textContent = "Playing My Streak · Auto-synced with GitHub daily streak graph!";
+  } else if (mode === "random") {
+    buildGeneratedLevel("random", 1);
+    ui.lastBrickInfo.textContent = "Playing Random Level · Fresh procedural bricks & bumpers!";
+  } else {
+    currentLevel = Math.max(1, Math.min(1000, explicitLv ?? saved[mode] ?? 1));
+    ui.levelInput.value = currentLevel;
+    buildGeneratedLevel(mode, currentLevel);
+    ui.lastBrickInfo.textContent = `Resumed ${mode.toUpperCase()} Level ${currentLevel} / 1000 (Saved per player).`;
+  }
+
+  writePlayerSave({ lastMode: mode });
+  paddle.w = paddle.baseW;
+  paddle.x = (canvas.width - paddle.w) / 2;
+  resetBall();
+  if (gameState !== "playing") {
+    ui.overlayTitle.textContent = mode === "streak"
+      ? "Ready to Break Your Daily Streak Bricks?"
+      : `${mode.toUpperCase()} Mode — Level ${mode === "random" ? "Random" : currentLevel}`;
+    ui.overlay.classList.remove("hidden");
+  }
+}
+
+function resetBall() {
+  const spd = mode === "hard" ? 6.4 : mode === "medium" ? 5.6 : 5.0;
+  balls = [{
+    x: paddle.x + paddle.w / 2,
+    y: paddle.y - 9,
+    vx: spd * 0.72 * (Math.random() > 0.5 ? 1 : -1),
+    vy: -spd,
+    r: 8,
+    trail: []
+  }];
+}
+
+function startGame() {
   score = 0;
   combo = 1;
   lives = 3;
   wideTimer = 0;
-  paddle.w = paddle.baseW;
-  paddle.x = (canvas.width - paddle.w) / 2;
   particles = [];
   powerUps = [];
-  if (calendarData) buildGridFromCalendar(calendarData);
-  resetBallOnPaddle();
+  if (mode === "streak") buildStreakLevel(calendarData);
+  else if (mode === "random") buildGeneratedLevel("random", 1);
+  else buildGeneratedLevel(mode, currentLevel);
+  paddle.w = paddle.baseW;
+  paddle.x = (canvas.width - paddle.w) / 2;
+  resetBall();
   gameState = "playing";
   ui.overlay.classList.add("hidden");
   updateHud();
@@ -127,34 +278,15 @@ function startNewGame() {
 
 function updateHud() {
   ui.score.textContent = score;
-  ui.combo.textContent = `${combo}x`;
-  ui.bricksLeft.textContent = bricks.length;
   ui.lives.textContent = lives;
+  ui.best.textContent = bestScore;
 }
 
 function spawnParticles(x, y, color, count = 12) {
   for (let i = 0; i < count; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const spd = 1.5 + Math.random() * 4;
-    particles.push({
-      x, y,
-      vx: Math.cos(ang) * spd,
-      vy: Math.sin(ang) * spd,
-      life: 1,
-      color
-    });
-  }
-}
-
-function maybeSpawnPowerUp(b) {
-  if (b.level === "FOURTH_QUARTILE" || Math.random() < 0.14) {
-    const kind = Math.random() < 0.5 ? "WIDE" : "MULTI";
-    powerUps.push({
-      x: b.x + b.w / 2,
-      y: b.y + b.h / 2,
-      vy: 2.6,
-      kind
-    });
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.4 + Math.random() * 3.8;
+    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color });
   }
 }
 
@@ -163,38 +295,33 @@ function update() {
   if (keys.right) paddle.x += paddle.speed;
   paddle.x = Math.max(12, Math.min(canvas.width - paddle.w - 12, paddle.x));
 
-  if (wideTimer > 0) {
-    wideTimer--;
-    if (wideTimer === 0) paddle.w = paddle.baseW;
-  }
+  if (wideTimer > 0 && --wideTimer === 0) paddle.w = paddle.baseW;
 
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.x += p.vx;
     p.y += p.vy;
-    p.life -= 0.032;
+    p.life -= 0.035;
     if (p.life <= 0) particles.splice(i, 1);
   }
 
   if (gameState !== "playing") return;
 
+  for (const ob of obstacles) {
+    ob.x += ob.vx;
+    if (ob.x <= 40 || ob.x + ob.w >= canvas.width - 40) ob.vx = -ob.vx;
+  }
+
   for (let i = powerUps.length - 1; i >= 0; i--) {
     const pu = powerUps[i];
     pu.y += pu.vy;
-    if (pu.y >= paddle.y - 10 && pu.y <= paddle.y + paddle.h && pu.x >= paddle.x && pu.x <= paddle.x + paddle.w) {
-      playBeep(740, 0.12, "sine");
+    if (pu.y >= paddle.y - 8 && pu.y <= paddle.y + paddle.h && pu.x >= paddle.x && pu.x <= paddle.x + paddle.w) {
+      playBeep(760, 0.1, "sine");
       if (pu.kind === "WIDE") {
-        paddle.w = 225;
-        wideTimer = 600;
+        paddle.w = paddle.baseW + 65;
+        wideTimer = 540;
       } else if (balls.length < 4 && balls[0]) {
-        balls.push({
-          x: balls[0].x,
-          y: balls[0].y,
-          vx: -balls[0].vx,
-          vy: balls[0].vy,
-          r: 8,
-          trail: []
-        });
+        balls.push({ x: balls[0].x, y: balls[0].y, vx: -balls[0].vx, vy: balls[0].vy, r: 8, trail: [] });
       }
       powerUps.splice(i, 1);
     } else if (pu.y > canvas.height + 20) {
@@ -205,7 +332,7 @@ function update() {
   for (let bi = balls.length - 1; bi >= 0; bi--) {
     const ball = balls[bi];
     ball.trail.push({ x: ball.x, y: ball.y });
-    if (ball.trail.length > 8) ball.trail.shift();
+    if (ball.trail.length > 7) ball.trail.shift();
 
     ball.x += ball.vx;
     ball.y += ball.vy;
@@ -214,68 +341,71 @@ function update() {
     if (ball.x + ball.r >= canvas.width - 8) { ball.x = canvas.width - 8 - ball.r; ball.vx = -Math.abs(ball.vx); playBeep(280); }
     if (ball.y - ball.r <= 8) { ball.y = 8 + ball.r; ball.vy = Math.abs(ball.vy); playBeep(320); }
 
+    // Solid Obstacles (Hard levels)
+    for (const ob of obstacles) {
+      if (ball.x + ball.r >= ob.x && ball.x - ball.r <= ob.x + ob.w && ball.y + ball.r >= ob.y && ball.y - ball.r <= ob.y + ob.h) {
+        ball.vy = ball.y < ob.y + ob.h / 2 ? -Math.abs(ball.vy) : Math.abs(ball.vy);
+        playBeep(190, 0.04, "square");
+        break;
+      }
+    }
+
     // Paddle bounce
-    if (
-      ball.vy > 0 &&
-      ball.y + ball.r >= paddle.y &&
-      ball.y - ball.r <= paddle.y + paddle.h &&
-      ball.x >= paddle.x - 4 &&
-      ball.x <= paddle.x + paddle.w + 4
-    ) {
-      const hitOffset = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
-      const speed = Math.min(9.2, Math.hypot(ball.vx, ball.vy) * 1.015);
-      const angle = hitOffset * (Math.PI / 3);
+    if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+      const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+      const speed = Math.min(9.5, Math.hypot(ball.vx, ball.vy) * 1.01);
+      const angle = hit * (Math.PI / 3);
       ball.vx = speed * Math.sin(angle);
       ball.vy = -speed * Math.cos(angle);
       ball.y = paddle.y - ball.r - 1;
       combo = 1;
       playBeep(440);
-      updateHud();
     }
 
     // Brick collision
     for (let k = bricks.length - 1; k >= 0; k--) {
       const b = bricks[k];
-      if (
-        ball.x + ball.r >= b.x &&
-        ball.x - ball.r <= b.x + b.w &&
-        ball.y + ball.r >= b.y &&
-        ball.y - ball.r <= b.y + b.h
-      ) {
-        const overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
-        const overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
-        if (overlapX < overlapY) ball.vx = -ball.vx;
-        else ball.vy = -ball.vy;
+      if (ball.x + ball.r >= b.x && ball.x - ball.r <= b.x + b.w && ball.y + ball.r >= b.y && ball.y - ball.r <= b.y + b.h) {
+        const ox = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
+        const oy = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
+        if (ox < oy) ball.vx = -ball.vx; else ball.vy = -ball.vy;
 
         b.hp--;
-        spawnParticles(b.x + b.w / 2, b.y + b.h / 2, b.color, b.hp <= 0 ? 14 : 6);
+        spawnParticles(b.x + b.w / 2, b.y + b.h / 2, b.color, b.hp <= 0 ? 12 : 6);
         if (b.hp <= 0) {
           score += b.count * 10 * combo;
           combo = Math.min(12, combo + 1);
-          ui.lastBrickInfo.textContent = `Smashed: ${b.date} (${b.count} GitHub commits) · +${b.count * 10 * (combo - 1 || 1)} pts!`;
-          playBeep(520 + combo * 35);
-          maybeSpawnPowerUp(b);
+          bestScore = Math.max(bestScore, score);
+          writePlayerSave({ bestScore });
+          ui.lastBrickInfo.textContent = `Cleared: ${b.date} (${b.count} commits) · Score: ${score}`;
+          playBeep(500 + combo * 30);
+          if (b.level === "FOURTH_QUARTILE" || Math.random() < 0.14) {
+            powerUps.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vy: 2.5, kind: Math.random() < 0.5 ? "WIDE" : "MULTI" });
+          }
           bricks.splice(k, 1);
         } else {
-          score += 25;
-          playBeep(390);
+          score += 20;
+          playBeep(370);
         }
         updateHud();
         break;
       }
     }
 
-    if (ball.y - ball.r > canvas.height) {
-      balls.splice(bi, 1);
-    }
+    if (ball.y - ball.r > canvas.height) balls.splice(bi, 1);
   }
 
   if (bricks.length === 0) {
     gameState = "won";
     playBeep(880, 0.25, "sine");
-    ui.overlayTitle.textContent = "🏆 All Contribution Bricks Cleared!";
-    ui.overlayDesc.textContent = `Final Score: ${score.toLocaleString()} points! Every active day on the graph smashed.`;
-    ui.startBtn.textContent = "Play Again";
+    if (mode === "easy" || mode === "medium" || mode === "hard") {
+      currentLevel = Math.min(1000, currentLevel + 1);
+      ui.levelInput.value = currentLevel;
+      writePlayerSave({ [mode]: currentLevel, bestScore });
+    }
+    ui.overlayTitle.textContent = mode === "streak" ? "🏆 GitHub Streak Cleared!" : `🏆 Level Cleared! Next: #${currentLevel}`;
+    ui.overlayDesc.textContent = `Score: ${score.toLocaleString()} · Your progress has been saved automatically!`;
+    ui.startBtn.textContent = mode === "streak" ? "Play Again" : `▶ Play Level ${currentLevel}`;
     ui.overlay.classList.remove("hidden");
   } else if (balls.length === 0) {
     lives--;
@@ -283,48 +413,74 @@ function update() {
     updateHud();
     if (lives <= 0) {
       gameState = "lost";
-      playBeep(160, 0.3, "sawtooth");
-      ui.overlayTitle.textContent = "💥 Game Over!";
-      ui.overlayDesc.textContent = `Score: ${score.toLocaleString()} · ${bricks.length} contribution bricks left.`;
-      ui.startBtn.textContent = "Try Again";
+      playBeep(160, 0.28, "sawtooth");
+      ui.overlayTitle.textContent = "💥 Out of Lives!";
+      ui.overlayDesc.textContent = `Final Score: ${score.toLocaleString()} · Your unlocked level is saved.`;
+      ui.startBtn.textContent = "Retry Level";
       ui.overlay.classList.remove("hidden");
     } else {
-      resetBallOnPaddle();
+      resetBall();
     }
   }
 }
 
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Creamy Cyan Graph Background (#e6fbf9)
+  ctx.fillStyle = "#e6fbf9";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle light blueprint grid
-  ctx.strokeStyle = "rgba(99, 102, 241, 0.06)";
+  // Subtle visible creamy-cyan grid lines
+  ctx.strokeStyle = "rgba(13, 148, 136, 0.08)";
   ctx.lineWidth = 1;
-  for (let x = 0; x < canvas.width; x += 36) {
+  for (let x = 0; x < canvas.width; x += 32) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
   }
 
-  // Empty calendar days (soft pastel clay slots)
-  ctx.fillStyle = "#e8eefc";
-  for (const c of voidCells) {
-    ctx.beginPath();
-    ctx.roundRect(c.x, c.y, c.w, c.h, 4);
-    ctx.fill();
+  // Exact Month & Weekday Labels for My Streak mode
+  if (mode === "streak") {
+    ctx.fillStyle = "#0f766e";
+    ctx.font = "bold 11px Segoe UI";
+    ctx.textAlign = "left";
+    for (const m of monthLabels) ctx.fillText(m.label, m.x, 28);
+    ctx.textAlign = "right";
+    ctx.fillText("Mon", 60, 44 + 1 * 20.5 + 12);
+    ctx.fillText("Wed", 60, 44 + 3 * 20.5 + 12);
+    ctx.fillText("Fri", 60, 44 + 5 * 20.5 + 12);
   }
 
-  // Active contribution bricks (puffy glossy clay bricks)
+  // Empty 0-commit cells with visible border
+  ctx.fillStyle = "#d9f4f1";
+  ctx.strokeStyle = "#9ee5de";
+  ctx.lineWidth = 1;
+  for (const c of voidCells) {
+    ctx.beginPath();
+    ctx.roundRect(c.x, c.y, c.w, c.h, 3.5);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Active Bricks
   for (const b of bricks) {
     ctx.save();
     ctx.fillStyle = b.color;
-    ctx.globalAlpha = b.hp === 2 ? 1 : 0.92;
-    ctx.shadowColor = "rgba(99, 102, 241, 0.22)";
-    ctx.shadowBlur = 6;
-    ctx.shadowOffsetY = 3;
     ctx.beginPath();
-    ctx.roundRect(b.x, b.y, b.w, b.h, 5);
+    ctx.roundRect(b.x, b.y, b.w, b.h, 4);
     ctx.fill();
-    ctx.strokeStyle = b.hp === 2 ? "#ffffff" : "rgba(255,255,255,0.7)";
-    ctx.lineWidth = b.hp === 2 ? 1.8 : 1;
+    ctx.strokeStyle = b.hp > 1 ? "#ffffff" : "#99f6e4";
+    ctx.lineWidth = b.hp > 1 ? 1.8 : 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Solid Obstacles (Hard levels)
+  for (const ob of obstacles) {
+    ctx.save();
+    ctx.fillStyle = "#475569";
+    ctx.beginPath();
+    ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
     ctx.stroke();
     ctx.restore();
   }
@@ -336,9 +492,6 @@ function draw() {
     ctx.beginPath();
     ctx.roundRect(pu.x - 19, pu.y - 9, 38, 18, 9);
     ctx.fill();
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
     ctx.fillStyle = "#0f172a";
     ctx.font = "bold 10px Segoe UI";
     ctx.textAlign = "center";
@@ -348,34 +501,29 @@ function draw() {
 
   // Clay Slider / Paddle
   const grad = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
-  grad.addColorStop(0, "#38bdf8");
-  grad.addColorStop(0.5, "#8b5cf6");
-  grad.addColorStop(1, "#fb7185");
+  grad.addColorStop(0, "#06b6d4");
+  grad.addColorStop(0.5, "#6366f1");
+  grad.addColorStop(1, "#ec4899");
   ctx.save();
   ctx.fillStyle = grad;
-  ctx.shadowColor = "rgba(99, 102, 241, 0.35)";
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetY = 4;
   ctx.beginPath();
-  ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
+  ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
   ctx.fill();
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.restore();
 
-  // Glossy Ball & pastel trail
+  // Balls
   for (const ball of balls) {
     ball.trail.forEach((pt, idx) => {
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, ball.r * ((idx + 1) / ball.trail.length) * 0.85, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(99, 102, 241, ${(idx + 1) * 0.04})`;
+      ctx.fillStyle = `rgba(13, 148, 136, ${(idx + 1) * 0.04})`;
       ctx.fill();
     });
     ctx.save();
-    ctx.fillStyle = "#4f46e5";
-    ctx.shadowColor = "rgba(79, 70, 229, 0.35)";
-    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#0f766e";
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
     ctx.fill();
@@ -385,7 +533,6 @@ function draw() {
     ctx.restore();
   }
 
-  // Shatter particles
   for (const p of particles) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, p.life);
@@ -403,87 +550,69 @@ function loop() {
 
 canvas.addEventListener("mousemove", (e) => {
   const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  paddle.x = (e.clientX - rect.left) * scaleX - paddle.w / 2;
+  paddle.x = ((e.clientX - rect.left) * canvas.width) / rect.width - paddle.w / 2;
 });
 
 canvas.addEventListener("touchmove", (e) => {
   e.preventDefault();
   const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  paddle.x = (e.touches[0].clientX - rect.left) * scaleX - paddle.w / 2;
+  paddle.x = ((e.touches[0].clientX - rect.left) * canvas.width) / rect.width - paddle.w / 2;
 }, { passive: false });
 
 window.addEventListener("keydown", (e) => {
+  if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
   if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
-  if (e.key === " " && gameState !== "playing") {
-    e.preventDefault();
-    startNewGame();
-  }
+  if (e.key === " " && gameState !== "playing") { e.preventDefault(); startGame(); }
 });
-
 window.addEventListener("keyup", (e) => {
   if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
   if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
 });
 
-ui.startBtn.addEventListener("click", startNewGame);
-ui.restartBtn.addEventListener("click", startNewGame);
+ui.modeBtns.forEach((b) => b.addEventListener("click", () => selectMode(b.dataset.mode)));
+ui.goLevelBtn.addEventListener("click", () => {
+  const lv = parseInt(ui.levelInput.value, 10) || 1;
+  selectMode(mode === "streak" || mode === "random" ? "easy" : mode, lv);
+});
+ui.playerInput.addEventListener("change", () => selectMode(mode));
+ui.startBtn.addEventListener("click", startGame);
+ui.restartBtn.addEventListener("click", startGame);
 ui.soundBtn.addEventListener("click", () => {
   soundOn = !soundOn;
-  ui.soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
-});
-
-async function loadLiveUser(user, silent = false) {
-  if (!user) return false;
-  if (!silent) ui.lastBrickInfo.textContent = `Loading live contributions for ${user}...`;
-  try {
-    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`);
-    const data = await res.json();
-    if (!data.contributions) throw new Error("User not found");
-    const levelMap = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
-    const weeks = [];
-    for (let i = 0; i < data.contributions.length; i += 7) {
-      weeks.push({
-        contributionDays: data.contributions.slice(i, i + 7).map((d) => ({
-          date: d.date,
-          contributionCount: d.count,
-          contributionLevel: levelMap[d.level] || "NONE"
-        }))
-      });
-    }
-    calendarData = {
-      totalContributions: data.total?.lastYear ?? data.contributions.reduce((s, d) => s + d.count, 0),
-      weeks
-    };
-    if (!silent || gameState !== "playing") {
-      buildGridFromCalendar(calendarData);
-      resetBallOnPaddle();
-    }
-    if (!silent) {
-      ui.lastBrickInfo.textContent = `Loaded live GitHub grid for ${user}! Press Launch Ball to play.`;
-    }
-    return true;
-  } catch (err) {
-    if (!silent) ui.lastBrickInfo.textContent = `Could not load ${user} (${err.message}).`;
-    return false;
-  }
-}
-
-ui.loadUserBtn.addEventListener("click", () => {
-  loadLiveUser(ui.userInput.value.trim(), false);
+  ui.soundBtn.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
 });
 
 (async function init() {
   try {
     const res = await fetch("calendar-data.json");
     calendarData = await res.json();
-    buildGridFromCalendar(calendarData);
-    resetBallOnPaddle();
-  } catch (err) {
-    ui.lastBrickInfo.textContent = `Failed to load fallback calendar: ${err.message}`;
-  }
+  } catch {}
+  selectMode("streak");
   requestAnimationFrame(loop);
-  await loadLiveUser(ui.userInput.value.trim(), true);
+
+  // Live refresh contribution graph in background
+  try {
+    const r = await fetch("https://github-contributions-api.jogruber.de/v4/ranveeramilkanthwar-cyber?y=last");
+    const data = await r.json();
+    if (data?.contributions?.length) {
+      const levelMap = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
+      const weeks = [];
+      for (let i = 0; i < data.contributions.length; i += 7) {
+        weeks.push({
+          contributionDays: data.contributions.slice(i, i + 7).map((d) => ({
+            date: d.date, contributionCount: d.count, contributionLevel: levelMap[d.level] || "NONE"
+          }))
+        });
+      }
+      calendarData = {
+        totalContributions: data.total?.lastYear ?? data.contributions.reduce((s, d) => s + d.count, 0),
+        weeks
+      };
+      if (mode === "streak" && gameState !== "playing") {
+        buildStreakLevel(calendarData);
+        resetBall();
+      }
+    }
+  } catch {}
 })();

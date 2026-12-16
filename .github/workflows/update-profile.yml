@@ -20,17 +20,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate profile README, SVGs, and Brick Breaker calendar
+      - name: Regenerate AI model, profile README, SVGs, and Brick Breaker calendar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
-        run: python scripts/generate_profile.py
+        run: |
+          python scripts/build_ai_model.py
+          python scripts/generate_profile.py
 
       - name: Commit and push if updated
         run: |
           git config user.name "Ranveer Amilkanthwar"
           git config user.email "ranveeramilkanthwar@gmail.com"
-          git add README.md assets/ docs/calendar-data.json
+          git add README.md assets/ docs/calendar-data.json docs/knowledge_model.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

@@ -1,3 +1,4 @@
+import datetime
 import json
 import os
 import subprocess
@@ -11,6 +12,8 @@ DOCS = ROOT / "docs"
 README_PATH = ROOT / "README.md"
 ASSETS.mkdir(parents=True, exist_ok=True)
 DOCS.mkdir(parents=True, exist_ok=True)
+
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def github_graphql(query: str, variables: dict) -> dict:
@@ -120,103 +123,195 @@ def compute_stats(cal: dict, repos: list[dict], total_repos: int) -> dict:
 
 def write_hero_svg(stats: dict) -> None:
     repo_count = stats["repo_count"]
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" width="100%" height="275" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="100%" height="265" fill="none">
   <defs>
-    <linearGradient id="lightMesh" x1="0" y1="0" x2="1200" y2="275" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
-      <stop offset="50%" stop-color="#fdf2f8"/>
-      <stop offset="100%" stop-color="#ecfdf5"/>
+    <linearGradient id="lightMesh" x1="0" y1="0" x2="1200" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8fbfa"/>
+      <stop offset="50%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#fff1f2"/>
     </linearGradient>
     <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#f8faff" stop-opacity="0.72"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#f4fdfc" stop-opacity="0.76"/>
     </linearGradient>
     <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="50%" stop-color="#ec4899"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-    <linearGradient id="clayPill1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bae6fd"/>
-    </linearGradient>
-    <linearGradient id="clayPill2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f3e8ff"/>
-      <stop offset="100%" stop-color="#e9d5ff"/>
-    </linearGradient>
-    <linearGradient id="clayPill3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffe4e6"/>
-      <stop offset="100%" stop-color="#fecdd3"/>
-    </linearGradient>
-    <linearGradient id="clayPill4" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d1fae5"/>
-      <stop offset="100%" stop-color="#a7f3d0"/>
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
     </linearGradient>
     <filter id="clayShadow" x="-10%" y="-15%" width="120%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6366f1" flood-opacity="0.14"/>
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.9"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#06b6d4" flood-opacity="0.14"/>
     </filter>
     <filter id="softBlob" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="24"/>
     </filter>
   </defs>
 
-  <!-- Pastel Mesh Backdrop -->
-  <rect width="1200" height="275" rx="28" fill="url(#lightMesh)"/>
-
-  <!-- Dreamy Floating Clay Orbs -->
-  <circle cx="150" cy="70" r="95" fill="#93c5fd" fill-opacity="0.45" filter="url(#softBlob)">
+  <rect width="1200" height="265" rx="28" fill="url(#lightMesh)"/>
+  <circle cx="150" cy="70" r="95" fill="#99f6e4" fill-opacity="0.5" filter="url(#softBlob)">
     <animate attributeName="cy" values="70;95;70" dur="8s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="620" cy="40" r="85" fill="#fbcfe8" fill-opacity="0.50" filter="url(#softBlob)">
+  <circle cx="620" cy="40" r="85" fill="#fbcfe8" fill-opacity="0.45" filter="url(#softBlob)">
     <animate attributeName="cx" values="620;655;620" dur="10s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="1040" cy="195" r="100" fill="#6ee7b7" fill-opacity="0.45" filter="url(#softBlob)">
+  <circle cx="1040" cy="195" r="100" fill="#c7d2fe" fill-opacity="0.48" filter="url(#softBlob)">
     <animate attributeName="cy" values="195;165;195" dur="9s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Frosted Glass + Clay Center Panel -->
   <g filter="url(#clayShadow)">
-    <rect x="28" y="22" width="1144" height="231" rx="24" fill="url(#glassCard)" stroke="#ffffff" stroke-width="2.5"/>
+    <rect x="26" y="20" width="1148" height="225" rx="24" fill="url(#glassCard)" stroke="#ffffff" stroke-width="2.5"/>
   </g>
-  <rect x="30" y="24" width="1140" height="227" rx="22" stroke="#c7d2fe" stroke-opacity="0.45" stroke-width="1"/>
 
-  <!-- Top Frosted Status Badge -->
-  <g transform="translate(445, 42)">
-    <rect width="310" height="30" rx="15" fill="#ffffff" fill-opacity="0.88" stroke="#c7d2fe" stroke-width="1.2"/>
+  <g transform="translate(445, 40)">
+    <rect width="310" height="30" rx="15" fill="#ffffff" fill-opacity="0.9" stroke="#a5f3fc" stroke-width="1.2"/>
     <circle cx="20" cy="15" r="5" fill="#10b981">
       <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="163" y="19.5" fill="#4338ca" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">CREATIVE DEV · AI · 3D · IOT</text>
+    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">CREATIVE DEV · AI · 3D · IOT</text>
   </g>
 
-  <!-- Main Heading -->
-  <text x="600" y="128" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="-1">
+  <text x="600" y="124" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="900" text-anchor="middle" letter-spacing="-1">
     Hey, I'm Ranveer ✨
   </text>
 
-  <!-- Subtitle -->
-  <text x="600" y="164" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+  <text x="600" y="159" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
     Crafting lovable AI tools, WebGL 3D games, and real Arduino IoT hardware from zero to launch.
   </text>
 
-  <!-- Claymorphism Feature Chips -->
-  <g transform="translate(260, 186)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
-    <rect x="0" y="0" width="155" height="36" rx="18" fill="url(#clayPill1)" stroke="#ffffff" stroke-width="2"/>
-    <text x="77" y="22.5" fill="#0369a1" text-anchor="middle">🚀 {repo_count} Public Repos</text>
+  <g transform="translate(260, 182)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
+    <rect x="0" y="0" width="155" height="34" rx="17" fill="#cffafe" stroke="#ffffff" stroke-width="2"/>
+    <text x="77" y="21.5" fill="#0e7490" text-anchor="middle">🚀 {repo_count} Public Repos</text>
 
-    <rect x="173" y="0" width="175" height="36" rx="18" fill="url(#clayPill2)" stroke="#ffffff" stroke-width="2"/>
-    <text x="260" y="22.5" fill="#6d28d9" text-anchor="middle">🤖 AI &amp; Vision Apps</text>
+    <rect x="173" y="0" width="175" height="34" rx="17" fill="#f3e8ff" stroke="#ffffff" stroke-width="2"/>
+    <text x="260" y="21.5" fill="#6d28d9" text-anchor="middle">🐰 36-Lang Bunny AI</text>
 
-    <rect x="366" y="0" width="150" height="36" rx="18" fill="url(#clayPill3)" stroke="#ffffff" stroke-width="2"/>
-    <text x="441" y="22.5" fill="#be123c" text-anchor="middle">🕹️ 3D &amp; Arcade</text>
+    <rect x="366" y="0" width="150" height="34" rx="17" fill="#ffe4e6" stroke="#ffffff" stroke-width="2"/>
+    <text x="441" y="21.5" fill="#be123c" text-anchor="middle">🕹️ 3,000+ Levels</text>
 
-    <rect x="534" y="0" width="146" height="36" rx="18" fill="url(#clayPill4)" stroke="#ffffff" stroke-width="2"/>
-    <text x="607" y="22.5" fill="#047857" text-anchor="middle">⚡ Arduino &amp; IIoT</text>
+    <rect x="534" y="0" width="146" height="34" rx="17" fill="#d1fae5" stroke="#ffffff" stroke-width="2"/>
+    <text x="607" y="21.5" fill="#047857" text-anchor="middle">⚡ Arduino &amp; IIoT</text>
   </g>
 </svg>
 """
     (ASSETS / "hero-banner.svg").write_text(svg, encoding="utf-8")
+
+
+def write_bunny_assistant_svg(stats: dict) -> None:
+    # Original Standing Fluffy Rabbit inspired by Ranveer's installow/native/bunny_overlay.py!
+    repo_count = stats["repo_count"]
+    newest = stats["newest_repo"]["name"]
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="100%" height="360" fill="none">
+  <defs>
+    <linearGradient id="bBg" x1="0" y1="0" x2="540" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8fbfa"/>
+      <stop offset="55%" stop-color="#fff1f7"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <filter id="bClay" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#ec4899" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="540" height="360" rx="26" fill="url(#bBg)" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Left-Center Standing Original Cute Fluffy Bunny (Installow Palette) -->
+  <g transform="translate(110, 215)" filter="url(#bClay)">
+    <!-- Soft shadow -->
+    <ellipse cx="0" cy="112" rx="44" ry="10" fill="#e8c8d4" fill-opacity="0.8"/>
+
+    <!-- Standing Whole Body Group with gentle bounce -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="2.6s" repeatCount="indefinite"/>
+
+      <!-- Fluffy Cotton Tail -->
+      <circle cx="-42" cy="64" r="14" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4"/>
+      <circle cx="-36" cy="56" r="10" fill="#FFFAFC" stroke="#E686A9" stroke-width="1.8"/>
+
+      <!-- Standing Hind Feet -->
+      <ellipse cx="-20" cy="102" rx="18" ry="11" fill="#FFF3F8" stroke="#E686A9" stroke-width="2.4"/>
+      <ellipse cx="20" cy="102" rx="18" ry="11" fill="#FFF3F8" stroke="#E686A9" stroke-width="2.4"/>
+      <ellipse cx="-20" cy="104" rx="8" ry="5" fill="#FFB4CF"/>
+      <ellipse cx="20" cy="104" rx="8" ry="5" fill="#FFB4CF"/>
+
+      <!-- Plump Standing Torso & Cream Belly -->
+      <ellipse cx="0" cy="54" rx="40" ry="48" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+      <ellipse cx="0" cy="58" rx="25" ry="34" fill="#FFF3F8"/>
+
+      <!-- Left Resting Paw -->
+      <ellipse cx="-35" cy="48" rx="12" ry="18" transform="rotate(18 -35 48)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4"/>
+
+      <!-- Right Waving Paw (animated gesture!) -->
+      <g transform="translate(36, 40)">
+        <ellipse cx="10" cy="-14" rx="12" ry="19" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.4">
+          <animateTransform attributeName="transform" type="rotate" values="-18 0 8; 22 0 8; -18 0 8" dur="1.4s" repeatCount="indefinite"/>
+        </ellipse>
+      </g>
+
+      <!-- Head + Upright Ears -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-2 0 -10; 2 0 -10; -2 0 -10" dur="3.5s" repeatCount="indefinite"/>
+        <!-- Left Ear -->
+        <ellipse cx="-22" cy="-76" rx="15" ry="42" transform="rotate(-10 -22 -76)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+        <ellipse cx="-22" cy="-76" rx="8" ry="29" transform="rotate(-10 -22 -76)" fill="#FFB4CF"/>
+        <!-- Right Ear -->
+        <ellipse cx="22" cy="-76" rx="15" ry="42" transform="rotate(10 22 -76)" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+        <ellipse cx="22" cy="-76" rx="8" ry="29" transform="rotate(10 22 -76)" fill="#FFB4CF"/>
+
+        <!-- Round Fluffy Head -->
+        <ellipse cx="0" cy="-14" rx="46" ry="38" fill="#FFFAFC" stroke="#E686A9" stroke-width="2.6"/>
+
+        <!-- Rosy Cheeks -->
+        <ellipse cx="-27" cy="-4" rx="9" ry="6" fill="#FF8FB8" fill-opacity="0.7"/>
+        <ellipse cx="27" cy="-4" rx="9" ry="6" fill="#FF8FB8" fill-opacity="0.7"/>
+
+        <!-- Expressive Button Eyes with natural blink -->
+        <g>
+          <ellipse cx="-16" cy="-16" rx="6" ry="7.5" fill="#38212E">
+            <animate attributeName="ry" values="7.5;7.5;0.8;7.5;7.5" keyTimes="0;0.88;0.92;0.96;1" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+          <circle cx="-18" cy="-19" r="2.2" fill="#ffffff"/>
+          <ellipse cx="16" cy="-16" rx="6" ry="7.5" fill="#38212E">
+            <animate attributeName="ry" values="7.5;7.5;0.8;7.5;7.5" keyTimes="0;0.88;0.92;0.96;1" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+          <circle cx="14" cy="-19" r="2.2" fill="#ffffff"/>
+        </g>
+
+        <!-- Cute Pink Nose & Happy Mouth -->
+        <ellipse cx="0" cy="-7" rx="5.5" ry="4" fill="#FF6397"/>
+        <path d="M-7 0 Q-3 5 0 0 Q3 5 7 0" stroke="#38212E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Speech Bubble Card -->
+  <g transform="translate(215, 32)" filter="url(#bClay)">
+    <rect width="300" height="296" rx="22" fill="#ffffff" fill-opacity="0.9" stroke="#ffffff" stroke-width="2.5"/>
+    <rect x="20" y="20" width="186" height="24" rx="12" fill="#ffe4e6"/>
+    <text x="113" y="36" fill="#be123c" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle">🐰 RANVEER'S BUNNY AI</text>
+
+    <text x="20" y="72" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="900">Ask Me Anything</text>
+    <text x="20" y="95" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="900">About Ranveer!</text>
+
+    <text x="20" y="126" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Knows all {repo_count} GitHub repos</text>
+    <text x="20" y="148" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Latest: {newest[:22]}</text>
+    <text x="20" y="170" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Talks &amp; chats in 36 languages</text>
+    <text x="20" y="192" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">• Strict Ranveer-only facts</text>
+
+    <!-- Animated Chat Bubble Preview -->
+    <rect x="20" y="208" width="260" height="32" rx="12" fill="#e8fbfa" stroke="#99f6e4"/>
+    <text x="32" y="228" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700">Hi! Ask me in EN, हिन्दी, मराठी, 日本語...</text>
+
+    <!-- CTA Pill -->
+    <rect x="20" y="250" width="260" height="34" rx="17" fill="url(#ctaGrad)"/>
+    <text x="150" y="271.5" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="900" text-anchor="middle">💬 Chat &amp; Talk With Bunny ↗</text>
+  </g>
+</svg>
+"""
+    (ASSETS / "bunny-assistant-card.svg").write_text(svg, encoding="utf-8")
 
 
 def write_stats_svg(stats: dict) -> None:
@@ -264,28 +359,26 @@ def write_stats_svg(stats: dict) -> None:
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="100%" height="205" fill="none">
   <defs>
-    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0f9ff"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8fbfa"/><stop offset="100%" stop-color="#cffafe"/></linearGradient>
     <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff1f2"/><stop offset="100%" stop-color="#ffe4e6"/></linearGradient>
     <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5f3ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient>
     <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#d1fae5"/></linearGradient>
-    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
     <filter id="cardClay" x="-8%" y="-10%" width="116%" height="130%">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#64748b" flood-opacity="0.14"/>
     </filter>
     <clipPath id="barClip"><rect x="0" y="0" width="240" height="11" rx="5.5"/></clipPath>
   </defs>
 
-  <!-- Card 1 -->
   <g transform="translate(8, 8)" filter="url(#cardClay)">
     <rect width="280" height="184" rx="22" fill="url(#c1)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="22" y="34" fill="#0284c7" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">TOTAL CONTRIBUTIONS</text>
+    <text x="22" y="34" fill="#0e7490" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">TOTAL CONTRIBUTIONS</text>
     <text x="22" y="92" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="900">{total}</text>
     <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">{active} active days · Peak: {best_cnt} on {best_date}</text>
-    <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.82" stroke="#bae6fd"/>
-    <text x="140" y="157" fill="#0369a1" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">✨ Auto-Synced Contributions</text>
+    <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.86" stroke="#a5f3fc"/>
+    <text x="140" y="157" fill="#0e7490" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">✨ Python Auto-Synced</text>
   </g>
 
-  <!-- Card 2 -->
   <g transform="translate(309, 8)" filter="url(#cardClay)">
     <rect width="280" height="184" rx="22" fill="url(#c2)" stroke="#ffffff" stroke-width="2.5"/>
     <text x="22" y="34" fill="#e11d48" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">DAILY STREAK TELEMETRY</text>
@@ -299,18 +392,16 @@ def write_stats_svg(stats: dict) -> None:
     <text x="22" y="158" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600">Latest: {newest_label}</text>
   </g>
 
-  <!-- Card 3 -->
   <g transform="translate(610, 8)" filter="url(#cardClay)">
     <rect width="280" height="184" rx="22" fill="url(#c3)" stroke="#ffffff" stroke-width="2.5"/>
     <text x="22" y="34" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">SHIPPED PROJECTS</text>
     <text x="22" y="92" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="900">{repo_count}</text>
     <text x="98" y="85" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="900">PUBLIC REPOS</text>
     <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">AI · 3D Games · Web · Hardware</text>
-    <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.82" stroke="#ddd6fe"/>
+    <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.86" stroke="#ddd6fe"/>
     <text x="140" y="157" fill="#6d28d9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">🚀 Newest Repo Shown First</text>
   </g>
 
-  <!-- Card 4 -->
   <g transform="translate(911, 8)" filter="url(#cardClay)" font-family="Segoe UI, system-ui, sans-serif">
     <rect width="280" height="184" rx="22" fill="url(#c4)" stroke="#ffffff" stroke-width="2.5"/>
     <text x="22" y="34" fill="#059669" font-size="11.5" font-weight="800" letter-spacing="0.9">TOP LANGUAGES</text>
@@ -330,21 +421,47 @@ def write_stats_svg(stats: dict) -> None:
 def write_brick_breaker_svg(cal: dict) -> None:
     weeks = cal["weeks"][-53:]
     w_count = len(weeks)
-    cell_w = 18
-    cell_h = 16
+    cell_w = 17
+    cell_h = 15
     gap_x = 3
     gap_y = 3
     grid_w = w_count * (cell_w + gap_x) - gap_x
-    grid_x = (1200 - grid_w) // 2
-    grid_y = 78
+    grid_x = 92
+    grid_y = 94
 
-    # Soft cheerful clay pastel brick colors
+    # Compute exact Month Labels from week dates
+    month_labels = []
+    last_month = None
+    for wi, week in enumerate(weeks):
+        days = week.get("contributionDays", [])
+        if not days:
+            continue
+        dt_obj = datetime.date.fromisoformat(days[0]["date"])
+        if dt_obj.month != last_month:
+            last_month = dt_obj.month
+            mx = grid_x + wi * (cell_w + gap_x)
+            if not month_labels or mx - month_labels[-1][0] >= 44:
+                month_labels.append((mx, MONTH_NAMES[dt_obj.month - 1]))
+
+    month_svg = "".join(
+        f'<text x="{mx}" y="{grid_y - 10}" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" '
+        f'font-size="11" font-weight="800">{mname}</text>'
+        for mx, mname in month_labels
+    )
+
+    day_labels_svg = "".join(
+        f'<text x="78" y="{grid_y + idx * (cell_h + gap_y) + 12}" fill="#0f766e" text-anchor="end" '
+        f'font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="800">{lbl}</text>'
+        for idx, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri"))
+    )
+
+    # Exact GitHub green/teal intensity palette on Creamy Cyan grid
     level_colors = {
-        "NONE": "#e8eefc",
-        "FIRST_QUARTILE": "#38bdf8",
-        "SECOND_QUARTILE": "#34d399",
-        "THIRD_QUARTILE": "#a78bfa",
-        "FOURTH_QUARTILE": "#fb7185",
+        "NONE": "#dcf7f5",
+        "FIRST_QUARTILE": "#5eead4",
+        "SECOND_QUARTILE": "#2dd4bf",
+        "THIRD_QUARTILE": "#0d9488",
+        "FOURTH_QUARTILE": "#115e59",
     }
 
     bricks = []
@@ -358,20 +475,20 @@ def write_brick_breaker_svg(cal: dict) -> None:
             cnt = day["contributionCount"]
             bricks.append({
                 "x": bx, "y": by, "w": cell_w, "h": cell_h,
-                "color": level_colors.get(lvl, "#38bdf8"),
+                "color": level_colors.get(lvl, "#2dd4bf"),
                 "active": cnt > 0, "hit_t": None,
             })
 
     dur = 18.0
     dt = 0.05
     steps = int(dur / dt)
-    min_x, max_x = 46.0, 1154.0
-    min_y, paddle_y = 70.0, 326.0
+    min_x, max_x = float(grid_x), float(grid_x + grid_w)
+    min_y, paddle_y = 74.0, 332.0
     ball_r = 7.5
     paddle_w = 136.0
 
     bx, by = 520.0, paddle_y - ball_r - 2
-    vx, vy = 320.0, -255.0
+    vx, vy = 330.0, -260.0
 
     ball_xs, ball_ys, pad_xs, key_ts = [], [], [], []
     for s in range(steps + 1):
@@ -430,62 +547,61 @@ def write_brick_breaker_svg(cal: dict) -> None:
     for b in bricks:
         if not b["active"]:
             brick_svg.append(
-                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="4" '
-                f'fill="#eef3ff" stroke="#dbe5fb" stroke-width="0.8"/>'
+                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
+                f'fill="#daf5f2" stroke="#9ee5de" stroke-width="1"/>'
             )
         elif b["hit_t"] is None:
             brick_svg.append(
-                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="4" '
-                f'fill="{b["color"]}" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>'
+                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
+                f'fill="{b["color"]}" stroke="#99f6e4" stroke-width="1"/>'
             )
         else:
             ht = max(0.02, min(0.95, b["hit_t"] / dur))
             t_flash = min(0.97, ht + 0.015)
             brick_svg.append(
-                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="4" '
-                f'fill="{b["color"]}" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1">'
+                f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" rx="3.5" '
+                f'fill="{b["color"]}" stroke="#99f6e4" stroke-width="1">'
                 f'<animate attributeName="opacity" values="0.98;0.98;1;0.18;0.18;0.98" '
                 f'keyTimes="0;{ht:.4f};{t_flash:.4f};{min(0.985, t_flash+0.01):.4f};0.99;1" '
                 f'dur="{dur:.0f}s" repeatCount="indefinite"/>'
                 f'</rect>'
             )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 375" width="100%" height="375" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="100%" height="385" fill="none">
   <defs>
-    <linearGradient id="arenaShell" x1="0" y1="0" x2="1200" y2="375" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f0f5ff"/>
-      <stop offset="50%" stop-color="#fdf4ff"/>
-      <stop offset="100%" stop-color="#ecfdf5"/>
+    <linearGradient id="creamyCyan" x1="0" y1="0" x2="1200" y2="385" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e3fbf9"/>
+      <stop offset="50%" stop-color="#eefefd"/>
+      <stop offset="100%" stop-color="#dcf7f5"/>
     </linearGradient>
     <linearGradient id="paddleClay" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#fb7185"/>
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
     </linearGradient>
     <linearGradient id="btnClay" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#fb7185"/>
       <stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
     <filter id="softClay" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6366f1" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0d9488" flood-opacity="0.14"/>
     </filter>
     <filter id="btnShadow" x="-20%" y="-20%" width="140%" height="160%">
-      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#ec4899" flood-opacity="0.32"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#ec4899" flood-opacity="0.28"/>
     </filter>
   </defs>
 
-  <!-- Outer Claymorphic Card -->
-  <rect width="1200" height="375" rx="26" fill="url(#arenaShell)" stroke="#ffffff" stroke-width="2.5"/>
+  <!-- Creamy Cyan Outer Claymorphic Card -->
+  <rect width="1200" height="385" rx="26" fill="url(#creamyCyan)" stroke="#ffffff" stroke-width="2.5"/>
 
-  <!-- Header -->
   <text x="34" y="38" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="900">
     🧱 Daily Streak Brick Breaker · {cal["totalContributions"]} Commit Bricks
   </text>
-  <text x="34" y="57" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">
-    Auto-synced from Ranveer's 53-week GitHub contribution graph · Clay slider &amp; ball live demo
+  <text x="34" y="57" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">
+    Exact GitHub 53-week streak graph · Creamy Cyan visible grid · Auto-synced via Python
   </text>
 
-  <!-- TOP-RIGHT CORNER CLAY PLAY BUTTON -->
+  <!-- TOP-RIGHT CORNER PLAY BUTTON -->
   <g transform="translate(946, 16)" filter="url(#btnShadow)">
     <rect width="224" height="40" rx="20" fill="url(#btnClay)" stroke="#ffffff" stroke-width="2"/>
     <circle cx="24" cy="20" r="10" fill="#ffffff" fill-opacity="0.28"/>
@@ -496,35 +612,39 @@ def write_brick_breaker_svg(cal: dict) -> None:
     <animate attributeName="opacity" values="1;0.88;1" dur="2s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Frosted Glass Arena -->
+  <!-- Creamy Cyan Arena Box -->
   <g filter="url(#softClay)">
-    <rect x="32" y="68" width="1136" height="280" rx="18" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="2"/>
+    <rect x="30" y="68" width="1140" height="288" rx="18" fill="#f3fefe" stroke="#ffffff" stroke-width="2"/>
   </g>
 
-  <!-- Bricks -->
+  <!-- Month Headers + Weekday Labels -->
+  {month_svg}
+  {day_labels_svg}
+
+  <!-- Visible Contribution Bricks -->
   <g>{''.join(brick_svg)}</g>
 
   <!-- Clay Slider / Paddle -->
-  <rect y="326" width="136" height="13" rx="6.5" fill="url(#paddleClay)" stroke="#ffffff" stroke-width="1.5" filter="url(#btnShadow)">
+  <rect y="334" width="136" height="13" rx="6.5" fill="url(#paddleClay)" stroke="#ffffff" stroke-width="1.5" filter="url(#btnShadow)">
     <animate attributeName="x" values="{pad_x_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Glossy Ball -->
-  <circle r="8.5" fill="#6366f1" stroke="#ffffff" stroke-width="2.5">
+  <circle r="8.5" fill="#0f766e" stroke="#ffffff" stroke-width="2.5">
     <animate attributeName="cx" values="{ball_x_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
     <animate attributeName="cy" values="{ball_y_str}" keyTimes="{key_times_str}" dur="{dur:.0f}s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Bottom Legend -->
-  <g transform="translate(38, 356)" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#475569">
+  <g transform="translate(38, 365)" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e">
     <text x="0" y="9">Less</text>
-    <rect x="32" y="0" width="12" height="10" rx="3" fill="#eef3ff" stroke="#cbd5e1"/>
-    <rect x="48" y="0" width="12" height="10" rx="3" fill="#38bdf8"/>
-    <rect x="64" y="0" width="12" height="10" rx="3" fill="#34d399"/>
-    <rect x="80" y="0" width="12" height="10" rx="3" fill="#a78bfa"/>
-    <rect x="96" y="0" width="12" height="10" rx="3" fill="#fb7185"/>
+    <rect x="32" y="0" width="12" height="10" rx="3" fill="#daf5f2" stroke="#9ee5de"/>
+    <rect x="48" y="0" width="12" height="10" rx="3" fill="#5eead4"/>
+    <rect x="64" y="0" width="12" height="10" rx="3" fill="#2dd4bf"/>
+    <rect x="80" y="0" width="12" height="10" rx="3" fill="#0d9488"/>
+    <rect x="96" y="0" width="12" height="10" rx="3" fill="#115e59"/>
     <text x="115" y="9">More commits</text>
-    <text x="1124" y="9" text-anchor="end" fill="#4f46e5" font-weight="800">Click top-right corner or anywhere on graph to play interactively ↗</text>
+    <text x="1124" y="9" text-anchor="end" fill="#4f46e5" font-weight="800">My Streak + 3,000 Easy/Medium/Hard &amp; Random Levels ↗</text>
   </g>
 </svg>
 """
@@ -535,13 +655,13 @@ def write_footer_svg() -> None:
     svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="100%" height="110" fill="none">
   <defs>
     <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="110" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
+      <stop offset="0%" stop-color="#e8fbfa"/>
       <stop offset="50%" stop-color="#fdf2f8"/>
-      <stop offset="100%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
     </linearGradient>
     <linearGradient id="fGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="50%" stop-color="#6366f1"/>
       <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
   </defs>
@@ -553,7 +673,7 @@ def write_footer_svg() -> None:
               M0,44 C260,12 460,78 720,38 C930,6 1080,58 1200,32 L1200,110 L0,110 Z"/>
   </path>
   <text x="600" y="68" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
-    Crafted with ✨ glass, clay, curiosity, and auto-synced commits · Thanks for visiting!
+    Crafted with ✨ glass, clay, Bunny AI (36 languages), and Python auto-sync · Thanks for visiting!
   </text>
 </svg>
 """
@@ -569,19 +689,20 @@ def build_newest_repos_table(stats: dict) -> str:
         url = r["url"]
         lang = r["primaryLanguage"]["name"] if r.get("primaryLanguage") else "Code"
         desc = (r.get("description") or "Built & shipped on GitHub").replace("|", "-").strip()
-        if len(desc) > 95:
-            desc = desc[:92].rstrip() + "..."
+        if len(desc) > 88:
+            desc = desc[:85].rstrip() + "..."
         created = r["createdAt"][:10]
-        live = f" · [Live]({r['homepageUrl']})" if r.get("homepageUrl") else ""
+        preview_link = f"[🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview={name})"
+        live = f" · [🚀 Live]({r['homepageUrl']})" if r.get("homepageUrl") else ""
         badge = " ✨" if idx == 0 else ""
         prefix = "**NEWEST!** " if idx == 0 else ""
-        rows.append(f"| {rank} | **[`{name}`]({url})**{badge}{live} | `{lang}` | {prefix}{desc} | `{created}` |")
+        rows.append(f"| {rank} | **[`{name}`]({url})**{badge} | `{lang}` | {prefix}{desc} | {preview_link}{live} | `{created}` |")
 
     return (
         "<!-- NEWEST-REPOS:START -->\n"
         "<div align=\"center\">\n\n"
-        "| # | Repository | Stack | Highlights | Launched |\n"
-        "| :-: | :--- | :--- | :--- | :-: |\n"
+        "| # | Repository | Stack | Highlights | Preview & Live | Launched |\n"
+        "| :-: | :--- | :--- | :--- | :--- | :-: |\n"
         + "\n".join(rows)
         + "\n\n</div>\n"
         "<!-- NEWEST-REPOS:END -->"
@@ -601,19 +722,19 @@ def update_readme(stats: dict) -> None:
 
 <div align="center">
   <a href="https://ranveer-portfolio-mocha.vercel.app">
-    <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-6366f1?style=for-the-badge&logo=vercel&logoColor=white&labelColor=eef2ff" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-0891b2?style=for-the-badge&logo=vercel&logoColor=white&labelColor=e8fbfa" alt="Portfolio" />
   </a>
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
-    <img src="https://img.shields.io/badge/🧱_Brick_Breaker-Play_Now-ec4899?style=for-the-badge&logo=gamepad&logoColor=white&labelColor=fdf2f8" alt="Play Brick Breaker" />
+    <img src="https://img.shields.io/badge/🧱_Brick_Breaker-Play_On_Screen-ec4899?style=for-the-badge&logo=gamepad&logoColor=white&labelColor=fdf2f8" alt="Play Brick Breaker" />
+  </a>
+  <a href="https://ranveer-portfolio-mocha.vercel.app/?chat=1">
+    <img src="https://img.shields.io/badge/🐰_Bunny_AI-36_Languages-6366f1?style=for-the-badge&labelColor=eef2ff" alt="Bunny AI 36 Languages" />
   </a>
   <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/">
     <img src="https://img.shields.io/badge/📊_SheetFlow_Pro-Live_App-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=f0f9ff" alt="SheetFlow Pro" />
   </a>
   <a href="https://3d-battel.vercel.app">
     <img src="https://img.shields.io/badge/⚔️_3D_Battel-Play_3D-10b981?style=for-the-badge&logo=three.js&logoColor=white&labelColor=ecfdf5" alt="3D Battel" />
-  </a>
-  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created">
-    <img src="https://img.shields.io/badge/🚀_All_Repos-{repo_count}_Projects-8b5cf6?style=for-the-badge&logo=github&logoColor=white&labelColor=f5f3ff" alt="All Repositories" />
   </a>
   <a href="mailto:ranveeramilkanthwar@gmail.com">
     <img src="https://img.shields.io/badge/✉️_Email-Say_Hello-f43f5e?style=for-the-badge&logo=gmail&logoColor=white&labelColor=fff1f2" alt="Email" />
@@ -622,27 +743,54 @@ def update_readme(stats: dict) -> None:
 
 <br />
 
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&pause=1000&color=4F46E5&center=true&vCenter=true&width=740&lines=Designing+pastel+glass+%26+clay+interfaces+that+feel+alive;Building+AI+%2B+Computer+Vision+apps+that+feel+like+magic;Engineering+Arduino+%26+IIoT+hardware+with+live+dashboards;Shipping+fast%2C+lovable%2C+and+end-to-end+from+zero+to+launch" alt="Typing Animation" />
-</div>
+### 🐰 Left-Center Bunny AI Assistant & Profile Showcase
+
+<table>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/#bunny-ai" title="Click to chat & talk with Ranveer's Bunny AI in 36 languages!">
+        <img src="assets/bunny-assistant-card.svg" alt="Ranveer's Original Cute Bunny AI Assistant — 36 Languages" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="middle">
+      <h4>✨ Meet My Standing Bunny AI Companion (36 Languages)</h4>
+      <p>
+        Inspired by my original fluffy rabbit from <code>installow-bunny-guard</code>, this interactive assistant knows everything about <b>me</b>, all <b>{repo_count} GitHub projects</b>, and greets visitors warmly—strictly focused on Ranveer &amp; my work (no off-topic world trivia).
+      </p>
+      <ul>
+        <li>🗣️ <b>Speaks &amp; chats in 36 languages</b> (English, हिन्दी, मराठी, 日本語, Español, Français, العربية, &amp; more)</li>
+        <li>🎭 <b>Live facial expressions &amp; paw gestures</b> while chatting</li>
+        <li>🔍 <b>Small Popup App Previews</b> right inside my interactive profile &amp; portfolio</li>
+      </ul>
+      <p>
+        <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
+          <img src="https://img.shields.io/badge/💬_Open_Interactive_Profile_%2B_Bunny_AI-6366f1?style=for-the-badge" alt="Open Interactive Profile" />
+        </a>
+        <a href="https://ranveer-portfolio-mocha.vercel.app/?chat=1">
+          <img src="https://img.shields.io/badge/🌐_Chat_On_Portfolio-ec4899?style=for-the-badge" alt="Chat On Portfolio" />
+        </a>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-### 🧱 Daily Streak Contribution Brick Breaker
+### 🧱 Daily Streak Contribution Brick Breaker (Creamy Cyan)
 
 <p align="right">
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
-    <img src="https://img.shields.io/badge/▶_CLICK_TOP_RIGHT_CORNER_TO_PLAY-LIVE_ARCADE-fb7185?style=for-the-badge&labelColor=eef2ff" alt="Play Interactive Brick Breaker" />
+    <img src="https://img.shields.io/badge/▶_CLICK_TOP_RIGHT_CORNER_TO_PLAY-3000%2B_LEVELS-fb7185?style=for-the-badge&labelColor=e8fbfa" alt="Play Interactive Brick Breaker" />
   </a>
 </p>
 
 <div align="center">
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/" title="Click top-right PLAY GAME button or anywhere on the graph to play Brick Breaker!">
-    <img src="assets/contribution-brick-breaker.svg" alt="GitHub Contribution Brick Breaker — Click top-right PLAY GAME button to launch playable arcade!" width="100%" />
+    <img src="assets/contribution-brick-breaker.svg" alt="GitHub Contribution Brick Breaker — Creamy Cyan with Month & Day Grid" width="100%" />
   </a>
 </div>
 
-> **Live Auto-Sync Arcade:** Every commit updates my daily streak brick grid and playable game automatically. **Click the top-right `PLAY GAME` button (or anywhere on the graph)** to control the slider yourself with mouse, touch, or arrow keys!
+> **Exact Streak Graph + 3,000+ Playable Levels:** Built in Python with exact month/day grid labels on a creamy cyan canvas. **Click the top-right `PLAY GAME` button** to play **My Streak**, **1,000 Easy**, **1,000 Medium**, **1,000 Hard (with moving obstacles!)**, or **Random** levels right on the screen—with automatic per-user progress saving!
 
 ---
 
@@ -656,7 +804,7 @@ def update_readme(stats: dict) -> None:
 
 ### 🚀 Fresh Off The Forge — Newest Repositories (Latest First)
 
-> Automatically sorted **newest → oldest** so my latest build always sits right at the top.
+> Automatically sorted **newest → oldest** — click any repo name for GitHub or **🔍 Preview** to open its dashboard/app in a small popup!
 
 {table_block}
 
@@ -677,16 +825,6 @@ def update_readme(stats: dict) -> None:
 <br />
 
 <div align="center">
-  <a href="https://ranveer-portfolio-mocha.vercel.app"><b>🌐 Portfolio</b></a> ·
-  <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/"><b>🕹️ Play Brick Breaker</b></a> ·
-  <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/"><b>📊 SheetFlow Pro</b></a> ·
-  <a href="https://3d-battel.vercel.app"><b>⚔️ 3D Battel</b></a> ·
-  <a href="mailto:ranveeramilkanthwar@gmail.com"><b>✉️ Email Me</b></a>
-</div>
-
-<br />
-
-<div align="center">
   <img src="assets/footer-wave.svg" alt="Footer Wave" width="100%" />
 </div>
 """
@@ -698,6 +836,7 @@ def main() -> None:
     (DOCS / "calendar-data.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
     stats = compute_stats(cal, repos, total_repos)
     write_hero_svg(stats)
+    write_bunny_assistant_svg(stats)
     write_stats_svg(stats)
     write_brick_breaker_svg(cal)
     write_footer_svg()

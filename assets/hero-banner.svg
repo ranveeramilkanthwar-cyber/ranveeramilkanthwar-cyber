@@ -1,95 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" width="100%" height="275" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="100%" height="265" fill="none">
   <defs>
-    <linearGradient id="lightMesh" x1="0" y1="0" x2="1200" y2="275" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
-      <stop offset="50%" stop-color="#fdf2f8"/>
-      <stop offset="100%" stop-color="#ecfdf5"/>
+    <linearGradient id="lightMesh" x1="0" y1="0" x2="1200" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8fbfa"/>
+      <stop offset="50%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#fff1f2"/>
     </linearGradient>
     <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#f8faff" stop-opacity="0.72"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#f4fdfc" stop-opacity="0.76"/>
     </linearGradient>
     <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="50%" stop-color="#ec4899"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-    <linearGradient id="clayPill1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bae6fd"/>
-    </linearGradient>
-    <linearGradient id="clayPill2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f3e8ff"/>
-      <stop offset="100%" stop-color="#e9d5ff"/>
-    </linearGradient>
-    <linearGradient id="clayPill3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffe4e6"/>
-      <stop offset="100%" stop-color="#fecdd3"/>
-    </linearGradient>
-    <linearGradient id="clayPill4" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d1fae5"/>
-      <stop offset="100%" stop-color="#a7f3d0"/>
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
     </linearGradient>
     <filter id="clayShadow" x="-10%" y="-15%" width="120%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6366f1" flood-opacity="0.14"/>
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.9"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#06b6d4" flood-opacity="0.14"/>
     </filter>
     <filter id="softBlob" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="24"/>
     </filter>
   </defs>
 
-  <!-- Pastel Mesh Backdrop -->
-  <rect width="1200" height="275" rx="28" fill="url(#lightMesh)"/>
-
-  <!-- Dreamy Floating Clay Orbs -->
-  <circle cx="150" cy="70" r="95" fill="#93c5fd" fill-opacity="0.45" filter="url(#softBlob)">
+  <rect width="1200" height="265" rx="28" fill="url(#lightMesh)"/>
+  <circle cx="150" cy="70" r="95" fill="#99f6e4" fill-opacity="0.5" filter="url(#softBlob)">
     <animate attributeName="cy" values="70;95;70" dur="8s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="620" cy="40" r="85" fill="#fbcfe8" fill-opacity="0.50" filter="url(#softBlob)">
+  <circle cx="620" cy="40" r="85" fill="#fbcfe8" fill-opacity="0.45" filter="url(#softBlob)">
     <animate attributeName="cx" values="620;655;620" dur="10s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="1040" cy="195" r="100" fill="#6ee7b7" fill-opacity="0.45" filter="url(#softBlob)">
+  <circle cx="1040" cy="195" r="100" fill="#c7d2fe" fill-opacity="0.48" filter="url(#softBlob)">
     <animate attributeName="cy" values="195;165;195" dur="9s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Frosted Glass + Clay Center Panel -->
   <g filter="url(#clayShadow)">
-    <rect x="28" y="22" width="1144" height="231" rx="24" fill="url(#glassCard)" stroke="#ffffff" stroke-width="2.5"/>
+    <rect x="26" y="20" width="1148" height="225" rx="24" fill="url(#glassCard)" stroke="#ffffff" stroke-width="2.5"/>
   </g>
-  <rect x="30" y="24" width="1140" height="227" rx="22" stroke="#c7d2fe" stroke-opacity="0.45" stroke-width="1"/>
 
-  <!-- Top Frosted Status Badge -->
-  <g transform="translate(445, 42)">
-    <rect width="310" height="30" rx="15" fill="#ffffff" fill-opacity="0.88" stroke="#c7d2fe" stroke-width="1.2"/>
+  <g transform="translate(445, 40)">
+    <rect width="310" height="30" rx="15" fill="#ffffff" fill-opacity="0.9" stroke="#a5f3fc" stroke-width="1.2"/>
     <circle cx="20" cy="15" r="5" fill="#10b981">
       <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="163" y="19.5" fill="#4338ca" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">CREATIVE DEV · AI · 3D · IOT</text>
+    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">CREATIVE DEV · AI · 3D · IOT</text>
   </g>
 
-  <!-- Main Heading -->
-  <text x="600" y="128" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="-1">
+  <text x="600" y="124" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="900" text-anchor="middle" letter-spacing="-1">
     Hey, I'm Ranveer ✨
   </text>
 
-  <!-- Subtitle -->
-  <text x="600" y="164" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+  <text x="600" y="159" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
     Crafting lovable AI tools, WebGL 3D games, and real Arduino IoT hardware from zero to launch.
   </text>
 
-  <!-- Claymorphism Feature Chips -->
-  <g transform="translate(260, 186)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
-    <rect x="0" y="0" width="155" height="36" rx="18" fill="url(#clayPill1)" stroke="#ffffff" stroke-width="2"/>
-    <text x="77" y="22.5" fill="#0369a1" text-anchor="middle">🚀 61 Public Repos</text>
+  <g transform="translate(260, 182)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
+    <rect x="0" y="0" width="155" height="34" rx="17" fill="#cffafe" stroke="#ffffff" stroke-width="2"/>
+    <text x="77" y="21.5" fill="#0e7490" text-anchor="middle">🚀 61 Public Repos</text>
 
-    <rect x="173" y="0" width="175" height="36" rx="18" fill="url(#clayPill2)" stroke="#ffffff" stroke-width="2"/>
-    <text x="260" y="22.5" fill="#6d28d9" text-anchor="middle">🤖 AI &amp; Vision Apps</text>
+    <rect x="173" y="0" width="175" height="34" rx="17" fill="#f3e8ff" stroke="#ffffff" stroke-width="2"/>
+    <text x="260" y="21.5" fill="#6d28d9" text-anchor="middle">🐰 36-Lang Bunny AI</text>
 
-    <rect x="366" y="0" width="150" height="36" rx="18" fill="url(#clayPill3)" stroke="#ffffff" stroke-width="2"/>
-    <text x="441" y="22.5" fill="#be123c" text-anchor="middle">🕹️ 3D &amp; Arcade</text>
+    <rect x="366" y="0" width="150" height="34" rx="17" fill="#ffe4e6" stroke="#ffffff" stroke-width="2"/>
+    <text x="441" y="21.5" fill="#be123c" text-anchor="middle">🕹️ 3,000+ Levels</text>
 
-    <rect x="534" y="0" width="146" height="36" rx="18" fill="url(#clayPill4)" stroke="#ffffff" stroke-width="2"/>
-    <text x="607" y="22.5" fill="#047857" text-anchor="middle">⚡ Arduino &amp; IIoT</text>
+    <rect x="534" y="0" width="146" height="34" rx="17" fill="#d1fae5" stroke="#ffffff" stroke-width="2"/>
+    <text x="607" y="21.5" fill="#047857" text-anchor="middle">⚡ Arduino &amp; IIoT</text>
   </g>
 </svg>
