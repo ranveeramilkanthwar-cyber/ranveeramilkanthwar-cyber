@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Contribution Brick Breaker — Ranveer Amilkanthwar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <a href="https://github.com/ranveeramilkanthwar-cyber" class="back-link">&larr; GitHub Profile</a>
+        <h1>🧱 Contribution Brick Breaker</h1>
+        <p class="sub">Smash <strong id="totalBricksLabel">49</strong> active commit days (<strong id="totalContribsLabel">844</strong> contributions) with your slider!</p>
+      </div>
+
+      <div class="stats-pills">
+        <div class="pill"><span>SCORE</span><strong id="scoreVal">0</strong></div>
+        <div class="pill"><span>COMBO</span><strong id="comboVal">1x</strong></div>
+        <div class="pill"><span>BRICKS</span><strong id="bricksLeftVal">0</strong></div>
+        <div class="pill"><span>LIVES</span><strong id="livesVal">3</strong></div>
+      </div>
+
+      <div class="actions">
+        <input id="userInput" type="text" value="ranveeramilkanthwar-cyber" aria-label="GitHub username" />
+        <button id="loadUserBtn" class="btn">Load User</button>
+        <button id="soundBtn" class="btn">🔊 Sound: ON</button>
+        <button id="restartBtn" class="btn primary">Restart</button>
+      </div>
+    </header>
+
+    <main class="arena-wrap">
+      <canvas id="gameCanvas" width="1140" height="540"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <span class="tag">CYBER ARCADE · REAL GITHUB STREAK GRID</span>
+          <h2 id="overlayTitle">Ready to Break Your Daily Streak Bricks?</h2>
+          <p id="overlayDesc">Move the neon slider with <strong>Mouse</strong>, <strong>Touch</strong>, or <strong>&larr; / &rarr; / A / D</strong> keys. Catch falling power-ups from high-commit days!</p>
+          <button id="startBtn" class="btn primary big">▶ Launch Ball (Space / Click)</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-strip">
+      <div id="lastBrickInfo" class="brick-feed">Last Brick: Break any contribution brick to inspect its GitHub date &amp; commits!</div>
+      <div class="legend">
+        <span><i style="background:#00b4d8"></i> Low</span>
+        <span><i style="background:#00f5d4"></i> Medium</span>
+        <span><i style="background:#a855f7"></i> High (2 hits)</span>
+        <span><i style="background:#ff2a85"></i> Peak (2 hits + Power-up)</span>
+      </div>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
