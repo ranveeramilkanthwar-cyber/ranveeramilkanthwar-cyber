@@ -1,0 +1,215 @@
+:root {
+  --bg: #050713;
+  --panel: #0d1229;
+  --border: #25315e;
+  --cyan: #00f5d4;
+  --pink: #ff2a85;
+  --purple: #a855f7;
+  --gold: #ffbe0b;
+  --text: #eef2ff;
+  --muted: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #17143a 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 18px 22px;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+
+.back-link {
+  color: var(--cyan);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.brand h1 {
+  font-size: 20px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 2px;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats-pills {
+  display: flex;
+  gap: 10px;
+}
+
+.pill {
+  background: #070a1b;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 14px;
+  text-align: center;
+  min-width: 78px;
+}
+
+.pill span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.pill strong {
+  font-size: 18px;
+  color: var(--cyan);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input {
+  background: #070a1b;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  width: 185px;
+}
+
+.btn {
+  background: #141c3d;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  border: none;
+  color: #060714;
+}
+
+.btn.big {
+  padding: 12px 24px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.arena-wrap {
+  position: relative;
+  background: #060918;
+  border: 2px solid #2b3a70;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.12);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 19, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  max-width: 520px;
+  background: var(--panel);
+  border: 1px solid var(--cyan);
+  border-radius: 18px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 0 36px rgba(0, 245, 212, 0.2);
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pink);
+  letter-spacing: 0.08em;
+}
+
+.overlay-card h2 {
+  font-size: 24px;
+  margin: 10px 0 8px;
+}
+
+.overlay-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.bottom-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+
+.brick-feed { color: #a5f3fc; font-weight: 600; }
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
