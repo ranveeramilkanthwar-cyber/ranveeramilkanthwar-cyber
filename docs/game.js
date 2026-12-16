@@ -20,10 +20,10 @@ const ui = {
 };
 
 const LEVEL_COLORS = {
-  FIRST_QUARTILE: "#00b4d8",
-  SECOND_QUARTILE: "#00f5d4",
-  THIRD_QUARTILE: "#a855f7",
-  FOURTH_QUARTILE: "#ff2a85"
+  FIRST_QUARTILE: "#38bdf8",
+  SECOND_QUARTILE: "#34d399",
+  THIRD_QUARTILE: "#a78bfa",
+  FOURTH_QUARTILE: "#fb7185"
 };
 
 let soundOn = true;
@@ -297,82 +297,91 @@ function update() {
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle background grid
-  ctx.strokeStyle = "rgba(255,255,255,0.03)";
+  // Subtle light blueprint grid
+  ctx.strokeStyle = "rgba(99, 102, 241, 0.06)";
   ctx.lineWidth = 1;
   for (let x = 0; x < canvas.width; x += 36) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
   }
 
-  // Empty calendar days
-  ctx.fillStyle = "#101630";
+  // Empty calendar days (soft pastel clay slots)
+  ctx.fillStyle = "#e8eefc";
   for (const c of voidCells) {
     ctx.beginPath();
-    ctx.roundRect(c.x, c.y, c.w, c.h, 3);
+    ctx.roundRect(c.x, c.y, c.w, c.h, 4);
     ctx.fill();
   }
 
-  // Active contribution bricks
+  // Active contribution bricks (puffy glossy clay bricks)
   for (const b of bricks) {
     ctx.save();
     ctx.fillStyle = b.color;
-    ctx.globalAlpha = b.hp === 2 ? 1 : 0.85;
-    ctx.shadowColor = b.color;
-    ctx.shadowBlur = b.hp === 2 ? 10 : 4;
+    ctx.globalAlpha = b.hp === 2 ? 1 : 0.92;
+    ctx.shadowColor = "rgba(99, 102, 241, 0.22)";
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 3;
     ctx.beginPath();
-    ctx.roundRect(b.x, b.y, b.w, b.h, 4);
+    ctx.roundRect(b.x, b.y, b.w, b.h, 5);
     ctx.fill();
-    if (b.hp === 2) {
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
+    ctx.strokeStyle = b.hp === 2 ? "#ffffff" : "rgba(255,255,255,0.7)";
+    ctx.lineWidth = b.hp === 2 ? 1.8 : 1;
+    ctx.stroke();
     ctx.restore();
   }
 
   // PowerUps
   for (const pu of powerUps) {
     ctx.save();
-    ctx.fillStyle = pu.kind === "WIDE" ? "#ffbe0b" : "#00f5d4";
+    ctx.fillStyle = pu.kind === "WIDE" ? "#fbbf24" : "#38bdf8";
     ctx.beginPath();
-    ctx.roundRect(pu.x - 18, pu.y - 9, 36, 18, 9);
+    ctx.roundRect(pu.x - 19, pu.y - 9, 38, 18, 9);
     ctx.fill();
-    ctx.fillStyle = "#060714";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#0f172a";
     ctx.font = "bold 10px Segoe UI";
     ctx.textAlign = "center";
     ctx.fillText(pu.kind, pu.x, pu.y + 3.5);
     ctx.restore();
   }
 
-  // Neon Slider / Paddle
+  // Clay Slider / Paddle
   const grad = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
-  grad.addColorStop(0, "#00f5d4");
-  grad.addColorStop(0.5, "#a855f7");
-  grad.addColorStop(1, "#ff2a85");
+  grad.addColorStop(0, "#38bdf8");
+  grad.addColorStop(0.5, "#8b5cf6");
+  grad.addColorStop(1, "#fb7185");
   ctx.save();
   ctx.fillStyle = grad;
-  ctx.shadowColor = "#00f5d4";
-  ctx.shadowBlur = 16;
+  ctx.shadowColor = "rgba(99, 102, 241, 0.35)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 4;
   ctx.beginPath();
-  ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
+  ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
   ctx.fill();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
   ctx.restore();
 
-  // Balls & trails
+  // Glossy Ball & pastel trail
   for (const ball of balls) {
     ball.trail.forEach((pt, idx) => {
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, ball.r * ((idx + 1) / ball.trail.length) * 0.85, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 245, 212, ${(idx + 1) * 0.06})`;
+      ctx.fillStyle = `rgba(99, 102, 241, ${(idx + 1) * 0.04})`;
       ctx.fill();
     });
     ctx.save();
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "#00f5d4";
-    ctx.shadowBlur = 14;
+    ctx.fillStyle = "#4f46e5";
+    ctx.shadowColor = "rgba(79, 70, 229, 0.35)";
+    ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
     ctx.restore();
   }
 

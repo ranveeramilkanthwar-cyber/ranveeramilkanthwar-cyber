@@ -8,29 +8,29 @@
 
 <div align="center">
   <a href="https://ranveer-portfolio-mocha.vercel.app">
-    <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-070918?style=for-the-badge&logo=vercel&logoColor=00f5d4&labelColor=0f172a" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-6366f1?style=for-the-badge&logo=vercel&logoColor=white&labelColor=eef2ff" alt="Portfolio" />
   </a>
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
-    <img src="https://img.shields.io/badge/🧱_Play_Brick_Breaker-Live_Arcade-070918?style=for-the-badge&logo=gamepad&logoColor=ff2a85&labelColor=0f172a" alt="Play Brick Breaker" />
+    <img src="https://img.shields.io/badge/🧱_Brick_Breaker-Play_Now-ec4899?style=for-the-badge&logo=gamepad&logoColor=white&labelColor=fdf2f8" alt="Play Brick Breaker" />
   </a>
   <a href="https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/">
-    <img src="https://img.shields.io/badge/📊_SheetFlow_Pro-Live_App-070918?style=for-the-badge&logo=githubpages&logoColor=a855f7&labelColor=0f172a" alt="SheetFlow Pro" />
+    <img src="https://img.shields.io/badge/📊_SheetFlow_Pro-Live_App-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=f0f9ff" alt="SheetFlow Pro" />
   </a>
   <a href="https://3d-battel.vercel.app">
-    <img src="https://img.shields.io/badge/⚔️_3D_Battel-Play_Now-070918?style=for-the-badge&logo=three.js&logoColor=ffbe0b&labelColor=0f172a" alt="3D Battel" />
+    <img src="https://img.shields.io/badge/⚔️_3D_Battel-Play_3D-10b981?style=for-the-badge&logo=three.js&logoColor=white&labelColor=ecfdf5" alt="3D Battel" />
   </a>
   <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created">
-    <img src="https://img.shields.io/badge/🚀_All_Repos-61_Projects-070918?style=for-the-badge&logo=github&logoColor=00f5d4&labelColor=0f172a" alt="All Repositories" />
+    <img src="https://img.shields.io/badge/🚀_All_Repos-61_Projects-8b5cf6?style=for-the-badge&logo=github&logoColor=white&labelColor=f5f3ff" alt="All Repositories" />
   </a>
   <a href="mailto:ranveeramilkanthwar@gmail.com">
-    <img src="https://img.shields.io/badge/✉️_Email-Connect-070918?style=for-the-badge&logo=gmail&logoColor=ff2a85&labelColor=0f172a" alt="Email" />
+    <img src="https://img.shields.io/badge/✉️_Email-Say_Hello-f43f5e?style=for-the-badge&logo=gmail&logoColor=white&labelColor=fff1f2" alt="Email" />
   </a>
 </div>
 
 <br />
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&pause=1000&color=00F5D4&center=true&vCenter=true&width=720&lines=Building+AI+%2B+Computer+Vision+apps+that+feel+like+magic;Crafting+WebGL+3D+worlds+%26+browser+arcade+games;Engineering+Arduino+%26+IIoT+hardware+with+live+dashboards;Shipping+fast%2C+funky%2C+and+end-to-end+from+zero+to+launch" alt="Typing Animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&pause=1000&color=4F46E5&center=true&vCenter=true&width=740&lines=Designing+pastel+glass+%26+clay+interfaces+that+feel+alive;Building+AI+%2B+Computer+Vision+apps+that+feel+like+magic;Engineering+Arduino+%26+IIoT+hardware+with+live+dashboards;Shipping+fast%2C+lovable%2C+and+end-to-end+from+zero+to+launch" alt="Typing Animation" />
 </div>
 
 ---
@@ -39,7 +39,7 @@
 
 <p align="right">
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
-    <img src="https://img.shields.io/badge/▶_CLICK_TO_PLAY_BRICK_BREAKER-INTERACTIVE_GAME-ff2a85?style=for-the-badge&labelColor=0b1026" alt="Play Interactive Brick Breaker" />
+    <img src="https://img.shields.io/badge/▶_CLICK_TOP_RIGHT_CORNER_TO_PLAY-LIVE_ARCADE-fb7185?style=for-the-badge&labelColor=eef2ff" alt="Play Interactive Brick Breaker" />
   </a>
 </p>
 
@@ -49,7 +49,7 @@
   </a>
 </div>
 
-> **Live Auto-Sync Arcade:** Every commit updates my daily streak brick grid and playable game automatically. **Click the top-right `PLAY GAME` button (or anywhere on the graph)** to control the neon slider yourself with mouse, touch, or arrow keys!
+> **Live Auto-Sync Arcade:** Every commit updates my daily streak brick grid and playable game automatically. **Click the top-right `PLAY GAME` button (or anywhere on the graph)** to control the slider yourself with mouse, touch, or arrow keys!
 
 ---
 
@@ -70,7 +70,7 @@
 
 | # | Repository | Stack | Highlights | Launched |
 | :-: | :--- | :--- | :--- | :-: |
-| 🥇 | **[`arduino-traffic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light)** 🔥 | `C++` | **NEWEST!** Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing, Web Serial te... | `2026-12-16` |
+| 🥇 | **[`arduino-traffic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light)** ✨ | `C++` | **NEWEST!** Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing, Web Serial te... | `2026-12-16` |
 | 🥈 | **[`installow-bunny-guard`](https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard)** | `Kotlin` | Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts counter,... | `2026-12-07` |
 | 🥉 | **[`invisible-meeting-cam`](https://github.com/ranveeramilkanthwar-cyber/invisible-meeting-cam)** | `JavaScript` | DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Meet, Teams, and Windows... | `2026-12-07` |
 | `4` | **[`air-mouse`](https://github.com/ranveeramilkanthwar-cyber/air-mouse)** | `Python` | Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics, and Ope... | `2026-12-06` |
@@ -96,7 +96,7 @@
 
 <div align="center">
   <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,nodejs,express,arduino,git,github,linux,figma&perline=10" alt="Tech Stack Icons" />
+    <img src="https://skillicons.dev/icons?i=js,ts,python,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,nodejs,express,arduino,git,github,linux,figma&theme=light&perline=10" alt="Tech Stack Icons" />
   </a>
 </div>
 
