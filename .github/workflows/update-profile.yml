@@ -1,0 +1,39 @@
+name: Auto-Sync Profile & Contribution Brick Breaker
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate profile README, SVGs, and Brick Breaker calendar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+        run: python scripts/generate_profile.py
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "Ranveer Amilkanthwar"
+          git config user.email "ranveeramilkanthwar@gmail.com"
+          git add README.md assets/ docs/calendar-data.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(auto): sync latest repos, daily streak, and Brick Breaker grid"
+            git push
+          fi
