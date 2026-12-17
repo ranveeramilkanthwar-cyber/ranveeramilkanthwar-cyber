@@ -421,13 +421,15 @@ def build_knowledge_model() -> dict:
         "owner": {
             "name": user.get("name") or "Ranveer Amilkanthwar",
             "username": USERNAME,
+            "role": "B.Tech / B.E. Information Technology (IT) Student",
             "location": user.get("location") or "India",
             "email": "ranveeramilkanthwar@gmail.com",
             "githubUrl": user.get("url") or f"https://github.com/{USERNAME}",
             "portfolioUrl": "https://ranveer-portfolio-mocha.vercel.app",
+            "resumeUrl": "https://ranveer-portfolio-mocha.vercel.app/resume",
             "brickBreakerUrl": f"https://{USERNAME}.github.io/{USERNAME}/",
             "bio": (
-                "Ranveer Amilkanthwar is a Creative Developer & UI Engineer from India building "
+                "Ranveer Amilkanthwar is an Information Technology (B.Tech / B.E. IT) Student and Creative Developer from India building "
                 "AI & computer-vision tools, Three.js 3D browser games, full-stack React/Next.js apps, "
                 "mobile Kotlin apps, and Arduino/IIoT hardware with live web telemetry dashboards."
             ),

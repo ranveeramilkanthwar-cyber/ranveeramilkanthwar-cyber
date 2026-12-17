@@ -179,7 +179,7 @@ def write_hero_svg(stats: dict) -> None:
     <circle cx="20" cy="15" r="5" fill="#10b981">
       <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">CREATIVE DEV · AI · 3D · IOT</text>
+    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">IT STUDENT · AI · 3D · IOT</text>
   </g>
 
   <text x="600" y="124" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="900" text-anchor="middle" letter-spacing="-1">
@@ -187,7 +187,7 @@ def write_hero_svg(stats: dict) -> None:
   </text>
 
   <text x="600" y="159" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
-    Crafting lovable AI tools, WebGL 3D games, and real Arduino IoT hardware from zero to launch.
+    B.Tech / B.E. IT Student building AI vision tools, WebGL 3D games, &amp; Arduino IoT systems.
   </text>
 
   <g transform="translate(260, 182)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
@@ -726,10 +726,14 @@ def build_newest_repos_table(stats: dict) -> str:
 
 def update_readme(stats: dict) -> None:
     repo_count = stats["repo_count"]
+    total_commits = stats.get("total_commits", stats["total"])
+    total_contribs = stats["total"]
+    longest_streak = stats["longest_streak"]
+    synced_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     table_block = build_newest_repos_table(stats)
     readme = f"""<div align="center">
   <a href="https://ranveer-portfolio-mocha.vercel.app">
-    <img src="assets/hero-banner.svg" alt="Hey, I'm Ranveer — Creative Developer, AI & 3D Game Engineer" width="100%" />
+    <img src="assets/hero-banner.svg" alt="Hey, I'm Ranveer — IT Student, AI, 3D WebGL & IoT Engineer" width="100%" />
   </a>
 </div>
 
@@ -738,6 +742,9 @@ def update_readme(stats: dict) -> None:
 <div align="center">
   <a href="https://ranveer-portfolio-mocha.vercel.app">
     <img src="https://img.shields.io/badge/🌐_Portfolio-Live_Site-0891b2?style=for-the-badge&logo=vercel&logoColor=white&labelColor=e8fbfa" alt="Portfolio" />
+  </a>
+  <a href="https://ranveer-portfolio-mocha.vercel.app/resume">
+    <img src="https://img.shields.io/badge/🎓_IT_Resume-View_%26_PDF-8b5cf6?style=for-the-badge&labelColor=f5f3ff" alt="IT Student Resume" />
   </a>
   <a href="https://ranveeramilkanthwar-cyber.github.io/ranveeramilkanthwar-cyber/">
     <img src="https://img.shields.io/badge/🧱_Brick_Breaker-Play_On_Screen-ec4899?style=for-the-badge&logo=gamepad&logoColor=white&labelColor=fdf2f8" alt="Play Brick Breaker" />
@@ -755,6 +762,18 @@ def update_readme(stats: dict) -> None:
     <img src="https://img.shields.io/badge/✉️_Email-Say_Hello-f43f5e?style=for-the-badge&logo=gmail&logoColor=white&labelColor=fff1f2" alt="Email" />
   </a>
 </div>
+
+<br />
+
+### 🎓 IT Student Profile &amp; Live Resume Snapshot
+
+| Focus | Details |
+| :--- | :--- |
+| **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
+| **Live Proof Metrics** | **`{repo_count}` Public Repos** · **`{total_commits}` Commits** · **`{total_contribs}` Contributions** · **`{longest_streak}d` Longest Streak** |
+| **Core Stack** | `Python`, `JavaScript/TypeScript`, `Next.js`, `React`, `Three.js`, `MediaPipe / YOLOv11`, `Kotlin`, `Arduino / Web Serial` |
+| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `{synced_utc}` |
+| **Full Interactive CV** | **[Open Printable / ATS IT Student Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** |
 
 <br />
 

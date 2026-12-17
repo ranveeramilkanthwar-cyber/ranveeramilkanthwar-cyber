@@ -217,6 +217,15 @@
       };
     }
 
+    if (/(resume|cv|education|student|college|degree|study|btech|b\.tech|internship|hire)/.test(q)) {
+      return {
+        mood: "happy",
+        label: "🎓 IT Student Resume",
+        html: `<b>${o.name}</b> is a B.Tech / B.E. Information Technology (IT) student in India (${model.stats.totalRepos} repos, ${model.stats.totalCommits || model.stats.totalContributions} commits). Open his live printable CV at <a href="https://ranveer-portfolio-mocha.vercel.app/resume" target="_blank">/resume</a>!`,
+        plain: `${o.name} is a B.Tech or B.E. Information Technology student in India with ${model.stats.totalRepos} public repos. View his resume on the portfolio /resume page.`,
+      };
+    }
+
     // 4. General questions about Ranveer, skills, contact, stats, portfolio
     if (/(ranv[ei]+r|रणवीर|रणबीर|रनवीर|प्रोजेक्ट|प्रकल्प|कौशल्य|who is|about you|who are you|your creator|skills|tech|stack|contact|email|portfolio|india|streak|contributions|repos|projects|work)/.test(q)) {
       if (/(contact|email|hire|reach)/.test(q)) {
@@ -397,8 +406,28 @@
   });
 
   async function init() {
-    const res = await fetch("knowledge_model.json");
-    model = await res.json();
+    const [res, liveRes] = await Promise.allSettled([
+      fetch("knowledge_model.json"),
+      fetch("https://ranveer-portfolio-mocha.vercel.app/api/github", { cache: "no-store" }),
+    ]);
+    if (res.status !== "fulfilled" || !res.value.ok) return;
+    model = await res.value.json();
+    if (liveRes.status === "fulfilled" && liveRes.value.ok) {
+      try {
+        const live = await liveRes.value.json();
+        if (live?.repos?.length) {
+          const prevMap = new Map(model.repos.map((r) => [r.name, r]));
+          model.repos = live.repos.map((lr) => ({
+            ...prevMap.get(lr.name),
+            ...lr,
+            highlights: prevMap.get(lr.name)?.highlights || lr.summary,
+            keywords: prevMap.get(lr.name)?.keywords || [lr.language?.toLowerCase() || "code"],
+            previewImage: lr.preview ? lr.preview.replace(/^\//, "") : (prevMap.get(lr.name)?.previewImage || ""),
+          }));
+          model.stats = { ...model.stats, ...live.stats };
+        }
+      } catch {}
+    }
     for (const l of model.languages) {
       const opt = document.createElement("option");
       opt.value = l.code;

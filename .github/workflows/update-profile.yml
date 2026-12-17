@@ -9,7 +9,7 @@ on:
       - "docs/calendar-data.json"
       - "docs/knowledge_model.json"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 */6 * * *"
   repository_dispatch:
     types: [repo-updated, profile-sync]
   workflow_dispatch:
