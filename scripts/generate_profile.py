@@ -53,6 +53,13 @@ def fetch_live_github_data(login: str) -> tuple[dict, list[dict], int]:
             pushedAt
             isFork
             primaryLanguage { name }
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 1) { totalCount }
+                }
+              }
+            }
           }
         }
         contributionsCollection {
@@ -107,9 +114,14 @@ def compute_stats(cal: dict, repos: list[dict], total_repos: int) -> dict:
 
     non_profile_repos = [r for r in repos if r["name"].lower() != USERNAME.lower() and not r.get("isFork")]
     newest = non_profile_repos[0] if non_profile_repos else {"name": USERNAME, "createdAt": ""}
+    total_commits = sum(
+        int((((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("totalCount") or 0)
+        for r in repos if not r.get("isFork")
+    )
 
     return {
         "total": cal["totalContributions"],
+        "total_commits": total_commits,
         "active_days": sum(1 for d in days if d["contributionCount"] > 0),
         "longest_streak": longest,
         "current_streak": curr_streak,
@@ -322,6 +334,7 @@ def write_stats_svg(stats: dict) -> None:
     best_date = stats["best_day"]["date"]
     active = stats["active_days"]
     repo_count = stats["repo_count"]
+    total_commits = stats.get("total_commits", total)
     lang_counts = stats["lang_counts"]
     newest = stats["newest_repo"]
     newest_name = newest["name"]
@@ -397,7 +410,7 @@ def write_stats_svg(stats: dict) -> None:
     <text x="22" y="34" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">SHIPPED PROJECTS</text>
     <text x="22" y="92" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="900">{repo_count}</text>
     <text x="98" y="85" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="900">PUBLIC REPOS</text>
-    <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">AI · 3D Games · Web · Hardware</text>
+    <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">{total_commits} Commits · AI · 3D · IoT</text>
     <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.86" stroke="#ddd6fe"/>
     <text x="140" y="157" fill="#6d28d9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">🚀 Newest Repo Shown First</text>
   </g>
@@ -692,11 +705,13 @@ def build_newest_repos_table(stats: dict) -> str:
         if len(desc) > 88:
             desc = desc[:85].rstrip() + "..."
         created = r["createdAt"][:10]
+        commits = int((((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("totalCount") or 0)
         preview_link = f"[🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview={name})"
         live = f" · [🚀 Live]({r['homepageUrl']})" if r.get("homepageUrl") else ""
         badge = " ✨" if idx == 0 else ""
         prefix = "**NEWEST!** " if idx == 0 else ""
-        rows.append(f"| {rank} | **[`{name}`]({url})**{badge} | `{lang}` | {prefix}{desc} | {preview_link}{live} | `{created}` |")
+        c_tag = f" `{commits}c`" if commits else ""
+        rows.append(f"| {rank} | **[`{name}`]({url})**{badge}{c_tag} | `{lang}` | {prefix}{desc} | {preview_link}{live} | `{created}` |")
 
     return (
         "<!-- NEWEST-REPOS:START -->\n"
@@ -833,6 +848,8 @@ def update_readme(stats: dict) -> None:
 
 def main() -> None:
     cal, repos, total_repos = fetch_live_github_data(USERNAME)
+    DOCS.mkdir(parents=True, exist_ok=True)
+    ASSETS.mkdir(parents=True, exist_ok=True)
     (DOCS / "calendar-data.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
     stats = compute_stats(cal, repos, total_repos)
     write_hero_svg(stats)

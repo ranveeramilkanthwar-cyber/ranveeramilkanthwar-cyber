@@ -2,7 +2,24 @@ import json
 import os
 import subprocess
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from automate_github_pages import verify_live_page
+except ImportError:
+    def verify_live_page(url: str) -> tuple[bool, str]:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 RanveerSync"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                body = resp.read(32768).decode("utf-8", errors="ignore")
+                if "/src/main." in body or "/src/index." in body or "./index.tsx" in body:
+                    return False, "UNBUILT_SRC"
+                return 200 <= resp.status < 400, f"HTTP {resp.status}"
+        except Exception:
+            return False, "ERR"
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "ranveeramilkanthwar-cyber")
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,7 +28,7 @@ if (ROOT / "docs" / "index.html").exists():
     OUT_FILES.append(ROOT / "docs" / "knowledge_model.json")
 if (ROOT / "src" / "data").exists():
     OUT_FILES.append(ROOT / "src" / "data" / "knowledge_model.json")
-PORTFOLIO_DATA = Path("M:/RanveerPortfolio/src/data/knowledge_model.json")
+PORTFOLIO_DATA = ROOT.parent / "RanveerPortfolio GD" / "src" / "data" / "knowledge_model.json"
 if PORTFOLIO_DATA.parent.exists() and PORTFOLIO_DATA not in OUT_FILES:
     OUT_FILES.append(PORTFOLIO_DATA)
 
@@ -269,6 +286,13 @@ def build_knowledge_model() -> dict:
             stargazerCount
             primaryLanguage { name }
             repositoryTopics(first: 8) { nodes { topic { name } } }
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 1) { totalCount }
+                }
+              }
+            }
           }
         }
         contributionsCollection {
@@ -317,9 +341,9 @@ def build_knowledge_model() -> dict:
         "passkeys": "dashboards/passkeys/index.html",
     }
     PREVIEWS_DIR = ROOT / "docs" / "previews"
-    PORTFOLIO_PREVIEWS = Path("M:/RanveerPortfolio/public/previews")
+    PORTFOLIO_PREVIEWS = ROOT / "public" / "previews"
 
-    # Query REST repos once to inspect has_pages accurately (zero per-repo calls!)
+    # Query REST repos once & verify Pages URLs in parallel
     pages_enabled = set()
     try:
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -333,15 +357,17 @@ def build_knowledge_model() -> dict:
         else:
             raw_rest = subprocess.check_output(["gh", "api", f"users/{USERNAME}/repos?per_page=100&type=owner"], text=True, encoding="utf-8")
             rest_repos = json.loads(raw_rest)
-        for rr in rest_repos:
-            if rr.get("has_pages"):
-                pages_enabled.add(rr["name"])
+        cands = [rr["name"] for rr in rest_repos if rr.get("has_pages") and not rr.get("private")]
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            checks = ex.map(
+                lambda n: n if (n == USERNAME or verify_live_page(f"https://{USERNAME}.github.io/{n}/")[0]) else None,
+                cands,
+            )
+            pages_enabled = {n for n in checks if n}
     except Exception:
         pass
 
-    # Filter out 404 or placeholder links while preferring verified live deployments
-    KNOWN_404_PAGES = {"sheetflow-pro", "ai-portfolio-hub", "CyberRun-Game", "Word-image"}
-
+    total_commits = 0
     for r in user["repositories"]["nodes"]:
         if r.get("isFork"):
             continue
@@ -360,16 +386,18 @@ def build_knowledge_model() -> dict:
             *fact.get("keywords", []),
         })
         hp = (r.get("homepageUrl") or "").strip()
-        if hp and any(bad in hp for bad in KNOWN_404_PAGES):
-            hp = ""
-        if not hp and name in pages_enabled and name not in KNOWN_404_PAGES:
+        if not hp and name in pages_enabled:
             hp = f"https://{USERNAME}.github.io/{name}/"
+        if hp and "github.io" in hp and name != USERNAME and name not in pages_enabled:
+            hp = ""
         if name == USERNAME:
             hp = f"https://{USERNAME}.github.io/{USERNAME}/"
 
         dash_url = BUNDLED_DASHBOARDS.get(name, "")
         has_preview_img = (PREVIEWS_DIR / f"{name}.png").exists() or (PORTFOLIO_PREVIEWS / f"{name}.png").exists()
         preview_img = f"previews/{name}.png" if has_preview_img else ""
+        repo_commits = int((((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("totalCount") or 0)
+        total_commits += repo_commits
 
         repo_records.append({
             "name": name,
@@ -381,6 +409,7 @@ def build_knowledge_model() -> dict:
             "createdAt": r["createdAt"][:10],
             "pushedAt": r["pushedAt"][:10],
             "stars": r.get("stargazerCount", 0),
+            "commits": repo_commits,
             "description": desc or highlights,
             "highlights": highlights,
             "topics": topics,
@@ -409,7 +438,8 @@ def build_knowledge_model() -> dict:
             ],
         },
         "stats": {
-            "totalRepos": user["repositories"]["totalCount"],
+            "totalRepos": len(repo_records),
+            "totalCommits": total_commits,
             "totalContributions": cal["totalContributions"],
             "activeDays": sum(1 for d in days if d["contributionCount"] > 0),
             "currentStreak": curr_streak,

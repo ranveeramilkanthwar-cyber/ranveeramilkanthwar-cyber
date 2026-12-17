@@ -1,8 +1,17 @@
 name: Auto-Sync Profile & Contribution Brick Breaker
 
 on:
+  push:
+    branches: ["master"]
+    paths-ignore:
+      - "README.md"
+      - "assets/**"
+      - "docs/calendar-data.json"
+      - "docs/knowledge_model.json"
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/15 * * * *"
+  repository_dispatch:
+    types: [repo-updated, profile-sync]
   workflow_dispatch:
 
 permissions:
@@ -20,22 +29,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate AI model, profile README, SVGs, and Brick Breaker calendar
+      - name: Regenerate AI model, profile README, SVGs, and Brick Breaker calendar in parallel
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
         run: |
-          python scripts/build_ai_model.py
-          python scripts/generate_profile.py
+          python scripts/build_ai_model.py & p1=$!
+          python scripts/generate_profile.py & p2=$!
+          wait $p1 && wait $p2
 
       - name: Commit and push if updated
         run: |
-          git config user.name "Ranveer Amilkanthwar"
-          git config user.email "ranveeramilkanthwar@gmail.com"
+          git config user.name "ranveeramilkanthwar-cyber"
+          git config user.email "253203581+ranveeramilkanthwar-cyber@users.noreply.github.com"
           git add README.md assets/ docs/calendar-data.json docs/knowledge_model.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(auto): sync latest repos, daily streak, and Brick Breaker grid"
+            git commit -m "chore(auto): sync latest repos, commits, daily streak, and Brick Breaker grid"
             git push
           fi
