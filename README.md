@@ -37,9 +37,9 @@
 | Focus | Details |
 | :--- | :--- |
 | **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
-| **Live Proof Metrics** | **`65` Public Repos** · **`1558` Commits** · **`1015` Contributions** · **`8d` Longest Streak** |
+| **Live Proof Metrics** | **`65` Public Repos** · **`1559` Commits** · **`1016` Contributions** · **`8d` Longest Streak** |
 | **Core Stack** | `Python`, `JavaScript/TypeScript`, `Next.js`, `React`, `Three.js`, `MediaPipe / YOLOv11`, `Kotlin`, `Arduino / Web Serial` |
-| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-17 02:50 UTC` |
+| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-17 12:18 UTC` |
 | **Full Interactive CV** | **[Open Printable / ATS IT Student Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** |
 
 <br />
@@ -113,7 +113,7 @@
 | # | Repository | Stack | Highlights | Preview & Live | Launched |
 | :-: | :--- | :--- | :--- | :--- | :-: |
 | 🥇 | **[`photo-to-word-full-stencil-image`](https://github.com/ranveeramilkanthwar-cyber/photo-to-word-full-stencil-image)** ✨ `24c` | `TypeScript` | **NEWEST!** LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vec... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=photo-to-word-full-stencil-image) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/photo-to-word-full-stencil-image/) | `2026-12-17` |
-| 🥈 | **[`arduino-street-automatic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-street-automatic-light)** `13c` | `C++` | Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) wi... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-street-automatic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-street-automatic-light/) | `2026-12-17` |
+| 🥈 | **[`arduino-street-automatic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-street-automatic-light)** `13c` | `CSS` | Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) wi... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-street-automatic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-street-automatic-light/) | `2026-12-17` |
 | 🥉 | **[`ppl-tracker-iot`](https://github.com/ranveeramilkanthwar-cyber/ppl-tracker-iot)** `37c` | `Python` | Cyber-Hub Offline AI People Tracker, Dual-LED Gesture & Touch Sensor IoT Automation (... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=ppl-tracker-iot) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/ppl-tracker-iot/) | `2026-12-16` |
 | `4` | **[`air-write`](https://github.com/ranveeramilkanthwar-cyber/air-write)** `26c` | `Python` | AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog,... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-write) | `2026-12-16` |
 | `5` | **[`arduino-traffic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light)** `13c` | `CSS` | Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing, Web Se... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-traffic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-traffic-light/) | `2026-12-16` |
