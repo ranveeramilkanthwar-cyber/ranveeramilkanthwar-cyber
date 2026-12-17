@@ -220,9 +220,9 @@
     if (/(resume|cv|education|student|college|degree|study|btech|b\.tech|internship|hire)/.test(q)) {
       return {
         mood: "happy",
-        label: "🎓 IT Student Resume",
-        html: `<b>${o.name}</b> is a B.Tech / B.E. Information Technology (IT) student in India (${model.stats.totalRepos} repos, ${model.stats.totalCommits || model.stats.totalContributions} commits). Open his live printable CV at <a href="https://ranveer-portfolio-mocha.vercel.app/resume" target="_blank">/resume</a>!`,
-        plain: `${o.name} is a B.Tech or B.E. Information Technology student in India with ${model.stats.totalRepos} public repos. View his resume on the portfolio /resume page.`,
+        label: "ATS Technical Resume",
+        html: `<b>${o.name}</b> is a B.Tech / B.E. Information Technology (IT) student in India. View or download his plain single-column ATS resume at <a href="https://ranveer-portfolio-mocha.vercel.app/resume" target="_blank">/resume</a>.`,
+        plain: `${o.name} is a B.Tech or B.E. Information Technology student in India. View his clean ATS resume on the portfolio /resume page.`,
       };
     }
 

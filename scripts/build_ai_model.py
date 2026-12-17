@@ -179,7 +179,33 @@ LANGUAGES_36 = [
      "placeholder": "Запитайте про Ранвіра або його проєкти..."},
 ]
 
+CURATED_IMPORTANT_REPOS = {
+    "brinkpad-windows-touchpad",
+    "photo-to-word-full-stencil-image",
+    "arduino-street-automatic-light",
+    "ppl-tracker-iot",
+    "arduino-traffic-light",
+    "invisible-meeting-cam",
+    "kinetic-drop-camera-game",
+    "3d-battel-game",
+    "CyberRun-Game",
+    "sheetflow-pro",
+    "Foody-5",
+    "india-km-guess-game",
+    "Trio-ai",
+    "wealthosco",
+    "travel-suggest",
+    "air-write",
+    "air-mouse",
+    "installow-bunny-guard",
+    "smart-night-light-iiot",
+}
+
 DETAILED_FACTS = {
+    "brinkpad-windows-touchpad": {
+        "highlights": "Windows 10/11 Precision Touchpad edge and corner gesture controller built in C# 12 (.NET 8) and WPF, turning trackpad edges and corners into volume, brightness, keyboard backlight, relative media seek/track skip, and custom shortcut controls with glowing overlays.",
+        "keywords": ["brinkpad", "touchpad", "windows", "wpf", "csharp", "dotnet", "gestures", "precision", "hud"],
+    },
     "arduino-traffic-light": {
         "highlights": "5-phase ATmega328P Arduino Uno controller (Pins D8 Red, D10 Yellow, D12 Green with 220-330 ohm resistors), zero dark-gap transitions, 11.5s cycle, 9600 baud Web Serial telemetry dashboard, wiring schematic, and timing waveform.",
         "keywords": ["traffic", "light", "arduino", "uno", "led", "signal", "d8", "d10", "d12", "serial", "wiring", "latest", "newest"],
@@ -372,6 +398,8 @@ def build_knowledge_model() -> dict:
         if r.get("isFork"):
             continue
         name = r["name"]
+        if name not in CURATED_IMPORTANT_REPOS:
+            continue
         lang = r["primaryLanguage"]["name"] if r.get("primaryLanguage") else "Web"
         if r.get("primaryLanguage"):
             lang_counts[lang] = lang_counts.get(lang, 0) + 1
@@ -429,12 +457,12 @@ def build_knowledge_model() -> dict:
             "resumeUrl": "https://ranveer-portfolio-mocha.vercel.app/resume",
             "brickBreakerUrl": f"https://{USERNAME}.github.io/{USERNAME}/",
             "bio": (
-                "Ranveer Amilkanthwar is an Information Technology (B.Tech / B.E. IT) Student and Creative Developer from India building "
-                "AI & computer-vision tools, Three.js 3D browser games, full-stack React/Next.js apps, "
+                "Ranveer Amilkanthwar is an Information Technology (B.Tech / B.E. IT) Student and Software Developer from India building "
+                "Windows desktop utilities (C#/WPF), AI & computer-vision tools, Three.js 3D browser games, full-stack React/Next.js apps, "
                 "mobile Kotlin apps, and Arduino/IIoT hardware with live web telemetry dashboards."
             ),
             "skills": [
-                "JavaScript", "TypeScript", "Python", "C++", "Kotlin", "HTML/CSS",
+                "C#", ".NET 8 / WPF", "JavaScript", "TypeScript", "Python", "C++", "Kotlin", "HTML/CSS",
                 "React", "Next.js", "Three.js", "Tailwind CSS", "Vite", "Node.js",
                 "Arduino Uno (ATmega328P)", "Web Serial API", "OpenVINO", "DirectML", "MediaPipe"
             ],

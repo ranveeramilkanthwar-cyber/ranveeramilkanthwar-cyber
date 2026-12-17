@@ -15,6 +15,28 @@ DOCS.mkdir(parents=True, exist_ok=True)
 
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+CURATED_IMPORTANT_REPOS = {
+    "brinkpad-windows-touchpad",
+    "photo-to-word-full-stencil-image",
+    "arduino-street-automatic-light",
+    "ppl-tracker-iot",
+    "arduino-traffic-light",
+    "invisible-meeting-cam",
+    "kinetic-drop-camera-game",
+    "3d-battel-game",
+    "CyberRun-Game",
+    "sheetflow-pro",
+    "Foody-5",
+    "india-km-guess-game",
+    "Trio-ai",
+    "wealthosco",
+    "travel-suggest",
+    "air-write",
+    "air-mouse",
+    "installow-bunny-guard",
+    "smart-night-light-iiot",
+}
+
 
 def github_graphql(query: str, variables: dict) -> dict:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -112,7 +134,12 @@ def compute_stats(cal: dict, repos: list[dict], total_repos: int) -> dict:
             lang_map[lang] = lang_map.get(lang, 0) + 1
     lang_counts = sorted(lang_map.items(), key=lambda x: x[1], reverse=True)
 
-    non_profile_repos = [r for r in repos if r["name"].lower() != USERNAME.lower() and not r.get("isFork")]
+    non_profile_repos = [
+        r for r in repos
+        if r["name"].lower() != USERNAME.lower()
+        and not r.get("isFork")
+        and r["name"] in CURATED_IMPORTANT_REPOS
+    ]
     newest = non_profile_repos[0] if non_profile_repos else {"name": USERNAME, "createdAt": ""}
     total_commits = sum(
         int((((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("totalCount") or 0)
@@ -771,9 +798,9 @@ def update_readme(stats: dict) -> None:
 | :--- | :--- |
 | **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
 | **Live Proof Metrics** | **`{repo_count}` Public Repos** · **`{total_commits}` Commits** · **`{total_contribs}` Contributions** · **`{longest_streak}d` Longest Streak** |
-| **Core Stack** | `Python`, `JavaScript/TypeScript`, `Next.js`, `React`, `Three.js`, `MediaPipe / YOLOv11`, `Kotlin`, `Arduino / Web Serial` |
+| **Core Stack** | `TypeScript`, `JavaScript`, `Python`, `C# / .NET`, `C++ / Arduino`, `Next.js`, `React`, `Three.js`, `YOLOv11 / DirectML`, `Kotlin` |
 | **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `{synced_utc}` |
-| **Full Interactive CV** | **[Open Printable / ATS IT Student Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** |
+| **ATS Tech Resume** | **[Clean ATS Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** · **[Markdown ATS CV](docs/RESUME.md)** |
 
 <br />
 
@@ -852,7 +879,7 @@ def update_readme(stats: dict) -> None:
 
 <div align="center">
   <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,nodejs,express,arduino,git,github,linux,figma&theme=light&perline=10" alt="Tech Stack Icons" />
+    <img src="https://skillicons.dev/icons?i=js,ts,python,cs,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,dotnet,arduino,git,github,linux&theme=light&perline=9" alt="Tech Stack Icons" />
   </a>
 </div>
 
