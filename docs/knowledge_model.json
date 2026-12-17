@@ -31,8 +31,8 @@
   },
   "stats": {
     "totalRepos": 64,
-    "totalCommits": 1546,
-    "totalContributions": 1003,
+    "totalCommits": 1550,
+    "totalContributions": 1007,
     "activeDays": 50,
     "currentStreak": 2,
     "longestStreak": 8,
@@ -403,47 +403,47 @@
     {
       "name": "photo-to-word-full-stencil-image",
       "url": "https://github.com/ranveeramilkanthwar-cyber/photo-to-word-full-stencil-image",
-      "homepage": "",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/photo-to-word-full-stencil-image/",
       "dashboardUrl": "",
       "previewImage": "",
       "language": "TypeScript",
       "createdAt": "2026-12-17",
       "pushedAt": "2026-12-17",
       "stars": 0,
-      "commits": 23,
+      "commits": 24,
       "description": "LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text)",
       "highlights": "LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text)",
       "topics": [],
       "keywords": [
-        "stencil",
+        "word",
         "image",
         "typescript",
+        "full",
         "photo",
         "to",
-        "full",
-        "word"
+        "stencil"
       ]
     },
     {
       "name": "arduino-street-automatic-light",
       "url": "https://github.com/ranveeramilkanthwar-cyber/arduino-street-automatic-light",
-      "homepage": "",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/arduino-street-automatic-light/",
       "dashboardUrl": "",
       "previewImage": "",
       "language": "C++",
       "createdAt": "2026-12-17",
       "pushedAt": "2026-12-17",
       "stars": 0,
-      "commits": 12,
+      "commits": 13,
       "description": "Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) with Interactive Web Serial Dashboard",
       "highlights": "Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) with Interactive Web Serial Dashboard",
       "topics": [],
       "keywords": [
-        "light",
-        "c++",
-        "automatic",
+        "street",
         "arduino",
-        "street"
+        "c++",
+        "light",
+        "automatic"
       ]
     },
     {
@@ -461,10 +461,10 @@
       "highlights": "Cyber-Hub Offline AI People Tracker, Dual-LED Gesture & Touch Sensor IoT Automation (YOLOv11 + Arduino Uno)",
       "topics": [],
       "keywords": [
+        "tracker",
         "python",
-        "ppl",
         "iot",
-        "tracker"
+        "ppl"
       ]
     },
     {
@@ -482,9 +482,9 @@
       "highlights": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
       "topics": [],
       "keywords": [
+        "write",
         "python",
-        "air",
-        "write"
+        "air"
       ]
     },
     {
@@ -502,20 +502,20 @@
       "highlights": "5-phase ATmega328P Arduino Uno controller (Pins D8 Red, D10 Yellow, D12 Green with 220-330 ohm resistors), zero dark-gap transitions, 11.5s cycle, 9600 baud Web Serial telemetry dashboard, wiring schematic, and timing waveform.",
       "topics": [],
       "keywords": [
-        "d8",
-        "d12",
         "signal",
-        "css",
-        "light",
-        "newest",
-        "d10",
-        "led",
-        "uno",
-        "arduino",
+        "d12",
+        "d8",
         "wiring",
+        "newest",
+        "uno",
         "traffic",
-        "serial",
-        "latest"
+        "latest",
+        "arduino",
+        "css",
+        "led",
+        "d10",
+        "light",
+        "serial"
       ]
     },
     {
@@ -533,17 +533,17 @@
       "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
       "topics": [],
       "keywords": [
-        "instagram",
+        "installow",
+        "chrome",
+        "android",
+        "mascot",
+        "break",
         "guard",
         "guardian",
-        "mascot",
         "extension",
-        "kotlin",
-        "chrome",
-        "break",
         "bunny",
-        "android",
-        "installow"
+        "instagram",
+        "kotlin"
       ]
     },
     {
@@ -561,18 +561,18 @@
       "highlights": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Google Meet, Microsoft Teams, and Windows Camera.",
       "topics": [],
       "keywords": [
-        "meeting",
+        "javascript",
         "camera",
         "directml",
         "cam",
+        "meet",
+        "meeting",
+        "invisible",
         "pinch",
+        "virtual",
         "teams",
         "vanish",
-        "zoom",
-        "javascript",
-        "meet",
-        "virtual",
-        "invisible"
+        "zoom"
       ]
     },
     {
@@ -590,16 +590,16 @@
       "highlights": "Real-time webcam Air Mouse with two-hand whole-palm gestures, 120 Hz spring physics cursor smoothing, and Intel OpenVINO GPU acceleration.",
       "topics": [],
       "keywords": [
-        "cursor",
-        "air",
-        "palm",
+        "mouse",
         "python",
+        "120hz",
+        "cursor",
+        "gesture",
         "hand",
         "webcam",
+        "palm",
         "openvino",
-        "120hz",
-        "gesture",
-        "mouse"
+        "air"
       ]
     },
     {
@@ -617,14 +617,14 @@
       "highlights": "Real-time webcam pinch-line physics arcade game built with JavaScript and MediaPipe HandLandmarker.",
       "topics": [],
       "keywords": [
-        "camera",
-        "pinch",
-        "arcade",
-        "kinetic",
-        "game",
         "javascript",
-        "handlandmarker",
+        "camera",
         "drop",
+        "kinetic",
+        "handlandmarker",
+        "pinch",
+        "game",
+        "arcade",
         "mediapipe"
       ]
     },
@@ -643,17 +643,17 @@
       "highlights": "Modular Arduino Uno Smart Night Light using a 3-leg LDR light sensor, HC-SR501 PIR motion sensor, and safe 3V dual LEDs without external resistors.",
       "topics": [],
       "keywords": [
-        "sensor",
-        "hc-sr501",
-        "light",
-        "c++",
-        "smart",
-        "ldr",
-        "arduino",
-        "night",
-        "pir",
         "motion",
-        "iiot"
+        "night",
+        "ldr",
+        "smart",
+        "hc-sr501",
+        "arduino",
+        "c++",
+        "iiot",
+        "light",
+        "pir",
+        "sensor"
       ]
     },
     {
@@ -671,8 +671,8 @@
       "highlights": "Route-share- built with Web.",
       "topics": [],
       "keywords": [
-        "web",
         "route",
+        "web",
         "share"
       ]
     },
@@ -691,15 +691,15 @@
       "highlights": "Offline fast AI USB hardware passkey assistant and mobile vault companion generating unique 4-digit security codes.",
       "topics": [],
       "keywords": [
-        "security",
-        "python",
-        "4-digit",
         "vault",
-        "passkey",
+        "python",
         "usb",
+        "security",
+        "hardware",
         "auth",
+        "4-digit",
         "passkeys",
-        "hardware"
+        "passkey"
       ]
     },
     {
@@ -717,15 +717,15 @@
       "highlights": "100% offline AI person tracker with autonomous pan servo control and an IoT room telemetry HUD.",
       "topics": [],
       "keywords": [
-        "servo",
-        "python",
-        "tracker",
-        "hud",
-        "cyber",
-        "iot",
-        "hub",
         "person",
-        "offline"
+        "python",
+        "cyber",
+        "offline",
+        "tracker",
+        "hub",
+        "iot",
+        "hud",
+        "servo"
       ]
     },
     {
@@ -743,15 +743,15 @@
       "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
       "topics": [],
       "keywords": [
-        "distance",
         "india",
-        "typescript",
-        "guess",
-        "atlas",
-        "game",
         "quiz",
+        "distance",
+        "atlas",
+        "map",
         "km",
-        "map"
+        "game",
+        "guess",
+        "typescript"
       ]
     },
     {
@@ -769,10 +769,10 @@
       "highlights": "India Atlas - Minimalist Distance Cartography & KM Guessing Game with Leaflet Map and Physics",
       "topics": [],
       "keywords": [
-        "quiz",
-        "india",
         "atlas",
-        "typescript"
+        "quiz",
+        "typescript",
+        "india"
       ]
     },
     {
@@ -790,14 +790,14 @@
       "highlights": "6-agent AI civic grievance officer supporting Marathi, Hindi, English, and more — enforces policy, groups duplicates, predicts delays, and keeps humans in control.",
       "topics": [],
       "keywords": [
-        "nivaran",
-        "hindi",
-        "grievance",
-        "agents",
-        "marathi",
         "civic",
+        "agents",
+        "nivaran",
+        "grievance",
+        "web",
+        "marathi",
         "newnivaran",
-        "web"
+        "hindi"
       ]
     },
     {
@@ -815,9 +815,9 @@
       "highlights": "abot travel and its multi supplier optimisation",
       "topics": [],
       "keywords": [
-        "suggest",
         "travel",
-        "typescript"
+        "typescript",
+        "suggest"
       ]
     },
     {
@@ -836,8 +836,8 @@
       "topics": [],
       "keywords": [
         "chechno",
-        "phone",
-        "html"
+        "html",
+        "phone"
       ]
     },
     {
@@ -874,14 +874,14 @@
       "highlights": "Production-grade offline-first personal finance web & mobile PWA with spreadsheet sync.",
       "topics": [],
       "keywords": [
-        "pwa",
-        "pro",
-        "sheetflow",
+        "budget",
         "css",
         "finance",
+        "pwa",
+        "sheetflow",
+        "spreadsheet",
         "money",
-        "budget",
-        "spreadsheet"
+        "pro"
       ]
     },
     {
@@ -899,9 +899,9 @@
       "highlights": "BOTOSI-6 built with Web.",
       "topics": [],
       "keywords": [
-        "botosi",
         "6",
-        "web"
+        "web",
+        "botosi"
       ]
     },
     {
@@ -933,19 +933,19 @@
       "previewImage": "",
       "language": "JavaScript",
       "createdAt": "2026-10-08",
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-17",
       "stars": 0,
-      "commits": 26,
+      "commits": 27,
       "description": "Ranveer's live Glassmorphism & Claymorphism developer portfolio deployed on Vercel with auto-synced GitHub projects, embedded interactive dashboards, small popup app previews, and the 36-language Bunny AI assistant.",
       "highlights": "Ranveer's live Glassmorphism & Claymorphism developer portfolio deployed on Vercel with auto-synced GitHub projects, embedded interactive dashboards, small popup app previews, and the 36-language Bunny AI assistant.",
       "topics": [],
       "keywords": [
-        "portfolio",
-        "website",
         "javascript",
+        "website",
+        "site",
+        "portfolio",
         "ranveerportfolio",
-        "vercel",
-        "site"
+        "vercel"
       ]
     },
     {
@@ -958,21 +958,21 @@
       "createdAt": "2026-10-08",
       "pushedAt": "2026-12-17",
       "stars": 0,
-      "commits": 20,
+      "commits": 21,
       "description": "Ranveer's GitHub profile repository with Python-generated creamy-cyan Contribution Brick Breaker SVG, auto-sync GitHub Actions, and interactive GitHub Pages profile arcade.",
       "highlights": "Ranveer's GitHub profile repository with Python-generated creamy-cyan Contribution Brick Breaker SVG, auto-sync GitHub Actions, and interactive GitHub Pages profile arcade.",
       "topics": [],
       "keywords": [
-        "streak",
-        "profile",
+        "github",
         "python",
-        "readme",
-        "game",
         "cyber",
-        "breaker",
-        "brick",
+        "readme",
         "ranveeramilkanthwar",
-        "github"
+        "brick",
+        "profile",
+        "game",
+        "streak",
+        "breaker"
       ]
     },
     {
@@ -990,13 +990,13 @@
       "highlights": "Fall Guys-style 3D physics obstacle course browser game built with Three.js & Cannon physics.",
       "topics": [],
       "keywords": [
-        "fall guys",
-        "game",
         "javascript",
         "cyberrun",
-        "three.js",
+        "obstacle",
         "3d",
-        "obstacle"
+        "fall guys",
+        "three.js",
+        "game"
       ]
     },
     {
@@ -1035,8 +1035,8 @@
       "topics": [],
       "keywords": [
         "javascript",
-        "final",
-        "cyberrun3d"
+        "cyberrun3d",
+        "final"
       ]
     },
     {
@@ -1073,8 +1073,8 @@
       "highlights": "Foody - Indian Food Label Analyzer AI (FSSAI compliance, ingredients safety, nutrition, OCR)",
       "topics": [],
       "keywords": [
-        "5",
         "foody",
+        "5",
         "python"
       ]
     },
@@ -1093,8 +1093,8 @@
       "highlights": "🧬 Neural Network Visualizer — SVG D3 graph, FastAPI inference API",
       "topics": [],
       "keywords": [
-        "html",
-        "synapse"
+        "synapse",
+        "html"
       ]
     },
     {
@@ -1112,8 +1112,8 @@
       "highlights": "⏳ Time Machine Agency — 4.5B years of history, GSAP, Express.js",
       "topics": [],
       "keywords": [
-        "epoch",
-        "html"
+        "html",
+        "epoch"
       ]
     },
     {
@@ -1169,8 +1169,8 @@
       "highlights": "🔮 Liquid Crystal Product Showcase — CSS morphing, FastAPI, Vue3+Three.js",
       "topics": [],
       "keywords": [
-        "morphic",
-        "html"
+        "html",
+        "morphic"
       ]
     },
     {
@@ -1209,8 +1209,8 @@
       "topics": [],
       "keywords": [
         "the",
-        "forest",
-        "html"
+        "html",
+        "forest"
       ]
     },
     {
@@ -1228,8 +1228,8 @@
       "highlights": "insurance built with HTML.",
       "topics": [],
       "keywords": [
-        "insurance",
-        "html"
+        "html",
+        "insurance"
       ]
     },
     {
@@ -1247,9 +1247,9 @@
       "highlights": "100% Private, Local Multilingual AI Best Friend Companion with English Cognitive Brain, Vector RAG & 3D Interactive Café UI",
       "topics": [],
       "keywords": [
+        "ai",
         "python",
         "bestfriend",
-        "ai",
         "local"
       ]
     },
@@ -1268,13 +1268,13 @@
       "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
       "topics": [],
       "keywords": [
+        "javascript",
         "battel",
+        "3d",
         "arena",
         "game",
-        "battle",
-        "javascript",
         "vercel",
-        "3d"
+        "battle"
       ]
     },
     {
@@ -1312,8 +1312,8 @@
       "highlights": "canteen-menu built with JavaScript.",
       "topics": [],
       "keywords": [
-        "canteen",
         "javascript",
+        "canteen",
         "menu"
       ]
     },
@@ -1333,8 +1333,8 @@
       "topics": [],
       "keywords": [
         "portfolio",
-        "javascript",
         "ai",
+        "javascript",
         "hub"
       ]
     },
@@ -1362,16 +1362,16 @@
         "voice-recognition"
       ],
       "keywords": [
-        "chatbot",
-        "conversational",
-        "ai",
-        "dark-theme",
-        "sketch",
         "javascript",
+        "ai",
+        "voice-recognition",
+        "conversational",
         "multimodal",
+        "chatbot",
+        "dark-theme",
         "hub",
         "conversational-ui",
-        "voice-recognition"
+        "sketch"
       ]
     },
     {
@@ -1398,16 +1398,16 @@
         "javascript"
       ],
       "keywords": [
-        "buddy",
-        "css-generator",
-        "ai",
-        "dark-theme",
         "javascript",
-        "design-system",
-        "canvas",
-        "glassmorphism",
+        "ai",
         "design",
-        "design-tools"
+        "canvas",
+        "css-generator",
+        "dark-theme",
+        "design-system",
+        "design-tools",
+        "buddy",
+        "glassmorphism"
       ]
     },
     {
@@ -1434,18 +1434,18 @@
         "ux"
       ],
       "keywords": [
+        "javascript",
+        "ai",
+        "face-api",
         "css-variables",
-        "emotion-detection",
         "emotion",
+        "dark-theme",
         "real-time",
         "css",
-        "responsive",
-        "face-api",
-        "ai",
-        "dark-theme",
-        "javascript",
         "ux",
-        "theme"
+        "theme",
+        "responsive",
+        "emotion-detection"
       ]
     },
     {
@@ -1472,13 +1472,13 @@
         "web-audio-api"
       ],
       "keywords": [
-        "web-audio-api",
-        "storytelling",
-        "ai",
-        "particle-system",
-        "dark-theme",
         "javascript",
+        "ai",
         "canvas",
+        "storytelling",
+        "dark-theme",
+        "web-audio-api",
+        "particle-system",
         "glassmorphism"
       ]
     },
@@ -1497,9 +1497,9 @@
       "highlights": "tech-showcase built with CSS.",
       "topics": [],
       "keywords": [
-        "tech",
         "css",
-        "showcase"
+        "showcase",
+        "tech"
       ]
     },
     {
@@ -1556,8 +1556,8 @@
       "highlights": "Wonderland built with CSS.",
       "topics": [],
       "keywords": [
-        "wonderland",
-        "css"
+        "css",
+        "wonderland"
       ]
     },
     {
@@ -1575,10 +1575,10 @@
       "highlights": "mobile-antigravity-pc built with Web.",
       "topics": [],
       "keywords": [
-        "pc",
-        "antigravity",
         "mobile",
-        "web"
+        "web",
+        "pc",
+        "antigravity"
       ]
     },
     {
@@ -1596,9 +1596,9 @@
       "highlights": "Study-1 built with HTML.",
       "topics": [],
       "keywords": [
-        "study",
         "1",
-        "html"
+        "html",
+        "study"
       ]
     },
     {
@@ -1616,9 +1616,9 @@
       "highlights": "Trio1-ai built with JavaScript.",
       "topics": [],
       "keywords": [
-        "trio1",
         "javascript",
-        "ai"
+        "ai",
+        "trio1"
       ]
     },
     {
@@ -1636,9 +1636,9 @@
       "highlights": "Trio ai",
       "topics": [],
       "keywords": [
-        "javascript",
         "trio",
-        "ai"
+        "ai",
+        "javascript"
       ]
     },
     {
@@ -1694,8 +1694,8 @@
       "highlights": "Slot-system- built with JavaScript.",
       "topics": [],
       "keywords": [
-        "slot",
         "javascript",
+        "slot",
         "system"
       ]
     },
@@ -1714,11 +1714,11 @@
       "highlights": "Cng-and-ev-system- built with HTML.",
       "topics": [],
       "keywords": [
-        "cng",
-        "and",
-        "system",
         "ev",
-        "html"
+        "and",
+        "html",
+        "cng",
+        "system"
       ]
     },
     {
@@ -1755,9 +1755,9 @@
       "highlights": "Text-inage built with HTML.",
       "topics": [],
       "keywords": [
+        "text",
         "inage",
-        "html",
-        "text"
+        "html"
       ]
     },
     {
@@ -1776,8 +1776,8 @@
       "topics": [],
       "keywords": [
         "guardian",
-        "pharama",
         "ai",
+        "pharama",
         "html"
       ]
     },
