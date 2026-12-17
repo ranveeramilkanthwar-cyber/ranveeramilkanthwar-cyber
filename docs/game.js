@@ -18,9 +18,19 @@ const ui = {
   playerInput: document.getElementById("playerInput"),
   levelInput: document.getElementById("levelInput"),
   goLevelBtn: document.getElementById("goLevelBtn"),
+  speedSelect: document.getElementById("speedSelect"),
+  heightSelect: document.getElementById("heightSelect"),
   lastBrickInfo: document.getElementById("lastBrickInfo"),
   modeBtns: Array.from(document.querySelectorAll(".mode-btn"))
 };
+
+const BASE_FRAME_MS = 1000 / 60;
+const SPEED_PRESETS = {
+  slow: 2.9,
+  medium: 3.8,
+  fast: 4.9
+};
+const ALLOWED_HEIGHTS = [480, 580, 700, 840];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const STREAK_COLORS = {
@@ -35,6 +45,9 @@ let audioCtx = null;
 let calendarData = null;
 let mode = "streak"; // streak | easy | medium | hard | random
 let currentLevel = 1;
+let ballSpeedPreset = "medium";
+let playfieldHeight = 580;
+let lastFrameTs = 0;
 let bricks = [];
 let voidCells = [];
 let obstacles = [];
@@ -42,7 +55,7 @@ let monthLabels = [];
 let balls = [];
 let particles = [];
 let powerUps = [];
-let paddle = { x: 495, y: 404, w: 150, h: 14, baseW: 150, speed: 10 };
+let paddle = { x: 495, y: 544, w: 150, h: 14, baseW: 150, speed: 10 };
 let keys = { left: false, right: false };
 let gameState = "ready";
 let score = 0;
@@ -59,9 +72,9 @@ function getPlayerKey() {
 function loadPlayerSave() {
   try {
     const raw = localStorage.getItem(getPlayerKey());
-    return raw ? JSON.parse(raw) : { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak" };
+    return raw ? JSON.parse(raw) : { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak", ballSpeed: "medium", playfieldHeight: 580 };
   } catch {
-    return { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak" };
+    return { easy: 1, medium: 1, hard: 1, bestScore: 0, lastMode: "streak", ballSpeed: "medium", playfieldHeight: 580 };
   }
 }
 
@@ -214,12 +227,59 @@ function buildGeneratedLevel(diff, lv) {
   ui.levelVal.textContent = diff === "random" ? "RNG" : `${lv}/1000`;
 }
 
+function getBaseBallSpeed() {
+  const base = SPEED_PRESETS[ballSpeedPreset] ?? SPEED_PRESETS.medium;
+  const diffOffset = mode === "hard" ? 0.35 : mode === "medium" ? 0.15 : 0;
+  return base + diffOffset;
+}
+
+function applyBallSpeedPreset(preset, persist = true) {
+  ballSpeedPreset = SPEED_PRESETS[preset] ? preset : "medium";
+  if (ui.speedSelect && ui.speedSelect.value !== ballSpeedPreset) {
+    ui.speedSelect.value = ballSpeedPreset;
+  }
+  const targetSpeed = getBaseBallSpeed();
+  for (const ball of balls) {
+    const curMag = Math.hypot(ball.vx, ball.vy);
+    if (curMag > 0.01) {
+      ball.vx = (ball.vx / curMag) * targetSpeed;
+      ball.vy = (ball.vy / curMag) * targetSpeed;
+    }
+  }
+  if (persist) writePlayerSave({ ballSpeed: ballSpeedPreset });
+}
+
+function applyPlayfieldHeight(heightPx, persist = true) {
+  const h = ALLOWED_HEIGHTS.includes(Number(heightPx)) ? Number(heightPx) : 580;
+  playfieldHeight = h;
+  canvas.height = h;
+  paddle.y = h - 36;
+  if (ui.heightSelect && String(ui.heightSelect.value) !== String(h)) {
+    ui.heightSelect.value = String(h);
+  }
+  if (gameState !== "playing") {
+    resetBall();
+  } else {
+    for (const ball of balls) {
+      if (ball.y > paddle.y - ball.r - 2) ball.y = paddle.y - ball.r - 2;
+    }
+  }
+  if (persist) writePlayerSave({ playfieldHeight: h });
+}
+
 function selectMode(newMode, explicitLv = null) {
   mode = newMode;
   ui.modeBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
   const saved = loadPlayerSave();
   bestScore = saved.bestScore || 0;
   ui.best.textContent = bestScore;
+
+  if (saved.ballSpeed && SPEED_PRESETS[saved.ballSpeed]) {
+    applyBallSpeedPreset(saved.ballSpeed, false);
+  } else {
+    applyBallSpeedPreset(ballSpeedPreset, false);
+  }
+  applyPlayfieldHeight(saved.playfieldHeight || playfieldHeight || 580, false);
 
   if (mode === "streak") {
     buildStreakLevel(calendarData);
@@ -247,12 +307,13 @@ function selectMode(newMode, explicitLv = null) {
 }
 
 function resetBall() {
-  const spd = mode === "hard" ? 6.4 : mode === "medium" ? 5.6 : 5.0;
+  const spd = getBaseBallSpeed();
+  const launchAngle = 0.52 * (Math.random() > 0.5 ? 1 : -1);
   balls = [{
     x: paddle.x + paddle.w / 2,
     y: paddle.y - 9,
-    vx: spd * 0.72 * (Math.random() > 0.5 ? 1 : -1),
-    vy: -spd,
+    vx: spd * Math.sin(launchAngle),
+    vy: -spd * Math.cos(launchAngle),
     r: 8,
     trail: []
   }];
@@ -290,31 +351,37 @@ function spawnParticles(x, y, color, count = 12) {
   }
 }
 
-function update() {
-  if (keys.left) paddle.x -= paddle.speed;
-  if (keys.right) paddle.x += paddle.speed;
+function update(dt = 1) {
+  if (keys.left) paddle.x -= paddle.speed * dt;
+  if (keys.right) paddle.x += paddle.speed * dt;
   paddle.x = Math.max(12, Math.min(canvas.width - paddle.w - 12, paddle.x));
 
-  if (wideTimer > 0 && --wideTimer === 0) paddle.w = paddle.baseW;
+  if (wideTimer > 0) {
+    wideTimer -= dt;
+    if (wideTimer <= 0) {
+      wideTimer = 0;
+      paddle.w = paddle.baseW;
+    }
+  }
 
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.life -= 0.035;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= 0.035 * dt;
     if (p.life <= 0) particles.splice(i, 1);
   }
 
   if (gameState !== "playing") return;
 
   for (const ob of obstacles) {
-    ob.x += ob.vx;
+    ob.x += ob.vx * dt;
     if (ob.x <= 40 || ob.x + ob.w >= canvas.width - 40) ob.vx = -ob.vx;
   }
 
   for (let i = powerUps.length - 1; i >= 0; i--) {
     const pu = powerUps[i];
-    pu.y += pu.vy;
+    pu.y += pu.vy * dt;
     if (pu.y >= paddle.y - 8 && pu.y <= paddle.y + paddle.h && pu.x >= paddle.x && pu.x <= paddle.x + paddle.w) {
       playBeep(760, 0.1, "sine");
       if (pu.kind === "WIDE") {
@@ -332,10 +399,10 @@ function update() {
   for (let bi = balls.length - 1; bi >= 0; bi--) {
     const ball = balls[bi];
     ball.trail.push({ x: ball.x, y: ball.y });
-    if (ball.trail.length > 7) ball.trail.shift();
+    if (ball.trail.length > 9) ball.trail.shift();
 
-    ball.x += ball.vx;
-    ball.y += ball.vy;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
 
     if (ball.x - ball.r <= 8) { ball.x = 8 + ball.r; ball.vx = Math.abs(ball.vx); playBeep(280); }
     if (ball.x + ball.r >= canvas.width - 8) { ball.x = canvas.width - 8 - ball.r; ball.vx = -Math.abs(ball.vx); playBeep(280); }
@@ -353,7 +420,8 @@ function update() {
     // Paddle bounce
     if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
       const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
-      const speed = Math.min(9.5, Math.hypot(ball.vx, ball.vy) * 1.01);
+      const baseSpeed = getBaseBallSpeed();
+      const speed = Math.min(baseSpeed * 1.22, Math.max(baseSpeed, Math.hypot(ball.vx, ball.vy) * 1.006));
       const angle = hit * (Math.PI / 3);
       ball.vx = speed * Math.sin(angle);
       ball.vy = -speed * Math.cos(angle);
@@ -434,6 +502,9 @@ function draw() {
   ctx.lineWidth = 1;
   for (let x = 0; x < canvas.width; x += 32) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 32) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
   }
 
   // Exact Month & Weekday Labels for My Streak mode
@@ -542,8 +613,11 @@ function draw() {
   }
 }
 
-function loop() {
-  update();
+function loop(now) {
+  if (!lastFrameTs) lastFrameTs = now;
+  const dt = Math.min(2.0, Math.max(0.25, (now - lastFrameTs) / BASE_FRAME_MS));
+  lastFrameTs = now;
+  update(dt);
   draw();
   requestAnimationFrame(loop);
 }
@@ -583,6 +657,12 @@ ui.goLevelBtn.addEventListener("click", () => {
   selectMode(mode === "streak" || mode === "random" ? "easy" : mode, lv);
 });
 ui.playerInput.addEventListener("change", () => selectMode(mode));
+if (ui.speedSelect) {
+  ui.speedSelect.addEventListener("change", () => applyBallSpeedPreset(ui.speedSelect.value));
+}
+if (ui.heightSelect) {
+  ui.heightSelect.addEventListener("change", () => applyPlayfieldHeight(ui.heightSelect.value));
+}
 ui.startBtn.addEventListener("click", startGame);
 ui.restartBtn.addEventListener("click", startGame);
 ui.soundBtn.addEventListener("click", () => {

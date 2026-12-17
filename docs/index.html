@@ -56,13 +56,28 @@
             <input id="levelInput" type="number" min="1" max="1000" value="1" class="num-input" />
           </label>
           <button id="goLevelBtn" class="btn soft">Go</button>
+          <label class="mini-label">Speed:
+            <select id="speedSelect" class="small-input select-input" title="Adjust ball movement speed">
+              <option value="slow">Slow</option>
+              <option value="medium" selected>Medium</option>
+              <option value="fast">Fast</option>
+            </select>
+          </label>
+          <label class="mini-label">Space:
+            <select id="heightSelect" class="small-input select-input" title="Adjust vertical empty space above paddle">
+              <option value="480">Compact</option>
+              <option value="580" selected>Roomy</option>
+              <option value="700">Tall</option>
+              <option value="840">Extra Tall</option>
+            </select>
+          </label>
           <button id="soundBtn" class="btn soft">🔊 Sound</button>
           <button id="restartBtn" class="btn primary">Restart</button>
         </div>
       </div>
 
       <div class="arena-wrap">
-        <canvas id="gameCanvas" width="1140" height="440"></canvas>
+        <canvas id="gameCanvas" width="1140" height="580"></canvas>
         <div id="overlay" class="overlay">
           <div class="overlay-card">
             <span class="tag">PLAYABLE RIGHT HERE ON PROFILE SCREEN</span>
