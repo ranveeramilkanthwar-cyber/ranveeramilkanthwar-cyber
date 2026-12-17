@@ -37,9 +37,9 @@
 | Focus | Details |
 | :--- | :--- |
 | **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
-| **Live Proof Metrics** | **`65` Public Repos** · **`1559` Commits** · **`1016` Contributions** · **`8d` Longest Streak** |
+| **Live Proof Metrics** | **`66` Public Repos** · **`1607` Commits** · **`1065` Contributions** · **`8d` Longest Streak** |
 | **Core Stack** | `TypeScript`, `JavaScript`, `Python`, `C# / .NET`, `C++ / Arduino`, `Next.js`, `React`, `Three.js`, `YOLOv11 / DirectML`, `Kotlin` |
-| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-17 12:18 UTC` |
+| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-17 15:23 UTC` |
 | **ATS Tech Resume** | **[Clean ATS Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** · **[Markdown ATS CV](docs/RESUME.md)** |
 
 <br />
@@ -56,7 +56,7 @@
     <td width="54%" valign="middle">
       <h4>✨ Meet My Standing Bunny AI Companion (36 Languages)</h4>
       <p>
-        Inspired by my original fluffy rabbit from <code>installow-bunny-guard</code>, this interactive assistant knows everything about <b>me</b>, all <b>65 GitHub projects</b>, and greets visitors warmly—strictly focused on Ranveer &amp; my work (no off-topic world trivia).
+        Inspired by my original fluffy rabbit from <code>installow-bunny-guard</code>, this interactive assistant knows everything about <b>me</b>, all <b>66 GitHub projects</b>, and greets visitors warmly—strictly focused on Ranveer &amp; my work (no off-topic world trivia).
       </p>
       <ul>
         <li>🗣️ <b>Speaks &amp; chats in 36 languages</b> (English, हिन्दी, मराठी, 日本語, Español, Français, العربية, &amp; more)</li>
@@ -112,24 +112,24 @@
 
 | # | Repository | Stack | Highlights | Preview & Live | Launched |
 | :-: | :--- | :--- | :--- | :--- | :-: |
-| 🥇 | **[`brinkpad-windows-touchpad`](https://github.com/ranveeramilkanthwar-cyber/brinkpad-windows-touchpad)** ✨ `45c` | `C#` | **NEWEST!** Windows 10/11 Precision Touchpad edge & corner controller (HID 0x0D/0x05, WASAPI, DDC/CI, SMTC +/-10s, AES-256) | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=brinkpad-windows-touchpad) | `2026-12-17` |
-| 🥈 | **[`photo-to-word-full-stencil-image`](https://github.com/ranveeramilkanthwar-cyber/photo-to-word-full-stencil-image)** `24c` | `TypeScript` | LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text) | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=photo-to-word-full-stencil-image) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/photo-to-word-full-stencil-image/) | `2026-12-17` |
-| 🥉 | **[`arduino-street-automatic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-street-automatic-light)** `13c` | `C++` | Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) with Web Serial Dashboard | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-street-automatic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-street-automatic-light/) | `2026-12-17` |
-| `4` | **[`ppl-tracker-iot`](https://github.com/ranveeramilkanthwar-cyber/ppl-tracker-iot)** `37c` | `Python` | Cyber-Hub Offline AI People Tracker, Dual-LED Gesture & Touch Sensor IoT Automation (YOLOv11 + Arduino Uno) | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=ppl-tracker-iot) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/ppl-tracker-iot/) | `2026-12-16` |
-| `5` | **[`air-write`](https://github.com/ranveeramilkanthwar-cyber/air-write)** `26c` | `Python` | AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog & 3D Physics | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-write) | `2026-12-16` |
-| `6` | **[`arduino-traffic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light)** `13c` | `C++` | Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing & Web Serial telemetry dashboard | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-traffic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-traffic-light/) | `2026-12-16` |
-| `7` | **[`installow-bunny-guard`](https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard)** `47c` | `Kotlin` | Installow Bunny Guard — Daily Instagram time-limit guardian for Chrome, Windows desktop, and Android APK | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=installow-bunny-guard) | `2026-12-07` |
-| `8` | **[`invisible-meeting-cam`](https://github.com/ranveeramilkanthwar-cyber/invisible-meeting-cam)** `20c` | `JavaScript` | DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Meet, Teams, and Windows Camera | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=invisible-meeting-cam) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/invisible-meeting-cam/) | `2026-12-07` |
-| `9` | **[`air-mouse`](https://github.com/ranveeramilkanthwar-cyber/air-mouse)** `30c` | `Python` | Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics & OpenVINO GPU | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-mouse) | `2026-12-06` |
+| 🥇 | **[`brinkpad-windows-touchpad`](https://github.com/ranveeramilkanthwar-cyber/brinkpad-windows-touchpad)** ✨ `45c` | `C#` | **NEWEST!** BrinkPad: Tactile edge & corner Precision Touchpad controller for Windows 10/11 with... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=brinkpad-windows-touchpad) | `2026-12-17` |
+| 🥈 | **[`photo-to-word-full-stencil-image`](https://github.com/ranveeramilkanthwar-cyber/photo-to-word-full-stencil-image)** `24c` | `TypeScript` | LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vec... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=photo-to-word-full-stencil-image) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/photo-to-word-full-stencil-image/) | `2026-12-17` |
+| 🥉 | **[`arduino-street-automatic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-street-automatic-light)** `13c` | `CSS` | Arduino UNO Resistorless Automatic Street Light (2-Wire LDR on A0 + PWM LED on ~9) wi... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-street-automatic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-street-automatic-light/) | `2026-12-17` |
+| `4` | **[`ppl-tracker-iot`](https://github.com/ranveeramilkanthwar-cyber/ppl-tracker-iot)** `37c` | `Python` | Cyber-Hub Offline AI People Tracker, Dual-LED Gesture & Touch Sensor IoT Automation (... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=ppl-tracker-iot) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/ppl-tracker-iot/) | `2026-12-16` |
+| `5` | **[`air-write`](https://github.com/ranveeramilkanthwar-cyber/air-write)** `26c` | `Python` | AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog,... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-write) | `2026-12-16` |
+| `6` | **[`arduino-traffic-light`](https://github.com/ranveeramilkanthwar-cyber/arduino-traffic-light)** `13c` | `CSS` | Arduino Uno Smart Traffic Light Controller with verified 5-phase state timing, Web Se... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=arduino-traffic-light) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/arduino-traffic-light/) | `2026-12-16` |
+| `7` | **[`installow-bunny-guard`](https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard)** `47c` | `Kotlin` | Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts c... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=installow-bunny-guard) | `2026-12-07` |
+| `8` | **[`invisible-meeting-cam`](https://github.com/ranveeramilkanthwar-cyber/invisible-meeting-cam)** `20c` | `JavaScript` | DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Meet, Teams, and... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=invisible-meeting-cam) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/invisible-meeting-cam/) | `2026-12-07` |
+| `9` | **[`air-mouse`](https://github.com/ranveeramilkanthwar-cyber/air-mouse)** `30c` | `Python` | Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics,... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-mouse) | `2026-12-06` |
 | `10` | **[`kinetic-drop-camera-game`](https://github.com/ranveeramilkanthwar-cyber/kinetic-drop-camera-game)** `32c` | `JavaScript` | Real-time webcam pinch-line physics arcade game using MediaPipe HandLandmarker | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=kinetic-drop-camera-game) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/kinetic-drop-camera-game/) | `2026-12-05` |
-| `11` | **[`3d-battel-game`](https://github.com/ranveeramilkanthwar-cyber/3d-battel-game)** `15c` | `JavaScript` | Gargoyle's Keep: Soulwarden — 3D gothic tower defense & battle arena deployed live with Three.js | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=3d-battel-game) · [🚀 Live](https://3d-battel.vercel.app) | `2026-11-28` |
-| `12` | **[`sheetflow-pro`](https://github.com/ranveeramilkanthwar-cyber/sheetflow-pro)** `70c` | `TypeScript` | SheetFlow Pro — Offline-first personal finance web app with live spreadsheet sync and analytics | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=sheetflow-pro) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/sheetflow-pro/) | `2026-11-28` |
+| `11` | **[`smart-night-light-iiot`](https://github.com/ranveeramilkanthwar-cyber/smart-night-light-iiot)** `12c` | `C++` | Modular Arduino Uno Smart Night Light (3-leg LDR + HC-SR501 PIR + Safe 3V Dual LEDs w... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=smart-night-light-iiot) | `2026-12-03` |
+| `12` | **[`india-km-guess-game`](https://github.com/ranveeramilkanthwar-cyber/india-km-guess-game)** `10c` | `TypeScript` | India Atlas - Minimalist Cartographic Distance Estimation & KM Guessing Game | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=india-km-guess-game) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/india-km-guess-game/) | `2026-11-27` |
 
 </div>
 <!-- NEWEST-REPOS:END -->
 
 <p align="right">
-  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created"><b>Browse all 65 repositories (newest first) →</b></a>
+  <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories&sort=created"><b>Browse all 66 repositories (newest first) →</b></a>
 </p>
 
 ---

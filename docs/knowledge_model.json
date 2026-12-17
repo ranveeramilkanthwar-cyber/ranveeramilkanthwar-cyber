@@ -35,8 +35,8 @@
   },
   "stats": {
     "totalRepos": 19,
-    "totalCommits": 1559,
-    "totalContributions": 1016,
+    "totalCommits": 516,
+    "totalContributions": 1065,
     "activeDays": 50,
     "currentStreak": 2,
     "longestStreak": 8,
@@ -49,23 +49,23 @@
     "topLanguages": [
       {
         "name": "JavaScript",
-        "count": 20
-      },
-      {
-        "name": "HTML",
-        "count": 18
-      },
-      {
-        "name": "Python",
-        "count": 9
-      },
-      {
-        "name": "CSS",
-        "count": 6
+        "count": 5
       },
       {
         "name": "TypeScript",
-        "count": 5
+        "count": 4
+      },
+      {
+        "name": "Python",
+        "count": 4
+      },
+      {
+        "name": "CSS",
+        "count": 3
+      },
+      {
+        "name": "C#",
+        "count": 1
       },
       {
         "name": "Kotlin",
@@ -415,26 +415,20 @@
       "pushedAt": "2026-12-17",
       "stars": 0,
       "commits": 45,
-      "description": "Windows 10/11 Precision Touchpad edge & corner controller built with C# 12 (.NET 8) and WPF.",
+      "description": "BrinkPad: Tactile edge & corner Precision Touchpad controller for Windows 10/11 with glowing HUD, WASAPI/DDC-CI/SMTC controls & AES-256 encrypted configs",
       "highlights": "Windows 10/11 Precision Touchpad edge and corner gesture controller built in C# 12 (.NET 8) and WPF, turning trackpad edges and corners into volume, brightness, keyboard backlight, relative media seek/track skip, and custom shortcut controls with glowing overlays.",
-      "topics": [
-        "csharp",
-        "dotnet",
-        "wpf",
-        "windows",
-        "touchpad",
-        "gestures"
-      ],
+      "topics": [],
       "keywords": [
         "brinkpad",
         "touchpad",
-        "windows",
+        "hud",
         "wpf",
-        "csharp",
-        "dotnet",
-        "gestures",
         "precision",
-        "hud"
+        "gestures",
+        "windows",
+        "csharp",
+        "c#",
+        "dotnet"
       ]
     },
     {
@@ -452,13 +446,13 @@
       "highlights": "LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text)",
       "topics": [],
       "keywords": [
-        "image",
-        "full",
+        "to",
         "word",
-        "photo",
-        "stencil",
         "typescript",
-        "to"
+        "stencil",
+        "full",
+        "image",
+        "photo"
       ]
     },
     {
@@ -478,8 +472,8 @@
       "keywords": [
         "css",
         "light",
-        "automatic",
         "street",
+        "automatic",
         "arduino"
       ]
     },
@@ -498,10 +492,30 @@
       "highlights": "Cyber-Hub Offline AI People Tracker, Dual-LED Gesture & Touch Sensor IoT Automation (YOLOv11 + Arduino Uno)",
       "topics": [],
       "keywords": [
-        "python",
-        "tracker",
+        "iot",
         "ppl",
-        "iot"
+        "python",
+        "tracker"
+      ]
+    },
+    {
+      "name": "air-write",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/air-write",
+      "homepage": "",
+      "dashboardUrl": "",
+      "previewImage": "",
+      "language": "Python",
+      "createdAt": "2026-12-16",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "commits": 26,
+      "description": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
+      "highlights": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
+      "topics": [],
+      "keywords": [
+        "python",
+        "air",
+        "write"
       ]
     },
     {
@@ -519,20 +533,48 @@
       "highlights": "5-phase ATmega328P Arduino Uno controller (Pins D8 Red, D10 Yellow, D12 Green with 220-330 ohm resistors), zero dark-gap transitions, 11.5s cycle, 9600 baud Web Serial telemetry dashboard, wiring schematic, and timing waveform.",
       "topics": [],
       "keywords": [
-        "d8",
-        "latest",
-        "d12",
-        "traffic",
-        "led",
         "css",
-        "wiring",
         "light",
-        "d10",
+        "latest",
         "newest",
-        "signal",
+        "wiring",
         "serial",
-        "uno",
-        "arduino"
+        "signal",
+        "traffic",
+        "d8",
+        "led",
+        "arduino",
+        "d12",
+        "d10",
+        "uno"
+      ]
+    },
+    {
+      "name": "installow-bunny-guard",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard",
+      "homepage": "",
+      "dashboardUrl": "dashboards/installow-bunny-guard/index.html",
+      "previewImage": "previews/installow-bunny-guard.png",
+      "language": "Kotlin",
+      "createdAt": "2026-12-07",
+      "pushedAt": "2026-12-07",
+      "stars": 0,
+      "commits": 47,
+      "description": "Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts counter, and break companion for Chrome, Windows desktop, and Android APK",
+      "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
+      "topics": [],
+      "keywords": [
+        "instagram",
+        "mascot",
+        "bunny",
+        "guardian",
+        "android",
+        "kotlin",
+        "chrome",
+        "guard",
+        "installow",
+        "extension",
+        "break"
       ]
     },
     {
@@ -550,18 +592,45 @@
       "highlights": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Google Meet, Microsoft Teams, and Windows Camera.",
       "topics": [],
       "keywords": [
-        "camera",
-        "meeting",
-        "zoom",
-        "invisible",
+        "vanish",
         "cam",
+        "teams",
         "meet",
         "virtual",
-        "directml",
+        "pinch",
+        "invisible",
         "javascript",
-        "vanish",
-        "teams",
-        "pinch"
+        "directml",
+        "camera",
+        "zoom",
+        "meeting"
+      ]
+    },
+    {
+      "name": "air-mouse",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/air-mouse",
+      "homepage": "",
+      "dashboardUrl": "",
+      "previewImage": "",
+      "language": "Python",
+      "createdAt": "2026-12-06",
+      "pushedAt": "2026-12-06",
+      "stars": 0,
+      "commits": 30,
+      "description": "Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics, and OpenVINO GPU acceleration",
+      "highlights": "Real-time webcam Air Mouse with two-hand whole-palm gestures, 120 Hz spring physics cursor smoothing, and Intel OpenVINO GPU acceleration.",
+      "topics": [],
+      "keywords": [
+        "hand",
+        "cursor",
+        "gesture",
+        "openvino",
+        "air",
+        "120hz",
+        "palm",
+        "webcam",
+        "mouse",
+        "python"
       ]
     },
     {
@@ -579,63 +648,108 @@
       "highlights": "Real-time webcam pinch-line physics arcade game built with JavaScript and MediaPipe HandLandmarker.",
       "topics": [],
       "keywords": [
-        "camera",
-        "game",
-        "kinetic",
-        "arcade",
-        "mediapipe",
-        "handlandmarker",
-        "javascript",
         "drop",
-        "pinch"
-      ]
-    },
-    {
-      "name": "3d-battel-game",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/3d-battel-game",
-      "homepage": "https://3d-battel.vercel.app",
-      "dashboardUrl": "",
-      "previewImage": "previews/3d-battel-game.png",
-      "language": "JavaScript",
-      "createdAt": "2026-10-02",
-      "pushedAt": "2026-12-16",
-      "stars": 0,
-      "commits": 15,
-      "description": "Live 3D browser battle game hosted on Vercel using Three.js.",
-      "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
-      "topics": [],
-      "keywords": [
-        "battel",
-        "game",
-        "arena",
-        "3d",
-        "vercel",
+        "arcade",
+        "pinch",
         "javascript",
-        "battle"
+        "handlandmarker",
+        "game",
+        "camera",
+        "mediapipe",
+        "kinetic"
       ]
     },
     {
-      "name": "CyberRun-Game",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun-Game",
-      "homepage": "https://ranveeramilkanthwar-cyber.github.io/CyberRun-Game/",
+      "name": "smart-night-light-iiot",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/smart-night-light-iiot",
+      "homepage": "",
       "dashboardUrl": "",
       "previewImage": "",
-      "language": "JavaScript",
-      "createdAt": "2026-10-08",
-      "pushedAt": "2026-12-16",
+      "language": "C++",
+      "createdAt": "2026-12-03",
+      "pushedAt": "2026-12-03",
       "stars": 0,
-      "commits": 51,
-      "description": "CyberRun 3D - Fall Guys Style 3D Physics Obstacle Course Game",
-      "highlights": "Fall Guys-style 3D physics obstacle course browser game built with Three.js & Cannon physics.",
+      "commits": 12,
+      "description": "Modular Arduino Uno Smart Night Light (3-leg LDR + HC-SR501 PIR + Safe 3V Dual LEDs without resistors)",
+      "highlights": "Modular Arduino Uno Smart Night Light using a 3-leg LDR light sensor, HC-SR501 PIR motion sensor, and safe 3V dual LEDs without external resistors.",
       "topics": [],
       "keywords": [
+        "light",
+        "sensor",
+        "night",
+        "c++",
+        "ldr",
+        "smart",
+        "iiot",
+        "pir",
+        "arduino",
+        "hc-sr501",
+        "motion"
+      ]
+    },
+    {
+      "name": "india-km-guess-game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/india-km-guess-game",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/india-km-guess-game/",
+      "dashboardUrl": "",
+      "previewImage": "previews/india-km-guess-game.png",
+      "language": "TypeScript",
+      "createdAt": "2026-11-27",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "commits": 10,
+      "description": "India Atlas - Minimalist Cartographic Distance Estimation & KM Guessing Game",
+      "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
+      "topics": [],
+      "keywords": [
+        "atlas",
+        "typescript",
+        "guess",
+        "distance",
         "game",
-        "3d",
-        "cyberrun",
-        "javascript",
-        "fall guys",
-        "obstacle",
-        "three.js"
+        "km",
+        "quiz",
+        "india",
+        "map"
+      ]
+    },
+    {
+      "name": "travel-suggest",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/travel-suggest",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/travel-suggest/",
+      "dashboardUrl": "",
+      "previewImage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-11-10",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "commits": 4,
+      "description": "abot travel and its multi supplier optimisation",
+      "highlights": "abot travel and its multi supplier optimisation",
+      "topics": [],
+      "keywords": [
+        "typescript",
+        "travel",
+        "suggest"
+      ]
+    },
+    {
+      "name": "wealthosco",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/wealthosco",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/wealthosco/",
+      "dashboardUrl": "",
+      "previewImage": "",
+      "language": "TypeScript",
+      "createdAt": "2026-10-23",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "commits": 41,
+      "description": "wealthosco built with TypeScript.",
+      "highlights": "wealthosco built with TypeScript.",
+      "topics": [],
+      "keywords": [
+        "typescript",
+        "wealthosco"
       ]
     },
     {
@@ -653,14 +767,38 @@
       "highlights": "Production-grade offline-first personal finance web & mobile PWA with spreadsheet sync.",
       "topics": [],
       "keywords": [
-        "budget",
-        "sheetflow",
-        "pro",
-        "money",
         "css",
+        "pro",
         "spreadsheet",
         "finance",
-        "pwa"
+        "money",
+        "pwa",
+        "budget",
+        "sheetflow"
+      ]
+    },
+    {
+      "name": "CyberRun-Game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/CyberRun-Game",
+      "homepage": "https://ranveeramilkanthwar-cyber.github.io/CyberRun-Game/",
+      "dashboardUrl": "",
+      "previewImage": "",
+      "language": "JavaScript",
+      "createdAt": "2026-10-08",
+      "pushedAt": "2026-12-16",
+      "stars": 0,
+      "commits": 51,
+      "description": "CyberRun 3D - Fall Guys Style 3D Physics Obstacle Course Game",
+      "highlights": "Fall Guys-style 3D physics obstacle course browser game built with Three.js & Cannon physics.",
+      "topics": [],
+      "keywords": [
+        "3d",
+        "cyberrun",
+        "javascript",
+        "game",
+        "obstacle",
+        "three.js",
+        "fall guys"
       ]
     },
     {
@@ -684,29 +822,27 @@
       ]
     },
     {
-      "name": "india-km-guess-game",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/india-km-guess-game",
-      "homepage": "https://ranveeramilkanthwar-cyber.github.io/india-km-guess-game/",
+      "name": "3d-battel-game",
+      "url": "https://github.com/ranveeramilkanthwar-cyber/3d-battel-game",
+      "homepage": "https://3d-battel.vercel.app",
       "dashboardUrl": "",
-      "previewImage": "previews/india-km-guess-game.png",
-      "language": "TypeScript",
-      "createdAt": "2026-11-27",
+      "previewImage": "previews/3d-battel-game.png",
+      "language": "JavaScript",
+      "createdAt": "2026-10-02",
       "pushedAt": "2026-12-16",
       "stars": 0,
-      "commits": 10,
-      "description": "India Atlas - Minimalist Cartographic Distance Estimation & KM Guessing Game",
-      "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
+      "commits": 15,
+      "description": "Live 3D browser battle game hosted on Vercel using Three.js.",
+      "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
       "topics": [],
       "keywords": [
+        "3d",
+        "battel",
+        "javascript",
+        "battle",
         "game",
-        "distance",
-        "km",
-        "india",
-        "map",
-        "atlas",
-        "guess",
-        "quiz",
-        "typescript"
+        "arena",
+        "vercel"
       ]
     },
     {
@@ -725,150 +861,8 @@
       "topics": [],
       "keywords": [
         "javascript",
-        "ai",
-        "trio"
-      ]
-    },
-    {
-      "name": "wealthosco",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/wealthosco",
-      "homepage": "https://ranveeramilkanthwar-cyber.github.io/wealthosco/",
-      "dashboardUrl": "",
-      "previewImage": "",
-      "language": "TypeScript",
-      "createdAt": "2026-10-23",
-      "pushedAt": "2026-12-16",
-      "stars": 0,
-      "commits": 41,
-      "description": "wealthosco built with TypeScript.",
-      "highlights": "wealthosco built with TypeScript.",
-      "topics": [],
-      "keywords": [
-        "wealthosco",
-        "typescript"
-      ]
-    },
-    {
-      "name": "travel-suggest",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/travel-suggest",
-      "homepage": "https://ranveeramilkanthwar-cyber.github.io/travel-suggest/",
-      "dashboardUrl": "",
-      "previewImage": "",
-      "language": "TypeScript",
-      "createdAt": "2026-11-10",
-      "pushedAt": "2026-12-16",
-      "stars": 0,
-      "commits": 4,
-      "description": "abot travel and its multi supplier optimisation",
-      "highlights": "abot travel and its multi supplier optimisation",
-      "topics": [],
-      "keywords": [
-        "travel",
-        "typescript",
-        "suggest"
-      ]
-    },
-    {
-      "name": "air-write",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/air-write",
-      "homepage": "",
-      "dashboardUrl": "",
-      "previewImage": "",
-      "language": "Python",
-      "createdAt": "2026-12-16",
-      "pushedAt": "2026-12-16",
-      "stars": 0,
-      "commits": 26,
-      "description": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
-      "highlights": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
-      "topics": [],
-      "keywords": [
-        "write",
-        "python",
-        "air"
-      ]
-    },
-    {
-      "name": "air-mouse",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/air-mouse",
-      "homepage": "",
-      "dashboardUrl": "",
-      "previewImage": "previews/air-mouse.svg",
-      "language": "Python",
-      "createdAt": "2026-12-06",
-      "pushedAt": "2026-12-06",
-      "stars": 0,
-      "commits": 30,
-      "description": "Real-time camera Air Mouse with Two-Hand Whole-Palm gestures, 120 Hz spring physics, and OpenVINO GPU acceleration",
-      "highlights": "Real-time webcam Air Mouse with two-hand whole-palm gestures, 120 Hz spring physics cursor smoothing, and Intel OpenVINO GPU acceleration.",
-      "topics": [],
-      "keywords": [
-        "openvino",
-        "cursor",
-        "palm",
-        "webcam",
-        "mouse",
-        "gesture",
-        "python",
-        "hand",
-        "120hz",
-        "air"
-      ]
-    },
-    {
-      "name": "installow-bunny-guard",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard",
-      "homepage": "",
-      "dashboardUrl": "dashboards/installow-bunny-guard/index.html",
-      "previewImage": "previews/installow-bunny-guard.png",
-      "language": "Kotlin",
-      "createdAt": "2026-12-07",
-      "pushedAt": "2026-12-07",
-      "stars": 0,
-      "commits": 47,
-      "description": "Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts counter, and break companion for Chrome, Windows desktop, and Android APK",
-      "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
-      "topics": [],
-      "keywords": [
-        "guardian",
-        "extension",
-        "android",
-        "installow",
-        "kotlin",
-        "bunny",
-        "break",
-        "mascot",
-        "guard",
-        "chrome",
-        "instagram"
-      ]
-    },
-    {
-      "name": "smart-night-light-iiot",
-      "url": "https://github.com/ranveeramilkanthwar-cyber/smart-night-light-iiot",
-      "homepage": "",
-      "dashboardUrl": "",
-      "previewImage": "previews/smart-night-light-iiot.svg",
-      "language": "C++",
-      "createdAt": "2026-12-03",
-      "pushedAt": "2026-12-03",
-      "stars": 0,
-      "commits": 12,
-      "description": "Modular Arduino Uno Smart Night Light (3-leg LDR + HC-SR501 PIR + Safe 3V Dual LEDs without resistors)",
-      "highlights": "Modular Arduino Uno Smart Night Light using a 3-leg LDR light sensor, HC-SR501 PIR motion sensor, and safe 3V dual LEDs without external resistors.",
-      "topics": [],
-      "keywords": [
-        "smart",
-        "c++",
-        "motion",
-        "ldr",
-        "sensor",
-        "iiot",
-        "light",
-        "night",
-        "arduino",
-        "hc-sr501",
-        "pir"
+        "trio",
+        "ai"
       ]
     }
   ]
