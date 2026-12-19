@@ -185,15 +185,15 @@
       };
     }
 
-    // 3. Category queries (AI, 3D/Games, Arduino/IoT, Web)
-    if (/(arduino|iot|iiot|hardware|sensor|traffic|night light)/.test(q)) {
-      const hw = model.repos.filter((r) => /arduino|iot|iiot|traffic|night|passkey|tracker/i.test(`${r.name} ${r.highlights}`));
-      const names = hw.slice(0, 4).map((r) => `<a href="${r.url}" target="_blank">${r.name}</a>`).join(", ");
+    // 3. Category queries (AI, 3D/Games, Systems/Security, Web)
+    if (/(security|system|brinkpad|touchpad|desktop|windows|passkey|vault|encrypt)/.test(q)) {
+      const sys = model.repos.filter((r) => /brinkpad|passkey|craftclue|meeting-cam|mouse/i.test(`${r.name} ${r.highlights}`));
+      const names = sys.slice(0, 4).map((r) => `<a href="${r.url}" target="_blank">${r.name}</a>`).join(", ");
       return {
         mood: "talk",
-        label: "⚡ Hardware & IoT",
-        html: `Ranveer builds real Arduino &amp; IIoT hardware: ${names}. His newest is <b>arduino-traffic-light</b> with a live Web Serial telemetry dashboard!`,
-        plain: `Ranveer builds Arduino and IoT projects including ${hw.slice(0, 4).map((r) => r.name).join(", ")}.`,
+        label: "🛡️ Systems & Security",
+        html: `Ranveer engineers systems &amp; security tools: ${names}, plus desktop utilities built in C# and Python.`,
+        plain: `Ranveer builds systems and security software including ${sys.slice(0, 4).map((r) => r.name).join(", ")}.`,
       };
     }
     if (/(game|3d|three\.js|arcade|brick)/.test(q)) {

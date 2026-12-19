@@ -16,11 +16,9 @@ DOCS.mkdir(parents=True, exist_ok=True)
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 CURATED_IMPORTANT_REPOS = {
+    "craftclue",
     "brinkpad-windows-touchpad",
     "photo-to-word-full-stencil-image",
-    "arduino-street-automatic-light",
-    "ppl-tracker-iot",
-    "arduino-traffic-light",
     "invisible-meeting-cam",
     "kinetic-drop-camera-game",
     "3d-battel-game",
@@ -34,7 +32,8 @@ CURATED_IMPORTANT_REPOS = {
     "air-write",
     "air-mouse",
     "installow-bunny-guard",
-    "smart-night-light-iiot",
+    "NewNivaran",
+    "passkeys",
 }
 
 
@@ -206,7 +205,7 @@ def write_hero_svg(stats: dict) -> None:
     <circle cx="20" cy="15" r="5" fill="#10b981">
       <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">IT STUDENT · AI · 3D · IOT</text>
+    <text x="163" y="19.5" fill="#0f766e" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="0.9">IT STUDENT · AI · 3D · WEB</text>
   </g>
 
   <text x="600" y="124" fill="url(#titleGrad)" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="900" text-anchor="middle" letter-spacing="-1">
@@ -214,7 +213,7 @@ def write_hero_svg(stats: dict) -> None:
   </text>
 
   <text x="600" y="159" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
-    B.Tech / B.E. IT Student building AI vision tools, WebGL 3D games, &amp; Arduino IoT systems.
+    B.Tech / B.E. IT Student building AI vision tools, WebGL 3D games, &amp; full-stack software.
   </text>
 
   <g transform="translate(260, 182)" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800">
@@ -228,7 +227,7 @@ def write_hero_svg(stats: dict) -> None:
     <text x="441" y="21.5" fill="#be123c" text-anchor="middle">🕹️ 3,000+ Levels</text>
 
     <rect x="534" y="0" width="146" height="34" rx="17" fill="#d1fae5" stroke="#ffffff" stroke-width="2"/>
-    <text x="607" y="21.5" fill="#047857" text-anchor="middle">⚡ Arduino &amp; IIoT</text>
+    <text x="607" y="21.5" fill="#047857" text-anchor="middle">🔐 Systems &amp; ML</text>
   </g>
 </svg>
 """
@@ -437,7 +436,7 @@ def write_stats_svg(stats: dict) -> None:
     <text x="22" y="34" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">SHIPPED PROJECTS</text>
     <text x="22" y="92" fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="900">{repo_count}</text>
     <text x="98" y="85" fill="#7c3aed" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="900">PUBLIC REPOS</text>
-    <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">{total_commits} Commits · AI · 3D · IoT</text>
+    <text x="22" y="122" fill="#475569" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">{total_commits} Commits · AI · 3D · Web</text>
     <rect x="20" y="140" width="240" height="26" rx="13" fill="#ffffff" fill-opacity="0.86" stroke="#ddd6fe"/>
     <text x="140" y="157" fill="#6d28d9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">🚀 Newest Repo Shown First</text>
   </g>
@@ -760,7 +759,7 @@ def update_readme(stats: dict) -> None:
     table_block = build_newest_repos_table(stats)
     readme = f"""<div align="center">
   <a href="https://ranveer-portfolio-mocha.vercel.app">
-    <img src="assets/hero-banner.svg" alt="Hey, I'm Ranveer — IT Student, AI, 3D WebGL & IoT Engineer" width="100%" />
+    <img src="assets/hero-banner.svg" alt="Hey, I'm Ranveer — IT Student, AI, 3D WebGL & Full-Stack Engineer" width="100%" />
   </a>
 </div>
 
@@ -798,7 +797,7 @@ def update_readme(stats: dict) -> None:
 | :--- | :--- |
 | **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
 | **Live Proof Metrics** | **`{repo_count}` Public Repos** · **`{total_commits}` Commits** · **`{total_contribs}` Contributions** · **`{longest_streak}d` Longest Streak** |
-| **Core Stack** | `TypeScript`, `JavaScript`, `Python`, `C# / .NET`, `C++ / Arduino`, `Next.js`, `React`, `Three.js`, `YOLOv11 / DirectML`, `Kotlin` |
+| **Core Stack** | `TypeScript`, `JavaScript`, `Python`, `PyTorch / CUDA`, `C# / .NET`, `Next.js`, `React`, `Three.js`, `YOLOv11 / DirectML`, `Kotlin` |
 | **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `{synced_utc}` |
 | **ATS Tech Resume** | **[Clean ATS Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** · **[Markdown ATS CV](docs/RESUME.md)** |
 
@@ -879,7 +878,7 @@ def update_readme(stats: dict) -> None:
 
 <div align="center">
   <a href="https://github.com/ranveeramilkanthwar-cyber?tab=repositories">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,cs,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,dotnet,arduino,git,github,linux&theme=light&perline=9" alt="Tech Stack Icons" />
+    <img src="https://skillicons.dev/icons?i=js,ts,python,cs,cpp,kotlin,html,css,react,nextjs,threejs,tailwind,vite,dotnet,pytorch,git,github,linux&theme=light&perline=9" alt="Tech Stack Icons" />
   </a>
 </div>
 

@@ -8,7 +8,7 @@ if (typeof window.chrome === "undefined" || !window.chrome.runtime || !window.ch
     hist[fmt(dt)] = { activeSeconds: 780 + i * 190, reelsSeconds: 320 + i * 70, postsSeconds: 180, reelsWatched: 9 + i * 2, postsViewed: 14 + i };
   }
   const mockState = {
-    stats: { activeSeconds: 1045, reelsSeconds: 510, postsSeconds: 265, reelsWatched: 18, postsViewed: 24, lastItems: ["reel:demo-creative-dev", "post:arduino-build"] },
+    stats: { activeSeconds: 1045, reelsSeconds: 510, postsSeconds: 265, reelsWatched: 18, postsViewed: 24, lastItems: ["reel:demo-creative-dev", "post:ai-project"] },
     limitSeconds: 1800, limitMinutes: 30, breakEnabled: true, breakIntervalMinutes: 8, breakIntervalSeconds: 480,
     breakDurationMinutes: 2, onBreak: false, breakUntilTs: 0, overLimit: false, nativeStatus: "Standby (Web Demo)",
     history: hist, openInstagramTabs: 1
