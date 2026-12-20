@@ -36,7 +36,7 @@
   "stats": {
     "totalRepos": 18,
     "totalCommits": 626,
-    "totalContributions": 1330,
+    "totalContributions": 1332,
     "activeDays": 53,
     "currentStreak": 5,
     "longestStreak": 8,
@@ -415,17 +415,17 @@
       "highlights": "Multi-field 4-8 letter clue Wordle web studio featuring Encrypt-then-MAC CCV1 starter vaults, server-authoritative encrypted rounds, O(1) SQLite clue buckets, scrypt auth, and a PyTorch CUDA difficulty/domain predictor.",
       "topics": [],
       "keywords": [
-        "vault",
+        "pytorch",
         "cuda",
-        "encrypted",
         "clue",
-        "craftclue",
+        "vault",
+        "latest",
+        "newest",
+        "encrypted",
+        "python",
         "sqlite",
         "wordle",
-        "python",
-        "newest",
-        "latest",
-        "pytorch"
+        "craftclue"
       ]
     },
     {
@@ -444,15 +444,15 @@
       "topics": [],
       "keywords": [
         "wpf",
-        "dotnet",
-        "touchpad",
-        "gestures",
-        "precision",
-        "windows",
-        "csharp",
-        "c#",
         "brinkpad",
-        "hud"
+        "csharp",
+        "touchpad",
+        "hud",
+        "windows",
+        "c#",
+        "gestures",
+        "dotnet",
+        "precision"
       ]
     },
     {
@@ -470,13 +470,13 @@
       "highlights": "LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text)",
       "topics": [],
       "keywords": [
-        "image",
         "photo",
         "stencil",
+        "image",
         "typescript",
         "full",
-        "word",
-        "to"
+        "to",
+        "word"
       ]
     },
     {
@@ -514,17 +514,17 @@
       "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
       "topics": [],
       "keywords": [
-        "chrome",
-        "installow",
-        "bunny",
-        "android",
-        "guardian",
-        "guard",
-        "break",
         "mascot",
         "instagram",
+        "guardian",
+        "kotlin",
+        "installow",
+        "android",
+        "guard",
+        "chrome",
         "extension",
-        "kotlin"
+        "break",
+        "bunny"
       ]
     },
     {
@@ -542,18 +542,18 @@
       "highlights": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Google Meet, Microsoft Teams, and Windows Camera.",
       "topics": [],
       "keywords": [
-        "camera",
-        "virtual",
-        "pinch",
-        "vanish",
-        "javascript",
-        "teams",
-        "invisible",
-        "cam",
-        "meeting",
-        "zoom",
         "directml",
-        "meet"
+        "cam",
+        "invisible",
+        "javascript",
+        "camera",
+        "meeting",
+        "pinch",
+        "zoom",
+        "meet",
+        "virtual",
+        "vanish",
+        "teams"
       ]
     },
     {
@@ -572,15 +572,15 @@
       "topics": [],
       "keywords": [
         "mouse",
-        "webcam",
-        "palm",
         "air",
         "gesture",
-        "hand",
+        "webcam",
         "openvino",
+        "hand",
         "120hz",
         "python",
-        "cursor"
+        "cursor",
+        "palm"
       ]
     },
     {
@@ -598,15 +598,15 @@
       "highlights": "Real-time webcam pinch-line physics arcade game built with JavaScript and MediaPipe HandLandmarker.",
       "topics": [],
       "keywords": [
+        "javascript",
         "camera",
+        "game",
         "pinch",
         "kinetic",
-        "javascript",
-        "game",
-        "mediapipe",
         "arcade",
-        "drop",
-        "handlandmarker"
+        "mediapipe",
+        "handlandmarker",
+        "drop"
       ]
     },
     {
@@ -624,14 +624,14 @@
       "highlights": "Offline fast AI cryptographic passkey assistant and mobile vault companion generating unique 4-digit security codes.",
       "topics": [],
       "keywords": [
-        "auth",
-        "python",
-        "security",
         "passkeys",
-        "4-digit",
-        "crypto",
+        "security",
         "vault",
-        "passkey"
+        "crypto",
+        "passkey",
+        "python",
+        "auth",
+        "4-digit"
       ]
     },
     {
@@ -649,15 +649,15 @@
       "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
       "topics": [],
       "keywords": [
-        "guess",
-        "km",
-        "distance",
-        "atlas",
         "game",
         "map",
         "india",
         "typescript",
-        "quiz"
+        "quiz",
+        "atlas",
+        "distance",
+        "km",
+        "guess"
       ]
     },
     {
@@ -676,13 +676,13 @@
       "topics": [],
       "keywords": [
         "newnivaran",
-        "web",
-        "agents",
-        "hindi",
+        "nivaran",
         "civic",
         "marathi",
+        "web",
+        "hindi",
         "grievance",
-        "nivaran"
+        "agents"
       ]
     },
     {
@@ -701,8 +701,8 @@
       "topics": [],
       "keywords": [
         "suggest",
-        "travel",
-        "typescript"
+        "typescript",
+        "travel"
       ]
     },
     {
@@ -739,14 +739,14 @@
       "highlights": "Production-grade offline-first personal finance web & mobile PWA with spreadsheet sync.",
       "topics": [],
       "keywords": [
-        "spreadsheet",
-        "css",
-        "budget",
-        "pwa",
-        "money",
         "pro",
+        "finance",
+        "css",
+        "pwa",
         "sheetflow",
-        "finance"
+        "money",
+        "budget",
+        "spreadsheet"
       ]
     },
     {
@@ -765,12 +765,12 @@
       "topics": [],
       "keywords": [
         "three.js",
-        "3d",
-        "cyberrun",
-        "fall guys",
-        "obstacle",
         "javascript",
-        "game"
+        "cyberrun",
+        "game",
+        "obstacle",
+        "fall guys",
+        "3d"
       ]
     },
     {
@@ -788,8 +788,8 @@
       "highlights": "Foody - Indian Food Label Analyzer AI (FSSAI compliance, ingredients safety, nutrition, OCR)",
       "topics": [],
       "keywords": [
-        "5",
         "foody",
+        "5",
         "python"
       ]
     },
@@ -808,13 +808,13 @@
       "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
       "topics": [],
       "keywords": [
-        "3d",
         "battle",
         "javascript",
         "game",
-        "battel",
         "vercel",
-        "arena"
+        "battel",
+        "arena",
+        "3d"
       ]
     },
     {
@@ -832,9 +832,9 @@
       "highlights": "Trio ai",
       "topics": [],
       "keywords": [
-        "trio",
         "javascript",
-        "ai"
+        "ai",
+        "trio"
       ]
     }
   ]
