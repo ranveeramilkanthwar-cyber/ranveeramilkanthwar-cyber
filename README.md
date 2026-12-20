@@ -37,9 +37,9 @@
 | Focus | Details |
 | :--- | :--- |
 | **Degree Track** | **B.Tech / B.E. in Information Technology (IT)** · India |
-| **Live Proof Metrics** | **`68` Public Repos** · **`1872` Commits** · **`1332` Contributions** · **`8d` Longest Streak** |
+| **Live Proof Metrics** | **`68` Public Repos** · **`1877` Commits** · **`1337` Contributions** · **`8d` Longest Streak** |
 | **Core Stack** | `TypeScript`, `JavaScript`, `Python`, `PyTorch / CUDA`, `C# / .NET`, `Next.js`, `React`, `Three.js`, `YOLOv11 / DirectML`, `Kotlin` |
-| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-20 11:34 UTC` |
+| **Automation Health** | Full cross-repo &amp; Pages verification checked every **6 hours (`0 */6 * * *`)** + real-time API · Last run: `2026-12-20 13:33 UTC` |
 | **ATS Tech Resume** | **[Clean ATS Resume ↗](https://ranveer-portfolio-mocha.vercel.app/resume)** · **[Markdown ATS CV](docs/RESUME.md)** |
 
 <br />
@@ -113,7 +113,7 @@
 | # | Repository | Stack | Highlights | Preview & Live | Launched |
 | :-: | :--- | :--- | :--- | :--- | :-: |
 | 🥇 | **[`craftclue`](https://github.com/ranveeramilkanthwar-cyber/craftclue)** ✨ `168c` | `Python` | **NEWEST!** Craftclue - Multi-field 4-8 letter clue Wordle studio with encrypted vault, returning... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=craftclue) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/craftclue/) | `2026-12-19` |
-| 🥈 | **[`FinTip`](https://github.com/ranveeramilkanthwar-cyber/FinTip)** `46c` | `C#` | FinTip: Tactile edge & corner Precision Touchpad controller for Windows 10/11 with... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=FinTip) | `2026-12-17` |
+| 🥈 | **[`FinTip`](https://github.com/ranveeramilkanthwar-cyber/FinTip)** `46c` | `C#` | FinTip: Tactile edge & corner Precision Touchpad controller for Windows 10/11 with gl... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=FinTip) | `2026-12-17` |
 | 🥉 | **[`photo-to-word-full-stencil-image`](https://github.com/ranveeramilkanthwar-cyber/photo-to-word-full-stencil-image)** `24c` | `TypeScript` | LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vec... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=photo-to-word-full-stencil-image) · [🚀 Live](https://ranveeramilkanthwar-cyber.github.io/photo-to-word-full-stencil-image/) | `2026-12-17` |
 | `4` | **[`air-write`](https://github.com/ranveeramilkanthwar-cyber/air-write)** `26c` | `Python` | AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog,... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=air-write) | `2026-12-16` |
 | `5` | **[`installow-bunny-guard`](https://github.com/ranveeramilkanthwar-cyber/installow-bunny-guard)** `47c` | `Kotlin` | Installow Bunny Guard — Cute bunny daily Instagram time-limit guardian, Reels/Posts c... | [🔍 Preview](https://ranveer-portfolio-mocha.vercel.app/?preview=installow-bunny-guard) | `2026-12-07` |
