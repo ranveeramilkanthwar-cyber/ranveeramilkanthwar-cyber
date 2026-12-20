@@ -181,7 +181,7 @@ LANGUAGES_36 = [
 
 CURATED_IMPORTANT_REPOS = {
     "craftclue",
-    "brinkpad-windows-touchpad",
+    "FinTip",
     "photo-to-word-full-stencil-image",
     "invisible-meeting-cam",
     "kinetic-drop-camera-game",
@@ -205,9 +205,9 @@ DETAILED_FACTS = {
         "highlights": "Multi-field 4-8 letter clue Wordle web studio featuring Encrypt-then-MAC CCV1 starter vaults, server-authoritative encrypted rounds, O(1) SQLite clue buckets, scrypt auth, and a PyTorch CUDA difficulty/domain predictor.",
         "keywords": ["craftclue", "wordle", "clue", "pytorch", "cuda", "sqlite", "encrypted", "vault", "latest", "newest"],
     },
-    "brinkpad-windows-touchpad": {
-        "highlights": "Windows 10/11 Precision Touchpad edge and corner gesture controller built in C# 12 (.NET 8) and WPF, turning trackpad edges and corners into volume, brightness, keyboard backlight, relative media seek/track skip, and custom shortcut controls with glowing overlays.",
-        "keywords": ["brinkpad", "touchpad", "windows", "wpf", "csharp", "dotnet", "gestures", "precision", "hud"],
+    "FinTip": {
+        "highlights": "Windows 10/11 Precision Touchpad edge and corner gesture controller built in C# (.NET Framework 4.8) and WPF, turning trackpad edges and corners into volume, brightness, keyboard backlight, relative media seek/track skip, and custom shortcut controls with glowing overlays.",
+        "keywords": ["fintip", "touchpad", "windows", "wpf", "csharp", "dotnet", "gestures", "precision", "hud"],
     },
     "installow-bunny-guard": {
         "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",

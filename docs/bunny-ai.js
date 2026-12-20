@@ -186,8 +186,8 @@
     }
 
     // 3. Category queries (AI, 3D/Games, Systems/Security, Web)
-    if (/(security|system|brinkpad|touchpad|desktop|windows|passkey|vault|encrypt)/.test(q)) {
-      const sys = model.repos.filter((r) => /brinkpad|passkey|craftclue|meeting-cam|mouse/i.test(`${r.name} ${r.highlights}`));
+    if (/(security|system|fintip|touchpad|desktop|windows|passkey|vault|encrypt)/.test(q)) {
+      const sys = model.repos.filter((r) => /fintip|passkey|craftclue|meeting-cam|mouse/i.test(`${r.name} ${r.highlights}`));
       const names = sys.slice(0, 4).map((r) => `<a href="${r.url}" target="_blank">${r.name}</a>`).join(", ");
       return {
         mood: "talk",

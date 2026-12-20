@@ -17,7 +17,7 @@ MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 
 CURATED_IMPORTANT_REPOS = {
     "craftclue",
-    "brinkpad-windows-touchpad",
+    "FinTip",
     "photo-to-word-full-stencil-image",
     "invisible-meeting-cam",
     "kinetic-drop-camera-game",

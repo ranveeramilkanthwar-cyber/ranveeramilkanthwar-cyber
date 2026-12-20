@@ -27,8 +27,8 @@ Source: https://github.com/ranveeramilkanthwar-cyber/craftclue
 - Built an encrypted 4–8 letter multi-domain clue Wordle web studio serving millions of O(1) indexed clues across 20 fields in low-RAM SQLite WAL buckets.
 - Implemented Encrypt-then-MAC `CCV1` starter vaults, server-authoritative encrypted rounds, `scrypt` user accounts, HMAC-IP returning-visitor memory, and dual-head PyTorch CUDA difficulty & domain scoring.
 
-### BrinkPad — Windows Precision Touchpad Controller | *C#, WPF, Win32 HID, WASAPI, AES-256*
-Source: https://github.com/ranveeramilkanthwar-cyber/brinkpad-windows-touchpad
+### FinTip — Windows Precision Touchpad Controller | *C#, WPF, Win32 HID, WASAPI, AES-256*
+Source: https://github.com/ranveeramilkanthwar-cyber/FinTip
 - Built a portable Windows 10/11 system tray controller ingesting low-level Precision Touchpad HID reports (`0x0D/0x05`) to map outer trackpad edges and corners to system controls without interrupting cursor motion.
 - Implemented active Core Audio WASAPI endpoint tracking, WMI + external monitor DDC/CI brightness control, Windows SMTC 10-second timeline seeking, AES-256-CBC + HMAC-SHA256 encrypted configuration backups, and 18 automated unit tests.
 
