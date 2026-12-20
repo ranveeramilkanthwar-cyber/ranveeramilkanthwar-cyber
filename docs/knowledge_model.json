@@ -35,8 +35,8 @@
   },
   "stats": {
     "totalRepos": 18,
-    "totalCommits": 627,
-    "totalContributions": 1337,
+    "totalCommits": 628,
+    "totalContributions": 1340,
     "activeDays": 53,
     "currentStreak": 5,
     "longestStreak": 8,
@@ -416,16 +416,16 @@
       "topics": [],
       "keywords": [
         "craftclue",
-        "python",
-        "cuda",
         "sqlite",
-        "clue",
-        "latest",
         "vault",
-        "wordle",
-        "pytorch",
+        "latest",
+        "python",
+        "clue",
+        "newest",
         "encrypted",
-        "newest"
+        "cuda",
+        "wordle",
+        "pytorch"
       ]
     },
     {
@@ -438,21 +438,21 @@
       "createdAt": "2026-12-17",
       "pushedAt": "2026-12-20",
       "stars": 0,
-      "commits": 46,
+      "commits": 47,
       "description": "FinTip: Tactile edge & corner Precision Touchpad controller for Windows 10/11 with glowing HUD, WASAPI/DDC-CI/SMTC controls & AES-256 encrypted configs",
       "highlights": "Windows 10/11 Precision Touchpad edge and corner gesture controller built in C# (.NET Framework 4.8) and WPF, turning trackpad edges and corners into volume, brightness, keyboard backlight, relative media seek/track skip, and custom shortcut controls with glowing overlays.",
       "topics": [],
       "keywords": [
+        "touchpad",
         "windows",
-        "dotnet",
-        "wpf",
-        "hud",
-        "csharp",
-        "c#",
-        "gestures",
         "fintip",
+        "c#",
+        "csharp",
+        "gestures",
+        "wpf",
         "precision",
-        "touchpad"
+        "dotnet",
+        "hud"
       ]
     },
     {
@@ -470,13 +470,13 @@
       "highlights": "LetterStencil Studio: Convert any photo into a color-matched letter stencil (PNG, vector SVG & plain text)",
       "topics": [],
       "keywords": [
-        "typescript",
-        "to",
-        "full",
+        "word",
         "stencil",
         "image",
-        "word",
-        "photo"
+        "full",
+        "photo",
+        "typescript",
+        "to"
       ]
     },
     {
@@ -494,9 +494,9 @@
       "highlights": "AirWrite 3D: Translucent Desktop Glass Overlay, 24-D Hand Gesture MLP, Breath-to-Fog, 3D Physics & Phone Front-Cam Web Dashboard",
       "topics": [],
       "keywords": [
-        "write",
+        "python",
         "air",
-        "python"
+        "write"
       ]
     },
     {
@@ -514,17 +514,17 @@
       "highlights": "Cute original animated fluffy bunny companion across Chrome extension, Windows desktop overlay (bunny_overlay.py), and Android Kotlin APK that tracks daily Instagram time/Reels/Posts and reminds you to take healthy breaks.",
       "topics": [],
       "keywords": [
-        "bunny",
-        "mascot",
-        "installow",
-        "chrome",
-        "extension",
         "guardian",
-        "guard",
-        "android",
-        "instagram",
         "break",
-        "kotlin"
+        "instagram",
+        "extension",
+        "kotlin",
+        "chrome",
+        "mascot",
+        "android",
+        "bunny",
+        "installow",
+        "guard"
       ]
     },
     {
@@ -542,18 +542,18 @@
       "highlights": "DirectML GPU/NPU real-time pinch-to-vanish Virtual Camera for Zoom, Google Meet, Microsoft Teams, and Windows Camera.",
       "topics": [],
       "keywords": [
-        "cam",
+        "teams",
         "pinch",
+        "zoom",
+        "directml",
         "meet",
-        "javascript",
+        "camera",
         "virtual",
         "meeting",
-        "zoom",
-        "camera",
-        "directml",
         "vanish",
-        "invisible",
-        "teams"
+        "cam",
+        "javascript",
+        "invisible"
       ]
     },
     {
@@ -571,16 +571,16 @@
       "highlights": "Real-time webcam Air Mouse with two-hand whole-palm gestures, 120 Hz spring physics cursor smoothing, and Intel OpenVINO GPU acceleration.",
       "topics": [],
       "keywords": [
-        "openvino",
-        "hand",
+        "air",
         "cursor",
         "python",
-        "air",
-        "webcam",
-        "mouse",
-        "gesture",
         "120hz",
-        "palm"
+        "hand",
+        "palm",
+        "openvino",
+        "mouse",
+        "webcam",
+        "gesture"
       ]
     },
     {
@@ -599,14 +599,14 @@
       "topics": [],
       "keywords": [
         "pinch",
-        "game",
-        "mediapipe",
         "handlandmarker",
-        "javascript",
+        "game",
+        "camera",
         "drop",
-        "arcade",
         "kinetic",
-        "camera"
+        "arcade",
+        "javascript",
+        "mediapipe"
       ]
     },
     {
@@ -624,14 +624,14 @@
       "highlights": "Offline fast AI cryptographic passkey assistant and mobile vault companion generating unique 4-digit security codes.",
       "topics": [],
       "keywords": [
-        "python",
+        "security",
+        "vault",
         "auth",
         "crypto",
-        "passkey",
         "passkeys",
-        "vault",
-        "security",
-        "4-digit"
+        "python",
+        "4-digit",
+        "passkey"
       ]
     },
     {
@@ -649,14 +649,14 @@
       "highlights": "India Atlas minimalist cartographic distance estimation & kilometer guessing game in TypeScript.",
       "topics": [],
       "keywords": [
-        "quiz",
-        "typescript",
-        "india",
-        "atlas",
-        "game",
-        "map",
-        "guess",
         "km",
+        "map",
+        "india",
+        "game",
+        "quiz",
+        "guess",
+        "atlas",
+        "typescript",
         "distance"
       ]
     },
@@ -675,14 +675,14 @@
       "highlights": "6-agent AI civic grievance officer supporting Marathi, Hindi, English, and more — enforces policy, groups duplicates, predicts delays, and keeps humans in control.",
       "topics": [],
       "keywords": [
-        "grievance",
-        "hindi",
-        "civic",
-        "web",
-        "newnivaran",
         "agents",
         "nivaran",
-        "marathi"
+        "marathi",
+        "civic",
+        "newnivaran",
+        "web",
+        "hindi",
+        "grievance"
       ]
     },
     {
@@ -700,8 +700,8 @@
       "highlights": "abot travel and its multi supplier optimisation",
       "topics": [],
       "keywords": [
-        "suggest",
         "typescript",
+        "suggest",
         "travel"
       ]
     },
@@ -739,13 +739,13 @@
       "highlights": "Production-grade offline-first personal finance web & mobile PWA with spreadsheet sync.",
       "topics": [],
       "keywords": [
-        "spreadsheet",
-        "pwa",
-        "css",
+        "finance",
+        "money",
         "sheetflow",
         "pro",
-        "money",
-        "finance",
+        "css",
+        "pwa",
+        "spreadsheet",
         "budget"
       ]
     },
@@ -765,12 +765,12 @@
       "topics": [],
       "keywords": [
         "cyberrun",
+        "three.js",
+        "3d",
         "game",
         "javascript",
-        "3d",
-        "obstacle",
         "fall guys",
-        "three.js"
+        "obstacle"
       ]
     },
     {
@@ -808,13 +808,13 @@
       "highlights": "Live 3D browser battle game hosted on Vercel using Three.js.",
       "topics": [],
       "keywords": [
-        "game",
-        "arena",
-        "javascript",
         "3d",
-        "vercel",
+        "arena",
+        "battle",
+        "game",
         "battel",
-        "battle"
+        "vercel",
+        "javascript"
       ]
     },
     {
@@ -832,8 +832,8 @@
       "highlights": "Trio ai",
       "topics": [],
       "keywords": [
-        "trio",
         "javascript",
+        "trio",
         "ai"
       ]
     }
